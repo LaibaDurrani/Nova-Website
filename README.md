@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nova Engine — Website
 
-## Getting Started
+The official website for Nova, a lightweight ECS-based game engine written in C++.
+Final year project at NUST SEECS, Pakistan.
 
-First, run the development server:
+> **Status:** Nova is under active development. No release is available yet.
+
+## Tech stack
+
+- **Next.js 16** (App Router, webpack build)
+- **Tailwind CSS v4** (design tokens in `app/globals.css`)
+- **Fumadocs** (docs at `/docs`, MDX blog)
+- **Motion** (animations)
+- **TypeScript strict**
+
+## Running locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # Turbopack dev server on http://localhost:3000
+npm run build    # webpack production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/
+  (site)/            # Public pages — shared SiteHeader + SiteFooter
+    page.tsx         # Home (/)
+    features/        # /features
+    architecture/    # /architecture
+    roadmap/         # /roadmap
+    download/        # /download (Coming Soon)
+    showcase/        # /showcase
+    about/           # /about
+    community/       # /community
+    contribute/      # /contribute
+    blog/            # /blog + /blog/[slug]
+    press/           # /press
+    license/         # /license
+    privacy/         # /privacy
+  docs/[[...slug]]/  # /docs — Fumadocs layout (unchanged)
+  layout.tsx         # Root layout
+  not-found.tsx      # Custom 404
+  sitemap.ts         # /sitemap.xml
+  robots.ts          # /robots.txt
+  rss.xml/route.ts   # /rss.xml
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+components/
+  site/              # NavDropdown, SiteHeader, SiteFooter
+  home/              # Home-page-specific components
+  landing/           # Existing section components (kept as-is)
+  shared/            # Primitives: PageHeader, Card, CTABand, Breadcrumbs, StatusChip
+  ui/                # Badge, Button, ComingSoonBadge, Container, Section
+  features/          # StickyFeatureNav, FeatureSection
+  roadmap/           # MilestoneCard
 
-## Learn More
+lib/data/
+  features.ts        # Feature list (7 items)
+  roadmap.ts         # Roadmap items + phase labels
+  nav.ts             # Nav group definitions
+  footer.ts          # Footer column definitions
+  getting-started.ts # 3 getting-started steps
+  showcase.ts        # Showcase items and status data
 
-To learn more about Next.js, take a look at the following resources:
+content/
+  blog/              # MDX blog posts
+  docs/              # MDX docs (Fumadocs)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## TODO items
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The following are marked TODO in the codebase and must be resolved before a public launch:
 
-## Deploy on Vercel
+| # | Item | File |
+|---|------|------|
+| 1 | Real GitHub repository URL | `data/nav.ts`, `lib/data/nav.ts`, `lib/data/footer.ts`, `components/landing/Navbar.tsx`, `components/landing/Footer.tsx`, `app/(site)/community/page.tsx`, `app/(site)/contribute/page.tsx` |
+| 2 | GitHub Discussions URL | `components/home/LearnCards.tsx`, `app/(site)/community/page.tsx` |
+| 3 | License choice and text | `app/(site)/license/page.tsx` |
+| 4 | Downloadable logo files (SVG/PNG) | `app/(site)/press/page.tsx` |
+| 5 | `NEXT_PUBLIC_SITE_URL` environment variable | `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts`, `app/rss.xml/route.ts` |
+| 6 | macOS support scope (currently listed as not planned) | `lib/data/features.ts`, `app/(site)/download/page.tsx` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Honesty rules
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Nothing is released. Unbuilt features are described accurately and are not presented as available.
+- No fake testimonials, benchmarks, download counts, or screenshots of unbuilt software.
+- Editor visuals are labelled "Concept mockup" in-component.
+- SparseSetDemo is captioned "Illustrative sketch of the intended storage model, not final implementation."
+- LanguageBoundary diagram is captioned "Simplified illustration based on the project proposal."
