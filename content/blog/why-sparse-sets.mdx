@@ -1,0 +1,61 @@
+---
+title: Why sparse sets?
+description: The storage model Nova is designed around, and the reasoning behind it.
+date: "2026-11-10"
+tags: [ecs, storage, sparse-set, performance]
+---
+
+# Why sparse sets?
+
+Nova's ECS is designed around paginated sparse sets as the primary component storage mechanism. This post explains the problem they solve and why that matters for a game engine.
+
+> **Note:** This describes Nova's intended design. The implementation is planned and does not exist yet.
+
+## The problem: entity IDs are sparse
+
+A game world can have thousands of entities, but entity IDs are not necessarily dense. Entities get created and destroyed. IDs get recycled. At any point in time, the set of active entity IDs might be `{1, 5, 42, 1003, 2047}` — a handful of values spread across a large range.
+
+If you index component data directly by entity ID, you waste memory on all the gaps. If you use a hash map, you get unpredictable memory access patterns — bad for cache performance.
+
+## The structure
+
+A sparse set for one component type has two parts:
+
+**Sparse array** — indexed by entity ID. Each slot holds either an index into the dense array, or a sentinel meaning "this entity has no component of this type". The sparse array can be paginated (split into fixed-size pages) to avoid allocating a huge block upfront.
+
+**Dense array** — holds the actual component data, packed contiguously with no gaps. Index 0 is a live component. Index 1 is a live component. There are no holes.
+
+When you iterate all components of a type, you walk the dense array. It is a simple linear scan over a contiguous block of memory — the prefetcher can read ahead, and there are no cache misses from gaps or indirection.
+
+## Removal: swap and pop
+
+Removing a component from entity `E`:
+
+1. Look up `E` in the sparse array to find its dense index `i`.
+2. Take the last element in the dense array and move it to index `i`.
+3. Update the sparse array for the entity that owned that last element to point to `i`.
+4. Shrink the dense array by one.
+
+The dense array stays contiguous. No gaps. The operation is O(1).
+
+## Why this matters for iteration
+
+Systems in an ECS spend most of their time iterating — running the same logic over every entity that has a given set of components. If that data is in a contiguous array, the loop is a sequential memory scan. Modern CPUs are extremely good at sequential memory scans.
+
+If the data were scattered — say, allocated individually on the heap per entity — the same loop would issue a pointer chase for every element. That means a cache miss for each one, and cache misses are expensive relative to the actual computation.
+
+## Relationship to the design goals
+
+Nova's stated design goals include:
+
+- No language boundary between engine and gameplay code
+- Cache-friendly component storage
+- Direct iteration with no virtual dispatch
+
+The sparse set is what makes the second point concrete. The dense array is the cache-friendly part. The sparse array is the bookkeeping that makes O(1) lookup and O(1) removal possible without sacrificing density.
+
+This is why Nova is designed around sparse sets rather than a flat array indexed by entity ID or a hash map.
+
+---
+
+*This post describes design intent based on the project proposal. Implementation details may change as development progresses.*

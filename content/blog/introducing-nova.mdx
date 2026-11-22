@@ -1,0 +1,54 @@
+---
+title: Introducing Nova
+description: What Nova is, why we are building it, and what to expect as development continues.
+date: "2026-11-01"
+tags: [nova, announcement, ecs]
+---
+
+# Introducing Nova
+
+Nova is a lightweight, ECS-based game engine written entirely in C++.
+
+> **Status:** Nova is under active development. No release is available yet. Everything described here reflects the design intent, not a completed implementation.
+
+## Why another engine?
+
+Most widely used game engines expose at least one language boundary — a scripting layer that communicates with a C or C++ runtime through marshalling. The overhead is small in most cases, but it exists, and it comes with cognitive overhead too: you write gameplay in one language and reason about performance in another.
+
+Nova's design premise is simpler: use one language end to end. The engine is C++. Gameplay logic is C++. The editor will be C++. There is no bridge, no interpreter, and no JIT warmup.
+
+## The ECS foundation
+
+Nova is built around an Entity Component System (ECS) architecture:
+
+- **Entities** are plain integers — identifiers, nothing more.
+- **Components** are plain data structs. No base class. No virtual methods.
+- **Systems** are free functions that iterate component arrays.
+
+This separation keeps data flat and logic decoupled. It also makes the storage strategy straightforward: pack component data into contiguous arrays so the CPU's prefetcher can do its job.
+
+## Sparse-set storage
+
+Nova's intended storage mechanism is a paginated sparse set. Each component type gets a sparse array (indexed by entity ID) and a dense array (the actual component data, contiguous in memory). The sparse array maps an entity ID to an index into the dense array; the dense array holds only live components, back-to-back.
+
+Removing a component swaps the last dense entry into the removed slot and updates the sparse index. The dense array stays tight with no gaps.
+
+This is a design goal described in the project proposal. The implementation is planned.
+
+## Layered architecture
+
+Nova is designed in layers:
+
+1. **Core** — ECS registry, sparse-set storage, math utilities
+2. **Platform** — windowing, input, OS abstraction
+3. **Graphics** — 2D and 3D rendering
+4. **Physics** — collision and movement
+5. **Audio** — mixing and playback
+6. **Runtime** — scene management and game loop
+7. **Editor** — graphical GUI layer on top of everything else
+
+Each layer sits above Core and can be developed independently without touching the ECS foundation.
+
+## What comes next
+
+Development is ongoing. The website and documentation skeleton are the first milestone. The ECS core is next. Follow this devlog for updates as work progresses.
