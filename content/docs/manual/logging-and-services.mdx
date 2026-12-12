@@ -1,0 +1,59 @@
+---
+title: Logging and services
+description: Print messages to the Console and reach engine systems through the service locator.
+---
+
+## Logging
+
+`Nova::Debug` writes messages to the editor's **Console** and the game's output. Messages use
+`printf`-style formatting:
+
+```cpp
+#include <Core/Debug.h>
+
+Nova::Debug::Log("Score: %d", score);
+Nova::Debug::LogInfo("Level %s loaded", name.c_str());
+Nova::Debug::LogWarn("Health below %.0f%%", 25.0f);
+Nova::Debug::LogError("Could not open %s", path.c_str());
+```
+
+| Function | Level |
+|---|---|
+| `Log` | Plain message |
+| `LogInfo` | Information |
+| `LogWarn` | Warning |
+| `LogError` | Error |
+| `LogErrorAndExit` | Error, then the program exits. For unrecoverable errors only |
+
+Logging is thread-safe.
+
+## Services
+
+`Nova::Services` is a registry of engine objects, so any code can reach them without passing
+pointers around. The engine registers these at start-up:
+
+| Service | What it is |
+|---|---|
+| `ECS` | Entities, components and systems |
+| `Window` | The game window |
+| `InputMap` | Keyboard and mouse input |
+| `Renderer` | The 2D renderer |
+| `ContentLoader` | Textures and fonts |
+| `SceneManager` | Loading scenes |
+| `Camera2D` | The current main camera, when there is one |
+
+```cpp
+#include <Core/Services.h>
+
+auto* window = Nova::Services::Fetch<Nova::Window>();
+int w = window->GetWidth();
+
+if (Nova::Services::Has<Nova::Camera2D>())
+{
+    auto* cam = Nova::Services::Fetch<Nova::Camera2D>();
+}
+```
+
+`Fetch` returns `nullptr` and logs an error if the service is not registered. You can register
+your own objects with `Services::Register(&myObject)` and remove them with
+`Services::Unregister<T>()`.

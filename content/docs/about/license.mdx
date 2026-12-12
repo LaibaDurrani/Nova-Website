@@ -1,0 +1,36 @@
+---
+title: License
+description: Nova's license and what it means for you and your games.
+---
+
+Nova is licensed under the **GNU General Public License, version 3** (GPL v3). The full text is in
+the `LICENSE` file at the root of the engine repository.
+
+## What this means
+
+- You can use, study, change and share Nova for any purpose, for free.
+- If you distribute Nova, or a modified version of it, you must make the source code available
+  under the same license.
+
+<Callout type="warn" title="Games made with Nova">
+  A Nova game links the engine libraries into its executable. Under the GPL, distributing such a
+  game means distributing it under GPL-compatible terms, with its source code. If you plan to
+  release a closed-source game, check the license terms carefully first.
+</Callout>
+
+## Third-party libraries
+
+Nova uses these libraries, each under its own license:
+
+| Library | Used for |
+|---|---|
+| GLFW | Windows and input |
+| glad | OpenGL loading |
+| GLM | Math |
+| stb | Image loading |
+| FreeType | Font rendering |
+| Box2D | 2D physics |
+| Jolt Physics | 3D physics (planned) |
+| OpenAL Soft | Audio (planned) |
+| nlohmann/json | Scene, map and settings files |
+| Dear ImGui and ImGuizmo | The editor's interface and gizmos |

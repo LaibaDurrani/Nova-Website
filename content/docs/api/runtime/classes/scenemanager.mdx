@@ -1,0 +1,39 @@
+---
+title: "SceneManager"
+description: "SceneManager in the Nova API."
+---
+
+
+**Module:** Runtime  
+**Header:** `#include <Runtime/Scene/SceneManager.h>`
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`ChangeScene`](#changescene)`(const std::string &path)`  |
+| `SceneLoader*` | [`GetLoader`](#getloader)`()`  |
+
+## Method descriptions
+
+### `ChangeScene`
+
+```cpp
+void ChangeScene(const std::string &path)
+```
+
+Sets the current active game scene.
+
+**Parameters**
+
+- `path`: File path to the .json scene
+
+### `GetLoader`
+
+```cpp
+SceneLoader* GetLoader()
+```
+
+Get the scene loader reference.
+
+**Returns:** A pointer to the scene loader

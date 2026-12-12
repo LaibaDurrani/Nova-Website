@@ -56,10 +56,14 @@ function removeEntity(s: SparseSetState, entityId: number): SparseSetState | nul
 }
 
 // ─── component ──────────────────────────────────────────────────────────────
+/** Mixes a CSS colour with transparency, e.g. tint("var(--nova-c0)", 33). */
+const tint = (color: string, pct: number) => `color-mix(in srgb, ${color} ${pct}%, transparent)`;
+
+// Theme-aware: --nova-c0..9 are darker in light mode (see globals.css).
 const CELL_COLORS: Record<number, string> = {
-  0: "#38bdf8", 1: "#a78bfa", 2: "#22d3ee",
-  3: "#34d399", 4: "#fb923c", 5: "#f472b6",
-  6: "#a3e635", 7: "#60a5fa", 8: "#c084fc", 9: "#4ade80",
+  0: "var(--nova-c0)", 1: "var(--nova-c1)", 2: "var(--nova-c2)",
+  3: "var(--nova-c3)", 4: "var(--nova-c4)", 5: "var(--nova-c5)",
+  6: "var(--nova-c6)", 7: "var(--nova-c7)", 8: "var(--nova-c8)", 9: "var(--nova-c9)",
 };
 
 export function SparseSetDemo() {
@@ -125,7 +129,7 @@ export function SparseSetDemo() {
         {/* Sparse array */}
         <div>
           <p className="mb-2 text-[10px] uppercase tracking-widest text-text-subtle">
-            Sparse array <span className="text-text-dim">(indexed by entity id)</span>
+            Sparse array <span className="text-text-subtle">(indexed by entity id)</span>
           </p>
           <div className="flex flex-wrap gap-1">
             {state.sparse.map((val, id) => {
@@ -138,15 +142,15 @@ export function SparseSetDemo() {
                   className="flex h-9 w-9 flex-col items-center justify-center rounded-sm border text-center"
                   style={{
                     borderColor: occupied
-                      ? CELL_COLORS[id] + "55"
-                      : "rgba(255,255,255,0.05)",
+                      ? tint(CELL_COLORS[id], 33)
+                      : "var(--nova-border)",
                     background: occupied
-                      ? CELL_COLORS[id] + "12"
-                      : "rgba(255,255,255,0.02)",
+                      ? tint(CELL_COLORS[id], 7)
+                      : "var(--nova-border-subtle)",
                   }}
                 >
-                  <span className="text-[8px] text-text-dim">{id}</span>
-                  <span style={{ color: occupied ? CELL_COLORS[id] : "#2d3f54", fontSize: "9px" }}>
+                  <span className="text-[8px] text-text-subtle">{id}</span>
+                  <span style={{ color: occupied ? CELL_COLORS[id] : "var(--nova-text-subtle)", fontSize: "9px" }}>
                     {occupied ? val : "—"}
                   </span>
                 </motion.div>
@@ -158,7 +162,7 @@ export function SparseSetDemo() {
         {/* Dense array */}
         <div>
           <p className="mb-2 text-[10px] uppercase tracking-widest text-text-subtle">
-            Dense array <span className="text-text-dim">(contiguous component data)</span>
+            Dense array <span className="text-text-subtle">(contiguous component data)</span>
           </p>
           <div className="flex flex-wrap gap-1 min-h-[36px]">
             <AnimatePresence mode="popLayout">
@@ -168,7 +172,7 @@ export function SparseSetDemo() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="text-text-dim italic text-[10px] self-center"
+                  className="text-text-subtle italic text-[10px] self-center"
                 >
                   empty
                 </motion.span>
@@ -183,11 +187,11 @@ export function SparseSetDemo() {
                     transition={transition}
                     className="flex h-9 min-w-[52px] flex-col items-center justify-center rounded-sm border px-2"
                     style={{
-                      borderColor: CELL_COLORS[entityId] + "55",
-                      background:  CELL_COLORS[entityId] + "12",
+                      borderColor: tint(CELL_COLORS[entityId], 33),
+                      background:  tint(CELL_COLORS[entityId], 7),
                     }}
                   >
-                    <span className="text-[8px] text-text-dim">[{denseIdx}]</span>
+                    <span className="text-[8px] text-text-subtle">[{denseIdx}]</span>
                     <span style={{ color: CELL_COLORS[entityId], fontSize: "9px" }}>
                       E{entityId}
                     </span>
@@ -207,20 +211,20 @@ export function SparseSetDemo() {
         {state.dense.length > 0 && (
           <div>
             <p className="mb-2 text-[10px] uppercase tracking-widest text-text-subtle">
-              Pages <span className="text-text-dim">(4 slots each)</span>
+              Pages <span className="text-text-subtle">(4 slots each)</span>
             </p>
             <div className="flex gap-1">
               {[0, 1].map((page) => {
                 const pageEntities = state.dense.slice(page * 4, page * 4 + 4);
                 return (
                   <div key={page} className="flex-1 rounded-sm border border-dashed border-border p-1.5">
-                    <div className="text-[8px] text-text-dim mb-1">page {page}</div>
+                    <div className="text-[8px] text-text-subtle mb-1">page {page}</div>
                     <div className="flex gap-1 flex-wrap">
                       {pageEntities.map((eid, i) => (
                         <div
                           key={i}
                           className="h-5 w-5 rounded-sm flex items-center justify-center text-[7px]"
-                          style={{ background: CELL_COLORS[eid] + "20", color: CELL_COLORS[eid] }}
+                          style={{ background: tint(CELL_COLORS[eid], 12), color: CELL_COLORS[eid] }}
                         >
                           E{eid}
                         </div>
@@ -247,7 +251,7 @@ export function SparseSetDemo() {
 
       {/* Caption */}
       <figcaption className="border-t border-border bg-surface-2 px-5 py-3 text-[10px] text-text-subtle">
-        Illustrative sketch of the intended storage model, not final implementation.
+        Simplified model of Nova&apos;s sparse sets. The engine pages the sparse array in blocks of 1024.
       </figcaption>
     </figure>
   );

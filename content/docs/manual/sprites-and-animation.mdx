@@ -1,0 +1,80 @@
+---
+title: Sprites and animation
+description: Draw images with Sprite2D, use sprite sheets, play frame animations and control draw order.
+---
+
+`Sprite2D` draws an image at the entity's `WorldTransform2D`. An entity needs both a
+`Transform2D` and a `Sprite2D` to be drawn.
+
+## Setting the image
+
+In the inspector, set **Texture** to a `.png` file in your project. From code, load textures with
+the [content loader](/docs/manual/assets):
+
+```cpp
+auto* content = Nova::Services::Fetch<Nova::ContentLoader>();
+Nova::Texture* tex = content->LoadTexture("assets/player.png");
+
+ecs->AddComponent(e, Nova::Sprite2D(tex, /*hframes*/ 4, /*vframes*/ 1, /*zIndex*/ 1));
+```
+
+The drawn size is the frame size multiplied by the transform's scale.
+
+## Sprite sheets
+
+A sprite sheet is one image holding several frames in a grid.
+
+| Field | Meaning |
+|---|---|
+| **H Frames** (`hframes`) | Number of frames across |
+| **V Frames** (`vframes`) | Number of frames down |
+| **Frame** (`frame`) | The frame to show, counting left to right, then top to bottom, from 0 |
+
+## Animation
+
+An animation is a named list of frames and a speed in frames per second. Animations are set up in
+code, for example in a behavior's `OnStart`:
+
+```cpp
+void Player::OnStart()
+{
+    if (auto* s = GetComponent<Nova::Sprite2D>())
+    {
+        s->AddAnimation("idle", { 0, 1 }, 4);
+        s->AddAnimation("run",  { 4, 5, 6, 7 }, 12);
+        s->SetAnimation("idle");
+    }
+}
+
+void Player::OnUpdate(float dt)
+{
+    auto* s = GetComponent<Nova::Sprite2D>();
+    bool moving = /* ... */ false;
+    s->SetAnimation(moving ? "run" : "idle");
+    s->fliph = facingLeft;
+}
+```
+
+| Function | Does |
+|---|---|
+| `AddAnimation(name, frames, fps)` | Adds or replaces an animation |
+| `SetAnimation(name)` | Plays an animation. `"none"` stops animating and shows `frame` |
+| `GetAnimation()` | The current animation's name |
+| `DelAnimation(name)` | Removes an animation |
+
+Animations loop. Animations and the current animation are saved with the scene.
+
+## Flipping
+
+**Flip H** (`fliph`) and **Flip V** (`flipv`) mirror the sprite, for example to face left without
+a separate image.
+
+## Draw order
+
+| Field | Meaning |
+|---|---|
+| **Z Index** (`zIndex`) | Higher values are drawn on top |
+| **Apply Y Sort** (`applyYSort`) | Within the same Z index, sprites lower on screen are drawn on top. Useful for top-down games |
+| **Y Sort Origin** (`ySortOrigin`) | Moves the point used for Y sorting, in pixels from the bottom of the sprite |
+
+Sprites outside the camera's view are skipped automatically.

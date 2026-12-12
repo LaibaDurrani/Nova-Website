@@ -1,0 +1,55 @@
+---
+title: Project settings
+description: Window size, stretch modes, physics and input settings, stored in settings.json.
+---
+
+Project-wide settings are edited from the **Project** menu and saved in `settings.json` in the
+project folder. The game reads this file at start-up.
+
+## Resolution
+
+**Project › Resolution**
+
+| Setting | Meaning |
+|---|---|
+| Width, Height | The game's base resolution, 1280×720 by default |
+| Window Mode | **Windowed**, **Fullscreen** or **Borderless Fullscreen** |
+| Resizable | Whether the player can resize the window |
+| Stretch Mode | How the game fits the window, see below |
+
+### Stretch modes
+
+| Mode | Behaviour |
+|---|---|
+| **Disabled** | The view is the size of the window. A bigger window shows more of the world |
+| **Stretch** | The base resolution is stretched to fill the window |
+| **Keep Aspect** | The base resolution is scaled to fit, with bars on the sides or top and bottom |
+
+## Physics
+
+**Project › Physics**
+
+| Setting | Default | Meaning |
+|---|---|---|
+| Gravity X, Y | 0, 9.81 | In metres per second squared. Positive Y is down |
+| Sub-steps | 4 | Physics steps per frame. More is more accurate and slower |
+| Sleeping | On | Lets resting bodies sleep to save time |
+| Continuous | On | Stops fast bodies passing through thin walls |
+
+## Input
+
+**Project › Input** edits the input actions. See [Input](/docs/manual/input).
+
+## The file
+
+```json title="settings.json"
+{
+  "window":  { "width": 1280, "height": 720, "windowMode": 0, "resizable": true, "stretchMode": 0 },
+  "physics": { "gravityX": 0.0, "gravityY": 9.81, "subStepCount": 4,
+               "enableSleeping": true, "enableContinuous": true },
+  "input":   { "bindings": [ { "action": "jump", "key": 32 } ] }
+}
+```
+
+`key` is a GLFW key code (32 is the space bar). The game's generated `src/main.cpp` applies this
+file after the engine starts.

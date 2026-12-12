@@ -1,0 +1,85 @@
+---
+title: "ContentLoader"
+description: "Helper class to load textures."
+---
+
+
+**Module:** Runtime  
+**Header:** `#include <Runtime/ContentLoader.h>`
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `Texture*` | [`LoadTexture`](#loadtexture)`(const std::string &path)`  |
+| `std::string` | [`GetTexturePath`](#gettexturepath)`(const Texture *texture)`  |
+| `Font*` | [`LoadFont`](#loadfont)`(const std::string &path, float fontSize)`  |
+| `std::string` | [`GetFontPath`](#getfontpath)`(const Font *font)`  |
+| `void` | [`Cleanup`](#cleanup)`()`  |
+
+## Method descriptions
+
+### `LoadTexture`
+
+```cpp
+Texture* LoadTexture(const std::string &path)
+```
+
+Loads or retrieves a texture by path.
+
+**Parameters**
+
+- `path`: File path to the texture
+
+**Returns:** Pointer to [`Texture`](/docs/api/graphics/classes/texture), nullptr if loading fails
+
+### `GetTexturePath`
+
+```cpp
+std::string GetTexturePath(const Texture *texture)
+```
+
+Gets the file path of a loaded texture.
+
+**Parameters**
+
+- `texture`: Pointer to the texture
+
+**Returns:** File path of the texture, or empty string if not found
+
+### `LoadFont`
+
+```cpp
+Font* LoadFont(const std::string &path, float fontSize)
+```
+
+Loads or retrieves a font by path.
+
+**Parameters**
+
+- `path`: File path to the font
+- `fontSize`: Size of the font
+
+**Returns:** Pointer to [`Texture`](/docs/api/graphics/classes/texture), nullptr if loading fails
+
+### `GetFontPath`
+
+```cpp
+std::string GetFontPath(const Font *font)
+```
+
+Gets the file path of a loaded font.
+
+**Parameters**
+
+- `font`: Pointer to the font
+
+**Returns:** File path of the font, or empty string if not found
+
+### `Cleanup`
+
+```cpp
+void Cleanup()
+```
+
+Cleans up all loaded assets.

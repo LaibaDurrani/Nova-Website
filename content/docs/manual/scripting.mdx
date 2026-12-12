@@ -1,0 +1,128 @@
+---
+title: Scripting with behaviors
+description: Write gameplay in C++ with behaviors, expose fields to the inspector and reload them in the editor.
+---
+
+Gameplay in Nova is written in C++. A **behavior** is a class derived from `Nova::Behavior` that
+is attached to an entity through a `BehaviorScript` component. There is no separate scripting
+language: behaviors call the engine directly.
+
+## Creating a behavior
+
+Select an entity, choose **Add Component › Script**, enter a class name and choose **Create &
+Bind**. The editor writes two files into `scripts/` and attaches the behavior:
+
+```cpp title="scripts/Spinner.hpp"
+#pragma once
+#include <Core/Behavior/Behavior.h>
+
+class Spinner : public Nova::Behavior
+{
+public:
+    const char* GetName() const override { return "Spinner"; }
+
+    void OnStart()          override {}
+    void OnUpdate(float dt) override {}
+    void OnDestroy()        override {}
+};
+```
+
+```cpp title="scripts/Spinner.cpp"
+#include "Spinner.hpp"
+#include <Core/Behavior/BehaviorRegistry.h>
+
+REGISTER_BEHAVIOR(Spinner)
+```
+
+To attach a behavior that already exists, use **Select Existing Script...** instead.
+
+`REGISTER_BEHAVIOR` adds the class to the behavior registry under its class name. The name in
+`GetName()` and the name used in `REGISTER_BEHAVIOR` must match the class name.
+
+## Lifecycle
+
+| Callback | When it runs |
+|---|---|
+| `OnStart()` | Once, on the first frame the behavior is updated |
+| `OnUpdate(float dt)` | Every frame. `dt` is the frame time in seconds, capped at 0.05 |
+| `OnDestroy()` | When the entity is deleted or loses its script, and when the scene is cleared |
+
+Behaviors run near the end of each frame, after physics, transforms and cameras have updated and
+after sprites are queued for drawing. Changes a behavior makes to positions or sprites show on the
+next frame. See [The game loop](/docs/engine-details/game-loop).
+
+## Working with the entity
+
+Inside a behavior these helpers act on the behavior's own entity:
+
+```cpp
+#include <Core/Components/Transform2D.h>
+
+void Spinner::OnUpdate(float dt)
+{
+    if (auto* t = GetComponent<Nova::Transform2D>())
+        t->rotation += speed * dt;
+}
+```
+
+| Helper | Does |
+|---|---|
+| `GetComponent<T>()` | Returns a pointer to the entity's `T`, or `nullptr` |
+| `HasComponent<T>()` | `true` if the entity has a `T` |
+| `AddComponent<T>(args...)` | Adds a `T` to the entity |
+| `GetEntity()` | The entity's `EntityID` |
+
+To reach other entities or engine services, use [`Services`](/docs/manual/logging-and-services):
+
+```cpp
+auto* input = Nova::Services::Fetch<Nova::InputMap>();
+auto* ecs   = Nova::Services::Fetch<Nova::ECS>();
+```
+
+## Showing fields in the inspector
+
+Override `ReflectFields` to list values the inspector can show and edit:
+
+```cpp
+void ReflectFields(Nova::Inspectables& fields) override
+{
+    fields.Header("Movement");
+    fields.Float("Speed", &speed, 0.5f, 0.0f, 1000.0f);
+    fields.Bool("Clockwise", &clockwise);
+    fields.String("Tag", &tag);
+}
+```
+
+| Function | Field type |
+|---|---|
+| `Float`, `Int` | Numbers, with drag speed and optional min and max |
+| `Bool` | Checkbox |
+| `String` | Text |
+| `Vec2` | `Nova::Vector2` |
+| `Enum` | A choice from a list of names |
+| `Path` | A file path, filtered by extension |
+| `Header`, `Group` | Section titles and groups |
+| `Button` | A button that runs a function |
+| `ReadOnly` | Text that cannot be edited |
+
+Most functions also have a getter/setter form, for values you want to validate when they change.
+
+## Compiling and reloading
+
+Choose **Compile Scripts** in the Scene panel after you change a behavior. The editor:
+
+1. configures the project with CMake, using the editor's SDK;
+2. builds the `GameScripts` target, a library made from everything in `scripts/`;
+3. destroys the live behaviors, unloads the old library and loads the new one.
+
+Build errors appear in the **Build Output** window and the full log is saved to
+`build/build.log`.
+
+When you press **Build & Run**, your scripts are compiled into the game executable together with
+`src/main.cpp`.
+
+## Troubleshooting
+
+**"no registered behavior named '…'"** in the Console means the entity refers to a behavior that is
+not compiled in. Check that its `.cpp` file is in `scripts/`, contains `REGISTER_BEHAVIOR`, and
+that **Compile Scripts** succeeded.

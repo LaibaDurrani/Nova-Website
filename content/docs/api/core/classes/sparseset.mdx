@@ -1,0 +1,133 @@
+---
+title: "SparseSet"
+description: "SparseSet in the Nova API."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/ECS/SparseSet.h>`  
+**Inherits:** [`ISparseSet`](/docs/api/core/interfaces/isparseset)
+
+Sparse set container for [`ECS`](/docs/api/core/classes/ecs) components Provides O(1) access, addition, and removal
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `bool` | [`Contains`](#contains)`(EntityID e) override` *virtual* |
+| `void` | [`Init`](#init)`()`  |
+| `std::function<void()>` | [`Backup`](#backup)`(EntityID e) override` *virtual* |
+| `std::function<void(EntityID)>` | [`BackupTemplate`](#backuptemplate)`(EntityID e) override` *virtual* |
+| `void` | [`AddData`](#adddata)`(EntityID e, T component)`  |
+| `bool` | [`HasData`](#hasdata)`(EntityID e)`  |
+| `T*` | [`GetData`](#getdata)`(EntityID e)`  |
+| `void` | [`RemoveData`](#removedata)`(EntityID e)`  |
+| `void` | [`OnAllEntitiesDestroyed`](#onallentitiesdestroyed)`() override` *virtual* |
+| `void` | [`OnEntityDestroyed`](#onentitydestroyed)`(EntityID e) override` *virtual* |
+
+## Method descriptions
+
+### `Contains`
+
+```cpp
+bool Contains(EntityID e) override
+```
+
+Reserves memory for components Call once after creation
+
+### `Init`
+
+```cpp
+void Init()
+```
+
+*No description yet.*
+
+### `Backup`
+
+```cpp
+std::function<void()> Backup(EntityID e) override
+```
+
+*No description yet.*
+
+### `BackupTemplate`
+
+```cpp
+std::function<void(EntityID)> BackupTemplate(EntityID e) override
+```
+
+*No description yet.*
+
+### `AddData`
+
+```cpp
+void AddData(EntityID e, T component)
+```
+
+Adds or updates a component for an entity
+
+**Parameters**
+
+- `e`: Target entity
+- `component`: Component data to store
+
+### `HasData`
+
+```cpp
+bool HasData(EntityID e)
+```
+
+Checks if entity has this component type
+
+**Parameters**
+
+- `e`: Target entity
+
+**Returns:** True if component exists
+
+### `GetData`
+
+```cpp
+T* GetData(EntityID e)
+```
+
+Gets pointer to entity's component
+
+**Parameters**
+
+- `e`: Target entity
+
+**Returns:** Pointer to component, nullptr if not found
+
+### `RemoveData`
+
+```cpp
+void RemoveData(EntityID e)
+```
+
+Removes component from entity Uses swap and pop for O(1) removal
+
+**Parameters**
+
+- `e`: Target entity
+
+### `OnAllEntitiesDestroyed`
+
+```cpp
+void OnAllEntitiesDestroyed() override
+```
+
+Removes all components Called when all entities are destroyed
+
+### `OnEntityDestroyed`
+
+```cpp
+void OnEntityDestroyed(EntityID e) override
+```
+
+Removes component for a specific entity Called when an entity is destroyed
+
+**Parameters**
+
+- `e`: Destroyed entity

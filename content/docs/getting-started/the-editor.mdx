@@ -1,0 +1,63 @@
+---
+title: The editor
+description: A tour of the Nova Editor's launcher, panels, menus and shortcuts.
+---
+
+The Nova Editor is where you create projects, build scenes and run your game. It is built with
+Dear ImGui, and its panels can be docked, rearranged and closed.
+
+## Project launcher
+
+When the editor starts, the launcher lists your recent projects.
+
+- **New Project** asks for a name and a location, then creates the project folder.
+- **Open Folder...** opens an existing project (any folder with a `project.nova` file).
+- Right-click a recent project to pin it, remove it from the list or move it to the Recycle Bin.
+
+## Panels
+
+| Panel | What it does |
+|---|---|
+| **Scene** | The viewport. Shows the open scene, with tabs for each open scene. Select entities by clicking them and move them with the gizmo. The toolbar has **Build & Run** and **Compile Scripts**. |
+| **Hierarchy** | Every entity in the scene, as a tree. Drag an entity onto another to make it a child. Right-click for **Create Child Entity**, **Rename**, **Move Up/Down**, **Unparent** and **Delete**. |
+| **Inspector** | The components of the selected entity. Edit values directly, use **Add Component** to add one, and right-click a component to copy, paste values, reset or remove it. |
+| **Asset Browser** | The project folder. Create folders, import files, open scenes and show files in Explorer. |
+| **Console** | Log messages from the engine, the editor and your scripts. Select a message to see its details. |
+
+Show or hide panels from the **View** menu. **View › Reset Layout** puts everything back.
+
+## Menus
+
+| Menu | Contains |
+|---|---|
+| **File** | New, open and save scenes; new and open projects; close project; exit |
+| **Edit** | Undo, redo, copy, paste, duplicate and delete |
+| **Project** | **Input** (the input map), **Physics** and **Resolution** settings |
+| **View** | Show or hide panels; reset layout |
+| **Help** | Docs and About |
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| <kbd>Ctrl+N</kbd> | New scene |
+| <kbd>Ctrl+O</kbd> | Open scene |
+| <kbd>Ctrl+S</kbd> | Save scene |
+| <kbd>Ctrl+Shift+S</kbd> | Save scene as |
+| <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd> | Undo / redo |
+| <kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd> | Copy / paste entities |
+| <kbd>Ctrl+D</kbd> | Duplicate |
+| <kbd>Del</kbd> | Delete |
+| <kbd>F2</kbd> | Rename |
+
+## Edit mode and running the game
+
+The editor shows your scene in **edit mode**: transforms and tilemaps update, and sprites are
+drawn, but physics and behaviors do not run. To play the game, press **Build & Run** in the Scene
+panel. The editor builds the game with CMake and starts it in its own window. Build messages
+appear in the **Build Output** window.
+
+**Compile Scripts** builds only your behaviors and reloads them into the editor, so new behaviors
+and their fields appear in the inspector. See [Scripting](/docs/manual/scripting).
+
+Next: [make your first game](/docs/getting-started/your-first-game).

@@ -1,0 +1,32 @@
+---
+title: "Types and constants"
+description: "Type aliases, constants and macros in the Core module."
+---
+
+
+## Type aliases
+
+| Name | Type | Header | Description |
+|---|---|---|---|
+| `EntityID` | `uint32_t` | `Core/ECS/Types.h` |  |
+| `ComponentID` | `uint8_t` | `Core/ECS/Types.h` |  |
+| `Signature` | `std::bitset<MAX_COMPONENTS>` | `Core/ECS/Types.h` |  |
+
+## Constants
+
+| Name | Type | Value | Header | Description |
+|---|---|---|---|---|
+| `MAX_ENTITIES` | `std::uint32_t` | `std::numeric_limits<std::uint32_t>::max()` | `Core/ECS/Constants.h` |  |
+| `MAX_COMPONENTS` | `std::uint8_t` | `32` | `Core/ECS/Constants.h` |  |
+| `INVALID_ENTITY` | `uint32_t` |   | `Core/ECS/Constants.h` |  |
+| `MAX_PAGE_SIZE` | `size_t` | `1024` | `Core/ECS/Constants.h` |  |
+
+## Macros
+
+### `REGISTER_BEHAVIOR`
+
+```cpp
+#define REGISTER_BEHAVIOR(ClassName)
+```
+
+Defined in `Core/Behavior/BehaviorRegistry.h`.

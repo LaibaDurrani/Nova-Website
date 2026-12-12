@@ -1,0 +1,131 @@
+---
+title: "EntityManager"
+description: "Manages entity creation, deletion, and signatures."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/ECS/EntityManager.h>`
+
+Uses dynamic growth to avoid preallocating MAX_ENTITIES
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`Init`](#init)`()`  |
+| `bool` | [`IsActive`](#isactive)`(EntityID entity)`  |
+| `EntityID` | [`CreateEntity`](#createentity)`()`  |
+| `void` | [`DeleteEntity`](#deleteentity)`(EntityID entity)`  |
+| `bool` | [`ReclaimEntity`](#reclaimentity)`(EntityID entity)`  |
+| `void` | [`ClearEntites`](#clearentites)`()`  |
+| `uint32_t` | [`GetEntityCount`](#getentitycount)`()`  |
+| `void` | [`SetSignature`](#setsignature)`(EntityID entity, Signature signature)`  |
+| `Signature` | [`GetSignature`](#getsignature)`(EntityID entity)`  |
+
+## Method descriptions
+
+### `Init`
+
+```cpp
+void Init()
+```
+
+Initializes entity manager with initial capacity.
+
+### `IsActive`
+
+```cpp
+bool IsActive(EntityID entity)
+```
+
+Checks if an entity ID is currently active.
+
+**Parameters**
+
+- `entity`: Entity ID to check
+
+**Returns:** True if entity exists and is active
+
+### `CreateEntity`
+
+```cpp
+EntityID CreateEntity()
+```
+
+Creates a new entity ID.
+
+**Returns:** New unique entity ID
+
+### `DeleteEntity`
+
+```cpp
+void DeleteEntity(EntityID entity)
+```
+
+Deletes an entity, making its ID available for reuse.
+
+**Parameters**
+
+- `entity`: Entity ID to delete
+
+### `ReclaimEntity`
+
+```cpp
+bool ReclaimEntity(EntityID entity)
+```
+
+Deletes all entities and resets manager to initial state.
+
+Reactivates a previously deleted entity ID (used by undo/redo)
+
+**Parameters**
+
+- `entity`: ID to bring back
+
+**Returns:** False if the ID is in use or isn't available
+
+### `ClearEntites`
+
+```cpp
+void ClearEntites()
+```
+
+*No description yet.*
+
+### `GetEntityCount`
+
+```cpp
+uint32_t GetEntityCount()
+```
+
+Returns current number of active entities.
+
+**Returns:** Active entity count
+
+### `SetSignature`
+
+```cpp
+void SetSignature(EntityID entity, Signature signature)
+```
+
+Sets the component signature for an entity.
+
+**Parameters**
+
+- `entity`: Target entity
+- `signature`: Bitset of component types
+
+### `GetSignature`
+
+```cpp
+Signature GetSignature(EntityID entity)
+```
+
+Gets the component signature for an entity.
+
+**Parameters**
+
+- `entity`: Target entity
+
+**Returns:** [`Signature`](/docs/api/core/types) bitset

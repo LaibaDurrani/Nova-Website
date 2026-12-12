@@ -1,0 +1,60 @@
+---
+title: Architecture
+description: Nova's modules, what each is responsible for and how they depend on each other.
+---
+
+Nova is split into modules. Each is a Visual Studio project that builds a static library, except
+the Editor, which is an application.
+
+| Module | Responsibility | Key types |
+|---|---|---|
+| **Core** | ECS, math, logging, services, behavior scripting, transforms | `ECS`, `SparseSet`, `Behavior`, `Services`, `Debug`, `Vector2` |
+| **Platform** | Window and input, on GLFW | `Window`, `InputMap` |
+| **Graphics** | OpenGL renderer, textures, fonts, sprites, cameras | `Renderer`, `Texture`, `Sprite2D`, `Camera2D` |
+| **Physics** | 2D physics on Box2D | `RigidBody2D`, `RigidBodySystem2D` |
+| **World** | World-building systems: tilemaps | `Tilemap2D`, `TilemapSystem2D` |
+| **Runtime** | Brings the modules together: engine start-up, game loop, scenes, asset loading | `Engine`, `SceneManager`, `ContentLoader` |
+| **Editor** | The Nova Editor application | `EditorApp`, panels, `ProjectManager`, `ScriptHost` |
+
+## Dependencies
+
+```text
+Editor   → Runtime
+Runtime  → World, Physics, Graphics, Platform, Core
+World    → Graphics, Physics, Core
+Graphics → Platform, Core
+Physics  → Core
+Platform → Core
+Core     → (nothing)
+```
+
+- **Core depends on nothing else in Nova.** Every other module depends on Core.
+- Dependencies only point downwards: Graphics, Physics, World and Platform never depend on
+  Runtime or the Editor.
+- **World** builds on Graphics (tile layers are sprites) and Physics (tile collision is static
+  bodies).
+- **Runtime** owns one of everything and wires it together.
+- The **Editor** sits on top of Runtime and is the only module that uses Dear ImGui.
+
+Keeping Core at the bottom means the ECS and math can be tested and reused without a window, a GPU
+or physics.
+
+## Third-party libraries
+
+| Library | Used by |
+|---|---|
+| GLFW, glad | Platform, Graphics |
+| stb, FreeType | Graphics (images and fonts) |
+| Box2D | Physics |
+| nlohmann/json | Runtime, World, Editor (scene, map and settings files) |
+| Dear ImGui, ImGuizmo | Editor |
+| Jolt Physics, OpenAL Soft | Planned 3D physics and audio; Jolt is initialised at start-up |
+
+All are installed with vcpkg from `vcpkg.json`.
+
+## The SDK
+
+Games are not built inside the engine solution. After the Editor builds, `stage_sdk.bat` copies
+the six engine modules' headers and libraries, the vcpkg packages and `NovaConfig.cmake` into an
+`sdk` folder. Game projects find it with CMake's `find_package(Nova)` and link `Nova::Engine`. See
+[Building from source](/docs/engine-details/building-from-source).

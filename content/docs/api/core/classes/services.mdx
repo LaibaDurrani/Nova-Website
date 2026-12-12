@@ -1,0 +1,82 @@
+---
+title: "Services"
+description: "Services in the Nova API."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/Services.h>`
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`Init`](#init)`()` *static* |
+| `void` | [`Shutdown`](#shutdown)`()` *static* |
+| `Services&` | [`Get`](#get)`()` *static* |
+| `bool` | [`Has`](#has)`()` *static* *template* |
+| `T*` | [`Fetch`](#fetch)`()` *static* *template* |
+| `void` | [`Register`](#register)`(T *service)` *static* *template* |
+| `void` | [`Unregister`](#unregister)`()` *static* *template* |
+
+## Method descriptions
+
+### `Init`
+
+```cpp
+static void Init()
+```
+
+*No description yet.*
+
+### `Shutdown`
+
+```cpp
+static void Shutdown()
+```
+
+*No description yet.*
+
+### `Get`
+
+```cpp
+static Services& Get()
+```
+
+*No description yet.*
+
+### `Has`
+
+```cpp
+template <typename T>
+static bool Has()
+```
+
+*No description yet.*
+
+### `Fetch`
+
+```cpp
+template <typename T>
+static T* Fetch()
+```
+
+*No description yet.*
+
+### `Register`
+
+```cpp
+template <typename T>
+static void Register(T *service)
+```
+
+*No description yet.*
+
+### `Unregister`
+
+```cpp
+template <typename T>
+static void Unregister()
+```
+
+*No description yet.*

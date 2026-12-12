@@ -1,0 +1,76 @@
+---
+title: Editor internals
+description: "How the Nova Editor is put together: panels, the shared context, undo and redo, and script hot-reloading."
+---
+
+The editor is the `Editor` project. It runs the engine in edit mode and draws its interface with
+Dear ImGui (with docking) and ImGuizmo.
+
+## Structure
+
+| Part | Files | Role |
+|---|---|---|
+| `EditorApp` | `EditorApp.h/.cpp` | Window, main menu, dock space, frame loop, About dialog |
+| Panels | `Panels/` | `ScenePanel`, `HierarchyPanel`, `InspectorPanel`, `AssetBrowserPanel`, `ConsolePanel`, `InputMapPanel`, `ProjectSettingsPanel` |
+| Project | `Project/` | `ProjectLauncher`, `ProjectManager`, `ProjectSettings`, `ScriptHost` |
+| Scene | `Scene/` | The open scene and `SceneSerializer`, which reads and writes `.nvsn` files |
+| Inspector fields | `Inspector/EditorFields` | The ImGui implementation of `Inspectables` |
+| Shared state | `Context.h`, `CommandHistory.h` | Selection, active scene, undo history |
+
+## The editor context
+
+Panels do not talk to each other directly. They share an `EditorContext`:
+
+- `selection` and `selectedEntity`: what is selected, set by the Hierarchy and Scene panels and
+  read by the Inspector;
+- `activeSceneRef` and `activeScenePath`: the scene in the focused tab;
+- `history`: the undo and redo stacks;
+- `scenePanelRef`: so other panels can ask the Scene panel to open a scene or rebuild scripts.
+
+## Undo and redo
+
+Every change that can be undone goes through `CommandHistory`. A command has `Execute` and `Undo`;
+`LambdaCommand` builds one from two functions.
+
+```cpp
+ctx.history.Execute(std::make_unique<LambdaCommand>(
+    [=] { /* do */ },
+    [=] { /* undo */ }));
+```
+
+- Executing a new command clears the redo stack.
+- The history keeps the last **100** commands.
+- Entity deletion is undone with `ECS::SnapshotEntity`, which recreates the entity with the same
+  ID through `EntityManager::ReclaimEntity`. Inspector edits use `SnapshotComponents`, and duplicate
+  and paste use `CaptureEntity`. See [ECS internals](/docs/engine-details/ecs-internals).
+
+## How inspector fields work
+
+Components and behaviors describe their fields through `ReflectFields(Inspectables&)`.
+`Inspectables` is an abstract interface in Core; `EditorFields` implements it with ImGui widgets.
+This keeps Core free of any editor or ImGui code, and the same description could drive other
+tools, such as a serializer.
+
+## Script hot-reloading
+
+`ScriptHost` compiles and loads a project's behaviors:
+
+1. **Build** (on a background thread): run `cmake -S <project> -B <project>/build
+   -DNOVA_SDK_DIR=<sdk>` to configure, then `cmake --build --target GameScripts`. Output goes to
+   `build/build.log`.
+2. **Unload**: call `onBeforeUnload` to destroy every live behavior instance, then free the old
+   library.
+3. **Load**: copy the new `GameScripts` DLL to a new numbered file and load the copy, so the
+   original can be rebuilt while the editor is running. Static `REGISTER_BEHAVIOR` objects in the
+   DLL run as it loads and add each behavior to the `BehaviorRegistry`.
+
+Behaviors must be destroyed before the library is unloaded, because their code (including their
+destructors) lives in it.
+
+## Projects
+
+`ProjectManager` creates and opens projects and keeps the recent-projects list in
+`%APPDATA%\NovaEditor\recent_projects.txt`. Creating a project writes `project.nova`,
+`CMakeLists.txt`, `.gitignore` and `src/main.cpp` from templates and creates the `assets`,
+`scenes`, `scripts` and `build` folders. Opening an older project upgrades its `CMakeLists.txt`
+if needed. See [File formats](/docs/engine-details/file-formats).

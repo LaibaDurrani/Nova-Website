@@ -1,0 +1,4 @@
+{
+  "title": "Engine details",
+  "pages": ["architecture", "game-loop", "ecs-internals", "sparse-sets", "editor-internals", "building-from-source", "file-formats"]
+}

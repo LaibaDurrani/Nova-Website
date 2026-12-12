@@ -1,0 +1,147 @@
+---
+title: Entities, components and systems
+description: Create entities, add and query components, and write your own systems with the ECS API.
+---
+
+Everything in a Nova scene is an entity with components, processed by systems. This page shows the
+`Nova::ECS` API you use from code. For the ideas behind it, read
+[Key concepts](/docs/getting-started/key-concepts) first.
+
+## Getting the ECS
+
+The engine owns one `ECS` and registers it as a [service](/docs/manual/logging-and-services):
+
+```cpp
+#include <Core/ECS/ECS.h>
+#include <Core/Services.h>
+
+Nova::ECS* ecs = Nova::Services::Fetch<Nova::ECS>();
+```
+
+Inside a [behavior](/docs/manual/scripting) you rarely need it: `GetComponent<T>()`,
+`HasComponent<T>()` and `AddComponent<T>()` work on the behavior's own entity.
+
+## Entities
+
+```cpp
+Nova::EntityID e = ecs->CreateEntity();
+
+if (ecs->EntityExists(e))
+    ecs->DeleteEntity(e);          // also removes all its components
+
+size_t count = ecs->GetEntityCount();
+```
+
+`EntityID` is a 32-bit number. IDs of deleted entities are reused, so do not keep an ID after its
+entity is deleted.
+
+## Components
+
+A component is a plain struct. Every component type must be registered once before use; the
+engine registers its own types at start-up.
+
+```cpp
+ecs->AddComponent(e, Nova::Transform2D(Nova::Vector2(100.0f, 200.0f)));
+
+if (ecs->HasComponent<Nova::Transform2D>(e))
+{
+    Nova::Transform2D* t = ecs->GetComponent<Nova::Transform2D>(e);
+    t->position.x += 10.0f;
+}
+
+ecs->RemoveComponent<Nova::Transform2D>(e);
+```
+
+- `AddComponent` on an entity that already has that component overwrites it.
+- `GetComponent` returns `nullptr` if the entity does not have the component. Always check.
+- Pointers returned by `GetComponent` can move when other entities gain or lose that component.
+  Do not store them between frames; fetch them again.
+
+### Built-in components
+
+| Component | Header | Purpose |
+|---|---|---|
+| `Transform2D` | `<Core/Components/Transform2D.h>` | Local position, rotation and scale |
+| `WorldTransform2D` | `<Core/Components/WorldTransform2D.h>` | Final position after parenting (computed) |
+| `Parent` | `<Core/Components/Parent.h>` | The entity's parent |
+| `BehaviorScript` | `<Core/Components/BehaviorScript.h>` | Attaches a behavior |
+| `Sprite2D` | `<Graphics/Components/Sprite2D.h>` | Image and animation |
+| `Camera2D` | `<Graphics/Components/Camera2D.h>` | 2D camera |
+| `RigidBody2D` | `<Physics/Components/RigidBody2D.h>` | Physics body |
+| `Tilemap2D` | `<World/Components/Tilemap2D.h>` | Tile-based level |
+
+### Custom components
+
+You can register your own component types:
+
+```cpp
+struct Health
+{
+    int current = 100;
+    int max = 100;
+};
+
+ecs->RegisterComponent<Health>();
+ecs->AddComponent(e, Health{ 50, 100 });
+```
+
+Nova supports up to **32** component types in total, including the built-in ones.
+
+<Callout type="warn" title="Custom components and the editor">
+  The editor and scene files only know the built-in components. A custom component is not shown in
+  the inspector and is not saved with the scene. For data you want to edit and save, use fields on
+  a behavior instead.
+</Callout>
+
+## Systems
+
+A system derives from `Nova::ISystem`. Its `entities` set always holds exactly the entities that
+have every component in the system's **signature**.
+
+```cpp
+#include <Core/ECS/ISystem.h>
+
+struct RegenSystem : public Nova::ISystem
+{
+    void Update(float dt) override
+    {
+        auto* ecs = Nova::Services::Fetch<Nova::ECS>();
+        for (Nova::EntityID e : entities)
+        {
+            Health* h = ecs->GetComponent<Health>(e);
+            h->current = std::min(h->max, h->current + 1);
+        }
+    }
+
+    void OnEntityAdded(Nova::EntityID e) override {}    // e now matches the signature
+    void OnEntityRemoved(Nova::EntityID e) override {}  // e no longer matches
+    void OnAllEntitiesRemoved() override {}             // the scene was cleared
+};
+```
+
+Register the system and declare which components it needs:
+
+```cpp
+auto regen = ecs->RegisterSystem<RegenSystem>();
+ecs->AddComponentToSystem<Health, RegenSystem>();
+```
+
+From then on, any entity that gains a `Health` component is added to `regen->entities`, and
+`OnEntityAdded` is called. You call `regen->Update(dt)` yourself, for example from a behavior or
+from your game's `main.cpp`.
+
+## Saving and restoring entities
+
+The ECS can capture an entity's components so it can be restored or copied later. The editor uses
+this for undo, redo and duplicate:
+
+| Function | Returns |
+|---|---|
+| `SnapshotComponents(e)` | A function that restores `e`'s current component values |
+| `SnapshotEntity(e)` | A function that recreates `e`, with the same ID, after it is deleted |
+| `CaptureEntity(e)` | A function that creates a new entity with copies of `e`'s components |
+
+Only copyable components are captured.
+
+See also: [ECS internals](/docs/engine-details/ecs-internals) and
+[Sparse-set storage](/docs/engine-details/sparse-sets).

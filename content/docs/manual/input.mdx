@@ -1,0 +1,65 @@
+---
+title: Input
+description: Read the keyboard and mouse with named input actions.
+---
+
+Nova reads input through `Nova::InputMap`. Instead of checking keys directly, you usually define
+**actions** such as `jump` or `left`, bind keys to them, and check the actions in code. Players
+can then rebind keys without code changes.
+
+## Defining actions
+
+Open **Project › Input**. Choose **+ Add Action**, name it, then choose **Press a Key...** and press
+the key to bind. Actions are saved in [`settings.json`](/docs/manual/project-settings) and loaded
+when the game starts.
+
+## Reading actions
+
+```cpp
+#include <Platform/InputMap.h>
+#include <Core/Services.h>
+
+auto* input = Nova::Services::Fetch<Nova::InputMap>();
+
+if (input->IsButtonJustPressed("jump"))   { /* pressed this frame */ }
+if (input->IsButtonPressed("fire"))       { /* held down */ }
+if (input->IsButtonJustReleased("fire"))  { /* released this frame */ }
+
+float x = input->GetAxis("left", "right");                       // -1, 0 or 1
+Nova::Vector2 dir = input->GetVector("left", "right", "up", "down");
+```
+
+| Function | Returns |
+|---|---|
+| `IsButtonPressed(action)` | `true` while the key is held |
+| `IsButtonReleased(action)` | `true` while the key is up |
+| `IsButtonJustPressed(action)` | `true` only on the frame the key goes down |
+| `IsButtonJustReleased(action)` | `true` only on the frame the key goes up |
+| `GetAxis(neg, pos)` | -1 to 1 from two actions |
+| `GetVector(negX, posX, negY, posY)` | A `Vector2` from four actions |
+
+## Raw keys
+
+To check a key without an action, use the `Raw` functions with a GLFW key code:
+
+```cpp
+if (input->IsRawInputJustPressed(GLFW_KEY_ESCAPE)) { /* ... */ }
+Nova::Vector2 move = input->GetRawInputVector(GLFW_KEY_A, GLFW_KEY_D, GLFW_KEY_W, GLFW_KEY_S);
+```
+
+## Mouse
+
+```cpp
+int x, y;
+input->GetLocalCursorPosition(&x, &y);   // relative to the window
+input->GetGlobalMousePosition(&x, &y);   // relative to the screen
+```
+
+## Binding from code
+
+```cpp
+input->Bind("jump", GLFW_KEY_SPACE);
+input->ClearBindings();
+```
+
+Each action is bound to one key.

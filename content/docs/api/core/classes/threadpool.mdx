@@ -1,0 +1,58 @@
+---
+title: "ThreadPool"
+description: "ThreadPool in the Nova API."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/ThreadPool.h>`
+
+## Constructors
+
+| Constructor |
+|---|
+| [`ThreadPool`](#threadpool)`(size_t numThreads=0)` |
+| [`~ThreadPool`](#threadpool-1)`()` |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `size_t` | [`GetThreadCount`](#getthreadcount)`() const`  |
+| `void` | [`ParallelFor`](#parallelfor)`(size_t itemCount, const std::function< void(size_t workerIdx, size_t start, size_t end)> &fn)`  |
+
+## Constructor descriptions
+
+### `ThreadPool`
+
+```cpp
+explicit ThreadPool(size_t numThreads=0)
+```
+
+*No description yet.*
+
+### `~ThreadPool`
+
+```cpp
+~ThreadPool()
+```
+
+*No description yet.*
+
+## Method descriptions
+
+### `GetThreadCount`
+
+```cpp
+size_t GetThreadCount() const
+```
+
+*No description yet.*
+
+### `ParallelFor`
+
+```cpp
+void ParallelFor(size_t itemCount, const std::function< void(size_t workerIdx, size_t start, size_t end)> &fn)
+```
+
+*No description yet.*

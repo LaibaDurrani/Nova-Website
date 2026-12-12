@@ -1,0 +1,58 @@
+---
+title: "ISystem"
+description: "Base interface for all systems with a set of entities."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/ECS/ISystem.h>`  
+**Inherited by:** [`CameraSystem2D`](/docs/api/graphics/structs/camerasystem2d), [`RigidBodySystem2D`](/docs/api/physics/classes/rigidbodysystem2d), [`ScriptSystem`](/docs/api/core/structs/scriptsystem), [`SpriteSystem2D`](/docs/api/graphics/structs/spritesystem2d), [`TilemapSystem2D`](/docs/api/world/classes/tilemapsystem2d), [`TransformSystem2D`](/docs/api/runtime/classes/transformsystem2d)
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `std::unordered_set<EntityID>` | `entities` |   |  |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`Update`](#update)`(float dt)=0` *pure virtual* |
+| `void` | [`OnEntityAdded`](#onentityadded)`(EntityID e)=0` *pure virtual* |
+| `void` | [`OnEntityRemoved`](#onentityremoved)`(EntityID e)=0` *pure virtual* |
+| `void` | [`OnAllEntitiesRemoved`](#onallentitiesremoved)`()=0` *pure virtual* |
+
+## Method descriptions
+
+### `Update`
+
+```cpp
+virtual void Update(float dt)=0
+```
+
+*No description yet.*
+
+### `OnEntityAdded`
+
+```cpp
+virtual void OnEntityAdded(EntityID e)=0
+```
+
+*No description yet.*
+
+### `OnEntityRemoved`
+
+```cpp
+virtual void OnEntityRemoved(EntityID e)=0
+```
+
+*No description yet.*
+
+### `OnAllEntitiesRemoved`
+
+```cpp
+virtual void OnAllEntitiesRemoved()=0
+```
+
+*No description yet.*

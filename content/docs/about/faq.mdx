@@ -1,0 +1,49 @@
+---
+title: Frequently asked questions
+description: Short answers to common questions about Nova.
+---
+
+## Is Nova free?
+
+Yes. Nova is free and open source under the [GNU GPL v3](/docs/about/license).
+
+## What language do I write games in?
+
+C++. Gameplay is written as [behaviors](/docs/manual/scripting): C++ classes that the editor
+compiles into a library and attaches to entities. There is no separate scripting language.
+
+## Can I make 3D games?
+
+Not yet. Nova has a working 2D toolset. 3D rendering and physics are planned.
+
+## Does Nova have audio?
+
+Not yet. Audio is planned.
+
+## Which platforms does Nova support?
+
+The editor and games run on Windows. Linux is planned. See
+[System requirements](/docs/about/system-requirements).
+
+## Is there a download?
+
+Not yet. Until the first release, you [build the editor from source](/docs/getting-started/installation).
+
+## How is Nova different from Unity or Godot?
+
+Nova is much smaller. Everything is built on an ECS, and everything (engine, editor and gameplay)
+is C++. The aim is an engine you can read and understand completely, not a replacement for a
+large general-purpose engine.
+
+## Do I need to know ECS?
+
+No. [Key concepts](/docs/getting-started/key-concepts) explains everything you need. If you
+have used components in Unity or nodes in Godot, most ideas will feel familiar.
+
+## Can I use maps made in Tiled?
+
+Yes. A [Tilemap2D](/docs/manual/tilemaps) loads maps saved from Tiled in JSON format.
+
+## I found a bug. Where do I report it?
+
+See [Contributing](/docs/community/contributing).

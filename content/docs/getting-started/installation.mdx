@@ -1,0 +1,89 @@
+---
+title: Installation
+description: Build the Nova Editor from source on Windows.
+---
+
+Nova has no packaged release yet, so you build the editor yourself. This takes a few minutes the
+first time, most of it spent installing libraries.
+
+Check the [system requirements](/docs/about/system-requirements) first. You need Visual Studio
+2026 with the C++ workload, vcpkg, CMake and Git.
+
+<Steps>
+<Step>
+
+### Get the source
+
+Clone the Nova repository and open the folder:
+
+```powershell
+git clone <repository-url> Nova
+cd Nova
+```
+
+</Step>
+<Step>
+
+### Install the libraries
+
+Nova's third-party libraries are listed in `vcpkg.json`. If you have not already, integrate vcpkg
+with Visual Studio once:
+
+```powershell
+vcpkg integrate install
+```
+
+With vcpkg manifest mode on, Visual Studio installs the libraries into `vcpkg_installed/` in the
+repository the first time you build. This can take a while.
+
+</Step>
+<Step>
+
+### Build the solution
+
+1. Open `TheWorldEngine.sln` in Visual Studio.
+2. Choose the **x64** platform and the **Debug** or **Release** configuration.
+3. Right-click **Editor** in Solution Explorer and choose **Set as Startup Project**.
+4. Choose **Build › Build Solution**.
+
+When the Editor finishes building, a post-build step runs `stage_sdk.bat`. It copies the engine
+headers, libraries and dependencies into an `sdk` folder next to the editor. The editor uses this
+SDK to compile your games.
+
+</Step>
+<Step>
+
+### Run the editor
+
+Press <kbd>F5</kbd> in Visual Studio, or run the executable directly:
+
+```text
+Editor\bin\x64\<Configuration>\Output\Editor.exe
+```
+
+The project launcher opens. Continue with [the editor tour](/docs/getting-started/the-editor).
+
+</Step>
+</Steps>
+
+## What gets built
+
+| Output | Location |
+|---|---|
+| Engine libraries (`Core.lib`, `Graphics.lib` …) | `<Module>\bin\x64\<Configuration>\Output\` |
+| The editor | `Editor\bin\x64\<Configuration>\Output\` |
+| The SDK used to build games | `Editor\bin\x64\<Configuration>\Output\sdk\` |
+
+## Troubleshooting
+
+**"Nova SDK does not exist" when compiling scripts.** The editor looks for the `sdk` folder next
+to `Editor.exe`. Build the Editor project again so `stage_sdk.bat` runs, and check its output in
+the Visual Studio **Output** window for warnings.
+
+**"*Module*.lib not found" warnings from `stage_sdk.bat`.** Build the whole solution, not just the
+Editor, for the same configuration.
+
+**`cmake` is not recognised.** Install CMake and make sure it is on your `PATH`; the editor runs
+it to build game projects.
+
+For details of the build, see [Building from source](/docs/engine-details/building-from-source).

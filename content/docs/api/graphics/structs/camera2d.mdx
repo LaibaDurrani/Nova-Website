@@ -1,0 +1,152 @@
+---
+title: "Camera2D"
+description: "A 2D camera component for viewport management."
+---
+
+
+**Module:** Graphics  
+**Header:** `#include <Graphics/Components/Camera2D.h>`
+
+## Constructors
+
+| Constructor |
+|---|
+| [`Camera2D`](#camera2d)`(bool isMain=false, float m_zoom=1.0f, std::array< float, 4 > m_boundaries={ -INFINITY, INFINITY, -INFINITY, INFINITY })` |
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `bool` | `isMain` |   |  |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`ReflectFields`](#reflectfields)`(Inspectables &fields)`  |
+| `float` | [`GetZoom`](#getzoom)`() const`  |
+| `void` | [`SetZoom`](#setzoom)`(float newZoom)`  |
+| `std::array<float, 4>` | [`GetBoundaries`](#getboundaries)`() const`  |
+| `void` | [`SetBoundaries`](#setboundaries)`(std::array< float, 4 > newBoundaries)`  |
+| `const Vector2&` | [`GetOffset`](#getoffset)`() const`  |
+| `void` | [`SetOffset`](#setoffset)`(const Vector2 &newOffset)`  |
+| `void` | [`GetViewPortSize`](#getviewportsize)`(int &outWidth, int &outHeight) const`  |
+| `void` | [`SetViewportSize`](#setviewportsize)`(int width, int height)`  |
+
+## Constructor descriptions
+
+### `Camera2D`
+
+```cpp
+Camera2D(bool isMain=false, float m_zoom=1.0f, std::array< float, 4 > m_boundaries={ -INFINITY, INFINITY, -INFINITY, INFINITY })
+```
+
+Construct a new Camera 2D object.
+
+**Parameters**
+
+- `isMainCamera`: Whether this is the primary camera
+- `m_zoom`: Initial zoom level
+- `m_boundaries`: Camera movement limits \{left, right, top, bottom\}
+
+## Method descriptions
+
+### `ReflectFields`
+
+```cpp
+void ReflectFields(Inspectables &fields)
+```
+
+*No description yet.*
+
+### `GetZoom`
+
+```cpp
+float GetZoom() const
+```
+
+Get the current zoom level.
+
+**Returns:** Current zoom float
+
+### `SetZoom`
+
+```cpp
+void SetZoom(float newZoom)
+```
+
+Set the zoom level (clamped to a minimum of 0.01).
+
+**Parameters**
+
+- `newZoom`: The desired zoom level
+
+### `GetBoundaries`
+
+```cpp
+std::array<float, 4> GetBoundaries() const
+```
+
+Get the current camera movement boundaries.
+
+**Returns:** Array of \{left, right, top, bottom\} boundaries
+
+### `SetBoundaries`
+
+```cpp
+void SetBoundaries(std::array< float, 4 > newBoundaries)
+```
+
+Set camera boundaries. Adjusts if boundaries are smaller than viewport.
+
+**Parameters**
+
+- `newBoundaries`: Array of \{left, right, top, bottom\} constraints
+
+### `GetOffset`
+
+```cpp
+const Vector2& GetOffset() const
+```
+
+Get the current camera offset (position).
+
+**Returns:** The camera's current coordinate offset
+
+### `SetOffset`
+
+```cpp
+void SetOffset(const Vector2 &newOffset)
+```
+
+Set the camera offset, clamped within defined boundaries.
+
+**Parameters**
+
+- `newOffset`: The desired position
+
+### `GetViewPortSize`
+
+```cpp
+void GetViewPortSize(int &outWidth, int &outHeight) const
+```
+
+Get the current viewport dimensions.
+
+**Parameters**
+
+- `width`: Output parameter for width
+- `height`: Output parameter for height
+
+### `SetViewportSize`
+
+```cpp
+void SetViewportSize(int width, int height)
+```
+
+Set the viewport dimensions.
+
+**Parameters**
+
+- `width`: New width in pixels
+- `height`: New height in pixels

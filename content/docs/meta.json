@@ -1,0 +1,13 @@
+{
+  "title": "Nova",
+  "pages": [
+    "index",
+    "about",
+    "getting-started",
+    "manual",
+    "engine-details",
+    "community",
+    "---Engine API---",
+    "api"
+  ]
+}

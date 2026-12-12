@@ -1,0 +1,55 @@
+---
+title: Math types
+description: Vector2, colours, rectangles and matrices.
+---
+
+Nova's math types are in `<Core/Utilities/...>`, in the `Nova` namespace.
+
+## Vector2
+
+A 2D vector of floats, used for positions, velocities and sizes.
+
+```cpp
+#include <Core/Utilities/Vector2.h>
+
+Nova::Vector2 a(3.0f, 4.0f);
+Nova::Vector2 b = a * 2.0f + Nova::Vector2::RIGHT;
+
+float length = a.Magnitude();          // 5
+Nova::Vector2 dir = a.Normalize();     // length 1
+float d = Nova::Vector2::Dot(a, b);
+```
+
+- Operators: `+`, `-`, `*` and `/` by a float, `+=`, `-=`, `*=`, `/=`, `==`, `!=`.
+- Methods: `Magnitude`, `MagnitudeSquared`, `Normalize`, `Dot`, `Cross` and more.
+- Constants: `ZERO`, `ONE`, `UP` `(0, -1)`, `DOWN` `(0, 1)`, `LEFT`, `RIGHT`.
+
+`Vector3` and `Vector4` are also available.
+
+## Color
+
+An RGBA colour with 8-bit channels.
+
+```cpp
+#include <Core/Utilities/Color.h>
+
+Nova::Color red    = Nova::Color::RED;
+Nova::Color custom(255, 128, 0);          // r, g, b, a = 255
+Nova::Color fromHex("#3498db");
+Nova::Color fromHsv(200.0f, 0.5f, 0.9f);  // hue, saturation, value
+```
+
+Named colours include `RED`, `GREEN`, `BLUE`, `WHITE`, `BLACK`, `GRAY`, `YELLOW`, `CYAN`,
+`MAGENTA`, `ORANGE`, `PURPLE`, `PINK` and more.
+
+## Rectangle
+
+An axis-aligned rectangle with a position and size, used for sprite source and destination areas.
+
+## Matrices
+
+`Matrix3x2`, `Matrix3x3` and `Matrix4x4` are used by the renderer, for example
+`Matrix4x4::CreateOrthographicOffCenter` for the 2D projection. Most games do not need them
+directly.
+
+For every function, see the [API reference](/docs/api).

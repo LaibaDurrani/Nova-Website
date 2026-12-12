@@ -1,0 +1,193 @@
+---
+title: "Inspectables"
+description: "Inspectables in the Nova API."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/Behavior/Inspectables.h>`
+
+## Constructors
+
+| Constructor |
+|---|
+| [`~Inspectables`](#inspectables)`()=default` *virtual* |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`Header`](#header)`(const char *label)=0` *pure virtual* |
+| `void` | [`ReadOnly`](#readonly)`(const char *name, const char *value)=0` *pure virtual* |
+| `void` | [`Float`](#float)`(const char *name, float *value, float speed=0.01f, float vmin=0.0f, float vmax=0.0f, bool allowInfinity=false, float infinitySign=1.0f)=0` *pure virtual* |
+| `void` | [`Float`](#float-1)`(const char *name, std::function< float()> get, std::function< void(float)> set, float speed=0.01f, float vmin=0.0f, float vmax=0.0f, bool allowInfinity=false, float infinitySign=1.0f)=0` *pure virtual* |
+| `void` | [`Int`](#int)`(const char *name, int *value, float speed=1.0f, int vmin=0, int vmax=0)=0` *pure virtual* |
+| `void` | [`Int`](#int-1)`(const char *name, std::function< int()> get, std::function< void(int)> set, float speed=1.0f, int vmin=0, int vmax=0)=0` *pure virtual* |
+| `void` | [`Vec2`](#vec2)`(const char *name, Vector2 *value, float speed=0.1f)=0` *pure virtual* |
+| `void` | [`Vec2`](#vec2-1)`(const char *name, std::function< Vector2()> get, std::function< void(Vector2)> set, float speed=0.1f)=0` *pure virtual* |
+| `void` | [`Bool`](#bool)`(const char *name, bool *value)=0` *pure virtual* |
+| `void` | [`Bool`](#bool-1)`(const char *name, std::function< bool()> get, std::function< void(bool)> set)=0` *pure virtual* |
+| `void` | [`String`](#string)`(const char *name, std::string *value)=0` *pure virtual* |
+| `void` | [`String`](#string-1)`(const char *name, std::function< std::string()> get, std::function< void(std::string)> set)=0` *pure virtual* |
+| `void` | [`Path`](#path)`(const char *label, std::string *path, const char *filterExt)=0` *pure virtual* |
+| `void` | [`Group`](#group)`(const char *label, std::function< void()> body)` *virtual* |
+| `void` | [`Enum`](#enum)`(const char *name, int *value, const char *const *items, int itemCount)` *virtual* |
+| `void` | [`Enum`](#enum-1)`(const char *name, std::function< int()> get, std::function< void(int)> set, const char *const *items, int itemCount)` *virtual* |
+| `void` | [`Disabled`](#disabled)`(bool disabled, std::function< void()> body)` *virtual* |
+| `void` | [`Button`](#button)`(const char *label, std::function< void()> onClick)` *virtual* |
+
+## Constructor descriptions
+
+### `~Inspectables`
+
+```cpp
+virtual ~Inspectables()=default
+```
+
+*No description yet.*
+
+## Method descriptions
+
+### `Header`
+
+```cpp
+virtual void Header(const char *label)=0
+```
+
+*No description yet.*
+
+### `ReadOnly`
+
+```cpp
+virtual void ReadOnly(const char *name, const char *value)=0
+```
+
+*No description yet.*
+
+### `Float`
+
+```cpp
+virtual void Float(const char *name, float *value, float speed=0.01f, float vmin=0.0f, float vmax=0.0f, bool allowInfinity=false, float infinitySign=1.0f)=0
+```
+
+*No description yet.*
+
+### `Float`
+
+```cpp
+virtual void Float(const char *name, std::function< float()> get, std::function< void(float)> set, float speed=0.01f, float vmin=0.0f, float vmax=0.0f, bool allowInfinity=false, float infinitySign=1.0f)=0
+```
+
+*No description yet.*
+
+### `Int`
+
+```cpp
+virtual void Int(const char *name, int *value, float speed=1.0f, int vmin=0, int vmax=0)=0
+```
+
+*No description yet.*
+
+### `Int`
+
+```cpp
+virtual void Int(const char *name, std::function< int()> get, std::function< void(int)> set, float speed=1.0f, int vmin=0, int vmax=0)=0
+```
+
+*No description yet.*
+
+### `Vec2`
+
+```cpp
+virtual void Vec2(const char *name, Vector2 *value, float speed=0.1f)=0
+```
+
+*No description yet.*
+
+### `Vec2`
+
+```cpp
+virtual void Vec2(const char *name, std::function< Vector2()> get, std::function< void(Vector2)> set, float speed=0.1f)=0
+```
+
+*No description yet.*
+
+### `Bool`
+
+```cpp
+virtual void Bool(const char *name, bool *value)=0
+```
+
+*No description yet.*
+
+### `Bool`
+
+```cpp
+virtual void Bool(const char *name, std::function< bool()> get, std::function< void(bool)> set)=0
+```
+
+*No description yet.*
+
+### `String`
+
+```cpp
+virtual void String(const char *name, std::string *value)=0
+```
+
+*No description yet.*
+
+### `String`
+
+```cpp
+virtual void String(const char *name, std::function< std::string()> get, std::function< void(std::string)> set)=0
+```
+
+*No description yet.*
+
+### `Path`
+
+```cpp
+virtual void Path(const char *label, std::string *path, const char *filterExt)=0
+```
+
+*No description yet.*
+
+### `Group`
+
+```cpp
+virtual void Group(const char *label, std::function< void()> body)
+```
+
+*No description yet.*
+
+### `Enum`
+
+```cpp
+virtual void Enum(const char *name, int *value, const char *const *items, int itemCount)
+```
+
+*No description yet.*
+
+### `Enum`
+
+```cpp
+virtual void Enum(const char *name, std::function< int()> get, std::function< void(int)> set, const char *const *items, int itemCount)
+```
+
+*No description yet.*
+
+### `Disabled`
+
+```cpp
+virtual void Disabled(bool disabled, std::function< void()> body)
+```
+
+*No description yet.*
+
+### `Button`
+
+```cpp
+virtual void Button(const char *label, std::function< void()> onClick)
+```
+
+*No description yet.*

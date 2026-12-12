@@ -1,0 +1,678 @@
+---
+title: "RigidBody2D"
+description: "RigidBody2D in the Nova API."
+---
+
+
+**Module:** Physics  
+**Header:** `#include <Physics/Components/RigidBody2D.h>`
+
+## Constructors
+
+| Constructor |
+|---|
+| [`RigidBody2D`](#rigidbody2d)`(const Vector2 &centerOffset, float r, RigidBodyType2D type=RigidBodyType2D::Dynamic, bool isSensor=false, float density=1.0f, float restitution=0.2f, float friction=0.5f, bool lockRotation=false, float linearDamping=0.0f, float angularDamping=0.0f)` |
+| [`RigidBody2D`](#rigidbody2d-1)`(const Vector2 &centerOffset, float w, float h, RigidBodyType2D type=RigidBodyType2D::Dynamic, bool isSensor=false, float density=1.0f, float restitution=0.2f, float friction=0.5f, bool lockRotation=false, float linearDamping=0.0f, float angularDamping=0.0f)` |
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `b2BodyId` | `body` | `b2_nullBodyId` |  |
+| `b2ShapeId` | `fixture` | `b2_nullShapeId` |  |
+| `Vector2` | `centerOffset` |   |  |
+| `Vector2` | `normal` |   |  |
+| `bool` | `isColliding` | `false` |  |
+| `Vector2` | `moveVelocity` |   |  |
+| `Vector2` | `slideVelocity` |   |  |
+| `bool` | `moveRequested` | `false` |  |
+| `Vector2` | `lastSyncedPosition` |   |  |
+| `float` | `lastSyncedRotation` | `0.0f` |  |
+| `Vector2` | `lastSyncedScale` |   |  |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `Shape2D` | [`GetShape`](#getshape)`() const`  |
+| `float` | [`GetRadius`](#getradius)`() const`  |
+| `void` | [`SetRadius`](#setradius)`(float radius, float currentScale=1.0f)`  |
+| `float` | [`GetHalfWidth`](#gethalfwidth)`() const`  |
+| `float` | [`GetFullWidth`](#getfullwidth)`() const`  |
+| `float` | [`GetHalfHeight`](#gethalfheight)`() const`  |
+| `float` | [`GetFullHeight`](#getfullheight)`() const`  |
+| `void` | [`SetDimensions`](#setdimensions)`(float w, float h, const Vector2 &currentScale=Vector2::ONE)`  |
+| `RigidBodyType2D` | [`GetBodyType`](#getbodytype)`() const`  |
+| `void` | [`SetBodyType`](#setbodytype)`(RigidBodyType2D type)`  |
+| `bool` | [`IsStatic`](#isstatic)`() const`  |
+| `bool` | [`IsDynamic`](#isdynamic)`() const`  |
+| `bool` | [`IsKinematic`](#iskinematic)`() const`  |
+| `uint8_t` | [`GetCollisionLayerRaw`](#getcollisionlayerraw)`() const`  |
+| `uint8_t` | [`GetCollisionMaskRaw`](#getcollisionmaskraw)`() const`  |
+| `void` | [`SetCollisionLayerRaw`](#setcollisionlayerraw)`(uint8_t rawLayer)`  |
+| `void` | [`SetCollisionMaskRaw`](#setcollisionmaskraw)`(uint8_t rawMask)`  |
+| `void` | [`SetCollisionLayer`](#setcollisionlayer)`(uint8_t index, bool value)`  |
+| `void` | [`SetCollisionMask`](#setcollisionmask)`(uint8_t index, bool value)`  |
+| `bool` | [`GetCollisionLayer`](#getcollisionlayer)`(uint8_t index) const`  |
+| `bool` | [`GetCollisionMask`](#getcollisionmask)`(uint8_t index) const`  |
+| `bool` | [`IsSensor`](#issensor)`() const`  |
+| `void` | [`SetSensor`](#setsensor)`(bool isSensor)`  |
+| `bool` | [`ApplyGravity`](#applygravity)`() const`  |
+| `void` | [`SetApplyGravity`](#setapplygravity)`(bool apply)`  |
+| `bool` | [`LockRotation`](#lockrotation)`() const`  |
+| `void` | [`SetLockRotation`](#setlockrotation)`(bool lock)`  |
+| `float` | [`GetDensity`](#getdensity)`() const`  |
+| `void` | [`SetDensity`](#setdensity)`(float density)`  |
+| `float` | [`GetRestitution`](#getrestitution)`() const`  |
+| `void` | [`SetRestitution`](#setrestitution)`(float restitution)`  |
+| `float` | [`GetFriction`](#getfriction)`() const`  |
+| `void` | [`SetFriction`](#setfriction)`(float friction)`  |
+| `float` | [`GetLinearDamping`](#getlineardamping)`() const`  |
+| `void` | [`SetLinearDamping`](#setlineardamping)`(float damping)`  |
+| `float` | [`GetAngularDamping`](#getangulardamping)`() const`  |
+| `void` | [`SetAngularDamping`](#setangulardamping)`(float damping)`  |
+| `void` | [`MoveAndSlide`](#moveandslide)`(const Vector2 &velocity)`  |
+| `Vector2` | [`GetSlideVelocity`](#getslidevelocity)`() const`  |
+| `bool` | [`IsOnFloor`](#isonfloor)`() const`  |
+| `bool` | [`IsOnCeiling`](#isonceiling)`() const`  |
+| `bool` | [`IsOnLeftWall`](#isonleftwall)`() const`  |
+| `bool` | [`IsOnRightWall`](#isonrightwall)`() const`  |
+| `bool` | [`IsValid`](#isvalid)`() const`  |
+| `void` | [`ApplyForce`](#applyforce)`(const Vector2 &f) const`  |
+| `void` | [`ApplyTorque`](#applytorque)`(float torque) const`  |
+| `void` | [`ApplyImpulse`](#applyimpulse)`(const Vector2 &impulse) const`  |
+| `Vector2` | [`GetLinearVelocity`](#getlinearvelocity)`() const`  |
+| `void` | [`SetLinearVelocity`](#setlinearvelocity)`(const Vector2 &v) const`  |
+| `float` | [`GetAngularVelocity`](#getangularvelocity)`() const`  |
+| `void` | [`SetAngularVelocity`](#setangularvelocity)`(float radPerSec) const`  |
+| `void` | [`ReflectFields`](#reflectfields)`(Inspectables &visitor)`  |
+
+## Constructor descriptions
+
+### `RigidBody2D`
+
+```cpp
+RigidBody2D(const Vector2 &centerOffset, float r, RigidBodyType2D type=RigidBodyType2D::Dynamic, bool isSensor=false, float density=1.0f, float restitution=0.2f, float friction=0.5f, bool lockRotation=false, float linearDamping=0.0f, float angularDamping=0.0f)
+```
+
+Creates a circular physics body.
+
+**Parameters**
+
+- `centerOffset`: Shifting offset from the entity's position, in pixels
+- `r`: The full radius of the circle, in pixels
+- `type`: Static, Dynamic or Kinematic simulation mode
+- `isSensor`: If true, objects pass right through it but still trigger collision events
+- `density`: Mass per unit volume in kilograms per meter squared (volume = area in 2D)
+- `restitution`: How bouncy the body is, from 0 to 1
+- `friction`: How slippery the surface is, from 0 to 1
+- `lockRotation`: If true, prevents forces from making the body rotate
+- `linearDamping`: Damping applied to linear velocity, reduces speed over time
+- `angularDamping`: Damping applied to angular velocity, reduces rotation over time
+
+### `RigidBody2D`
+
+```cpp
+RigidBody2D(const Vector2 &centerOffset, float w, float h, RigidBodyType2D type=RigidBodyType2D::Dynamic, bool isSensor=false, float density=1.0f, float restitution=0.2f, float friction=0.5f, bool lockRotation=false, float linearDamping=0.0f, float angularDamping=0.0f)
+```
+
+Creates a box-shaped physics body.
+
+**Parameters**
+
+- `centerOffset`: Shifting offset from the entity's position, in pixels
+- `w`: The total width of the box, in pixels
+- `h`: The total height of the box, in pixels
+- `type`: Static, Dynamic or Kinematic simulation mode
+- `isSensor`: If true, objects pass right through it but still trigger collision events
+- `density`: Mass per unit volume in kilograms per meter squared (volume = area in 2D)
+- `restitution`: How bouncy the body is, from 0 to 1
+- `friction`: How slippery the surface is, from 0 to 1
+- `lockRotation`: If true, prevents forces from making the body rotate
+- `linearDamping`: Damping applied to linear velocity, reduces speed over time
+- `angularDamping`: Damping applied to angular velocity, reduces rotation over time
+
+## Method descriptions
+
+### `GetShape`
+
+```cpp
+Shape2D GetShape() const
+```
+
+Gets the basic geometric classification type assigned to this body.
+
+**Returns:** [`Shape2D`](/docs/api/core/enums/shape2d) metadata flag
+
+### `GetRadius`
+
+```cpp
+float GetRadius() const
+```
+
+Gets the stored radius.
+
+**Returns:** Radius size in pixels
+
+### `SetRadius`
+
+```cpp
+void SetRadius(float radius, float currentScale=1.0f)
+```
+
+Updates the radius dynamically.
+
+**Parameters**
+
+- `radius`: New radius in pixels
+- `currentScale`: Optional uniform scale multiplier
+
+### `GetHalfWidth`
+
+```cpp
+float GetHalfWidth() const
+```
+
+Gets half width span.
+
+**Returns:** Stored half width in pixels
+
+### `GetFullWidth`
+
+```cpp
+float GetFullWidth() const
+```
+
+Gets full width span.
+
+**Returns:** Width of the body in pixels
+
+### `GetHalfHeight`
+
+```cpp
+float GetHalfHeight() const
+```
+
+Gets half height span.
+
+**Returns:** Stored half height in pixels
+
+### `GetFullHeight`
+
+```cpp
+float GetFullHeight() const
+```
+
+Gets full height span.
+
+**Returns:** Height of the body in pixels
+
+### `SetDimensions`
+
+```cpp
+void SetDimensions(float w, float h, const Vector2 &currentScale=Vector2::ONE)
+```
+
+Updates the rectangle dimensions dynamically.
+
+**Parameters**
+
+- `w`: New width in pixels
+- `h`: New height in pixels
+- `currentScale`: Optional per-axis scale multiplier
+
+### `GetBodyType`
+
+```cpp
+RigidBodyType2D GetBodyType() const
+```
+
+Gets the body's simulation type.
+
+### `SetBodyType`
+
+```cpp
+void SetBodyType(RigidBodyType2D type)
+```
+
+Changes the body's simulation type (also updates a live Box2D body).
+
+**Parameters**
+
+- `type`: Static, Dynamic or Kinematic
+
+### `IsStatic`
+
+```cpp
+bool IsStatic() const
+```
+
+Convenience query, true when the body type is Static.
+
+### `IsDynamic`
+
+```cpp
+bool IsDynamic() const
+```
+
+Convenience query, true when the body type is Dynamic.
+
+### `IsKinematic`
+
+```cpp
+bool IsKinematic() const
+```
+
+Convenience query, true when the body type is Kinematic.
+
+### `GetCollisionLayerRaw`
+
+```cpp
+uint8_t GetCollisionLayerRaw() const
+```
+
+Gets the complete collision layer bitset.
+
+### `GetCollisionMaskRaw`
+
+```cpp
+uint8_t GetCollisionMaskRaw() const
+```
+
+Gets the complete collision mask bitset.
+
+### `SetCollisionLayerRaw`
+
+```cpp
+void SetCollisionLayerRaw(uint8_t rawLayer)
+```
+
+Overwrites the entire collision layer bitset.
+
+**Parameters**
+
+- `rawLayer`: Byte configuration setting layer flags
+
+### `SetCollisionMaskRaw`
+
+```cpp
+void SetCollisionMaskRaw(uint8_t rawMask)
+```
+
+Overwrites the entire collision mask bitset.
+
+**Parameters**
+
+- `rawMask`: Byte configuration setting mask flags
+
+### `SetCollisionLayer`
+
+```cpp
+void SetCollisionLayer(uint8_t index, bool value)
+```
+
+Assigns a single bit state flag into collision layer.
+
+**Parameters**
+
+- `index`: Targeted specific bit index coordinate (0 to 7)
+- `value`: True turns the tracking bit active, false sets the flag clear
+
+### `SetCollisionMask`
+
+```cpp
+void SetCollisionMask(uint8_t index, bool value)
+```
+
+Assigns a single bit state flag into collision mask.
+
+**Parameters**
+
+- `index`: Targeted specific bit index coordinate (0 to 7)
+- `value`: True turns the tracking bit active, false sets the flag clear
+
+### `GetCollisionLayer`
+
+```cpp
+bool GetCollisionLayer(uint8_t index) const
+```
+
+Reads a designated bit state value from the collision layer.
+
+**Parameters**
+
+- `index`: Targeted specific bit index channel checking (0 to 7)
+
+### `GetCollisionMask`
+
+```cpp
+bool GetCollisionMask(uint8_t index) const
+```
+
+Reads a designated bit state value from the collision mask.
+
+**Parameters**
+
+- `index`: Targeted specific bit index channel checking (0 to 7)
+
+### `IsSensor`
+
+```cpp
+bool IsSensor() const
+```
+
+Returns whether this body bypasses collision resolution or not.
+
+### `SetSensor`
+
+```cpp
+void SetSensor(bool isSensor)
+```
+
+Toggles whether the body should resolve collisions or act as a sensor.
+
+<Callout type="info">
+The change takes effect when the body is recreated (typically on next system update)
+</Callout>
+
+**Parameters**
+
+- `isSensor`: True makes it a sensor, false enables collision resolution
+
+### `ApplyGravity`
+
+```cpp
+bool ApplyGravity() const
+```
+
+Returns whether the world gravity pulls on this body.
+
+### `SetApplyGravity`
+
+```cpp
+void SetApplyGravity(bool apply)
+```
+
+Toggles whether the world gravity pulls on this body.
+
+<Callout type="info">
+Only affects gravity. Collisions, forces and velocity still move the body
+</Callout>
+
+**Parameters**
+
+- `apply`: True lets gravity act on the body, false makes it ignore gravity
+
+### `LockRotation`
+
+```cpp
+bool LockRotation() const
+```
+
+Returns whether the body has locked rotation or not.
+
+### `SetLockRotation`
+
+```cpp
+void SetLockRotation(bool lock)
+```
+
+Toggles whether this body is allowed to rotate or not.
+
+**Parameters**
+
+- `lock`: True locks the body rotation, false enables it
+
+### `GetDensity`
+
+```cpp
+float GetDensity() const
+```
+
+Gets the body's mass per unit volume.
+
+### `SetDensity`
+
+```cpp
+void SetDensity(float density)
+```
+
+Adjusts the body's density component.
+
+**Parameters**
+
+- `density`: Positive scalar density value
+
+### `GetRestitution`
+
+```cpp
+float GetRestitution() const
+```
+
+Gets the bounciness coefficient.
+
+### `SetRestitution`
+
+```cpp
+void SetRestitution(float restitution)
+```
+
+Adjusts the body's bounciness coefficient.
+
+**Parameters**
+
+- `restitution`: Coefficient clamped between 0.0f and 1.0f
+
+### `GetFriction`
+
+```cpp
+float GetFriction() const
+```
+
+Gets the surface friction coefficient.
+
+### `SetFriction`
+
+```cpp
+void SetFriction(float friction)
+```
+
+Adjusts the surface friction coefficient.
+
+**Parameters**
+
+- `friction`: Coefficient clamped between 0.0f and 1.0f
+
+### `GetLinearDamping`
+
+```cpp
+float GetLinearDamping() const
+```
+
+Gets the linear damping coefficient.
+
+**Returns:** Damping value that reduces linear velocity over time
+
+### `SetLinearDamping`
+
+```cpp
+void SetLinearDamping(float damping)
+```
+
+Adjusts the linear damping coefficient.
+
+**Parameters**
+
+- `damping`: Non-negative damping value, reduces linear velocity over time
+
+### `GetAngularDamping`
+
+```cpp
+float GetAngularDamping() const
+```
+
+Gets the angular damping coefficient.
+
+**Returns:** Damping value that reduces angular velocity over time
+
+### `SetAngularDamping`
+
+```cpp
+void SetAngularDamping(float damping)
+```
+
+Adjusts the angular damping coefficient.
+
+**Parameters**
+
+- `damping`: Non-negative damping value, reduces angular velocity over time
+
+### `MoveAndSlide`
+
+```cpp
+void MoveAndSlide(const Vector2 &velocity)
+```
+
+Requests a kinematic move for the next physics step (Kinematic bodies only).
+
+The physics system sweeps the body through the world, slides it along walls and floors, and updates the transform. Call once per frame
+
+**Parameters**
+
+- `velocity`: Desired velocity in pixels per second
+
+### `GetSlideVelocity`
+
+```cpp
+Vector2 GetSlideVelocity() const
+```
+
+Velocity of the last MoveAndSlide after collision clipping (zero into floors and walls, unchanged along them).
+
+### `IsOnFloor`
+
+```cpp
+bool IsOnFloor() const
+```
+
+Returns if body is in contact with floor.
+
+### `IsOnCeiling`
+
+```cpp
+bool IsOnCeiling() const
+```
+
+Returns if body is in contact with ceiling.
+
+### `IsOnLeftWall`
+
+```cpp
+bool IsOnLeftWall() const
+```
+
+Returns if body is in contact with wall on the left.
+
+### `IsOnRightWall`
+
+```cpp
+bool IsOnRightWall() const
+```
+
+Returns if body is in contact with wall on the right.
+
+### `IsValid`
+
+```cpp
+bool IsValid() const
+```
+
+Returns whether this body is in a valid state or not.
+
+### `ApplyForce`
+
+```cpp
+void ApplyForce(const Vector2 &f) const
+```
+
+Applies a constant linear continuous force.
+
+**Parameters**
+
+- `f`: Force vector in pixel dimensions
+
+### `ApplyTorque`
+
+```cpp
+void ApplyTorque(float torque) const
+```
+
+Applies a constant angular continuous torque.
+
+**Parameters**
+
+- `torque`: Torque value in pixel dimensions
+
+### `ApplyImpulse`
+
+```cpp
+void ApplyImpulse(const Vector2 &impulse) const
+```
+
+Applies an instantaneous sudden impulse.
+
+**Parameters**
+
+- `impulse`: Impact vector in pixel dimensions
+
+### `GetLinearVelocity`
+
+```cpp
+Vector2 GetLinearVelocity() const
+```
+
+Gets the body's current linear velocity.
+
+**Returns:** Linear velocity in pixels per second
+
+### `SetLinearVelocity`
+
+```cpp
+void SetLinearVelocity(const Vector2 &v) const
+```
+
+Sets the body's current linear velocity.
+
+**Parameters**
+
+- `v`: Target velocity in pixels per second
+
+### `GetAngularVelocity`
+
+```cpp
+float GetAngularVelocity() const
+```
+
+Gets the body's current angular velocity.
+
+**Returns:** Angular velocity in radians per second
+
+### `SetAngularVelocity`
+
+```cpp
+void SetAngularVelocity(float radPerSec) const
+```
+
+Sets the body's current angular velocity.
+
+**Parameters**
+
+- `radPerSec`: Target velocity in radians per second
+
+### `ReflectFields`
+
+```cpp
+void ReflectFields(Inspectables &visitor)
+```
+
+*No description yet.*

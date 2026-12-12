@@ -1,0 +1,47 @@
+---
+title: Scenes
+description: Create, save and load scenes, and set the scene a game starts with.
+---
+
+A scene is a set of entities and their components, saved as a `.nvsn` file in your project's
+`scenes/` folder. A game can have many scenes, such as levels and menus.
+
+## Working with scenes in the editor
+
+| Action | How |
+|---|---|
+| New scene | **File › New Scene** (<kbd>Ctrl+N</kbd>), or **+ New Scene** in the Asset Browser |
+| Open a scene | **File › Open Scene** (<kbd>Ctrl+O</kbd>), or double-click it in the Asset Browser |
+| Save | <kbd>Ctrl+S</kbd>, or <kbd>Ctrl+Shift+S</kbd> to save under a new name |
+
+Each open scene has a tab in the Scene panel. Unsaved changes are kept when you switch tabs, and
+the editor asks before closing a scene with unsaved changes.
+
+## The main scene
+
+When the game starts, it loads the project's main scene, `scenes/Main.nvsn` by default. If that
+file does not exist, it loads the first `.nvsn` file it finds in `scenes/`. The main scene's name
+is stored in `project.nova`.
+
+## Changing scenes from code
+
+```cpp
+#include <Runtime/Scene/SceneManager.h>
+
+auto* scenes = Nova::Services::Fetch<Nova::SceneManager>();
+scenes->ChangeScene(std::string(PROJECT_DIR) + "/scenes/Level2.nvsn");
+```
+
+Loading a scene deletes every entity in the current one first. `PROJECT_DIR` is defined by the
+project's `CMakeLists.txt` and points to the project folder.
+
+<Callout type="warn">
+  `ChangeScene` deletes all entities immediately, including the one running your behavior. Call it
+  as the last thing in `OnUpdate`, and do not use the behavior's components afterwards.
+</Callout>
+
+## What is saved
+
+The scene file stores each entity's ID, name and parent, and the values of its built-in
+components. Custom component types are not saved. The format is described in
+[File formats](/docs/engine-details/file-formats).

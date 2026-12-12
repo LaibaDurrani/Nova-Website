@@ -1,0 +1,131 @@
+---
+title: "Behavior"
+description: "Behavior in the Nova API."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/Behavior/Behavior.h>`
+
+## Constructors
+
+| Constructor |
+|---|
+| [`~Behavior`](#behavior)`()=default` *virtual* |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`OnStart`](#onstart)`()` *virtual* |
+| `void` | [`OnUpdate`](#onupdate)`(float dt)` *virtual* |
+| `void` | [`OnDestroy`](#ondestroy)`()` *virtual* |
+| `void` | [`OnInspect`](#oninspect)`()` *virtual* |
+| `void` | [`ReflectFields`](#reflectfields)`(Inspectables &visitor)` *virtual* |
+| `const char*` | [`GetName`](#getname)`() const =0` *pure virtual* |
+
+## Protected methods
+
+Available to classes that derive from this one.
+
+| Returns | Method |
+|---|---|
+| `T*` | [`GetComponent`](#getcomponent)`()` *template* |
+| `bool` | [`HasComponent`](#hascomponent)`()` *template* |
+| `void` | [`AddComponent`](#addcomponent)`(Args &&... args)` *template* |
+| `EntityID` | [`GetEntity`](#getentity)`() const`  |
+
+## Constructor descriptions
+
+### `~Behavior`
+
+```cpp
+virtual ~Behavior()=default
+```
+
+*No description yet.*
+
+## Method descriptions
+
+### `OnStart`
+
+```cpp
+virtual void OnStart()
+```
+
+*No description yet.*
+
+### `OnUpdate`
+
+```cpp
+virtual void OnUpdate(float dt)
+```
+
+*No description yet.*
+
+### `OnDestroy`
+
+```cpp
+virtual void OnDestroy()
+```
+
+*No description yet.*
+
+### `OnInspect`
+
+```cpp
+virtual void OnInspect()
+```
+
+*No description yet.*
+
+### `ReflectFields`
+
+```cpp
+virtual void ReflectFields(Inspectables &visitor)
+```
+
+*No description yet.*
+
+### `GetName`
+
+```cpp
+virtual const char* GetName() const =0
+```
+
+*No description yet.*
+
+### `GetComponent`
+
+```cpp
+template <typename T>
+T* GetComponent()
+```
+
+*No description yet.*
+
+### `HasComponent`
+
+```cpp
+template <typename T>
+bool HasComponent()
+```
+
+*No description yet.*
+
+### `AddComponent`
+
+```cpp
+template <typename T, typename... Args>
+void AddComponent(Args &&... args)
+```
+
+*No description yet.*
+
+### `GetEntity`
+
+```cpp
+EntityID GetEntity() const
+```
+
+*No description yet.*

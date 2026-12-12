@@ -1,0 +1,83 @@
+---
+title: File formats
+description: The files a Nova project is made of.
+---
+
+## project.nova
+
+Marks a folder as a Nova project. Plain `key=value` lines:
+
+```ini title="project.nova"
+name=FirstGame
+mainScene=Main
+engine=0.1
+```
+
+| Key | Meaning |
+|---|---|
+| `name` | Project name |
+| `mainScene` | Scene loaded when the game starts, without `.nvsn` |
+| `engine` | Engine version the project was created with |
+
+## Scenes (`.nvsn`)
+
+JSON. A scene has a `version`, a `name` and a list of `entities`. Each entity has an `id`, a
+`name`, a `parentId` (the parent entity's ID, if it has one) and a `components` object keyed by
+component name:
+
+```json title="scenes/Main.nvsn (shortened)"
+{
+  "version": 1,
+  "name": "Main",
+  "entities": [
+    {
+      "id": 0,
+      "name": "Player",
+      "components": {
+        "Transform2D": {
+          "position": { "x": 100, "y": 200 },
+          "rotation": 0,
+          "scale": { "x": 1, "y": 1 }
+        },
+        "Sprite2D":    { "texturePath": "assets/player.png", "hframes": 4, "vframes": 1 },
+        "BehaviorScript": { "scriptPath": "scripts/PlayerController.hpp",
+                            "behaviorName": "PlayerController" }
+      }
+    }
+  ]
+}
+```
+
+Saved components are `Transform2D`, `Sprite2D`, `RigidBody2D`, `Camera2D`, `Tilemap2D` and
+`BehaviorScript`. The example shows the shape of the file; exact field layouts are defined by
+`SceneSerializer` in the editor and `SceneLoader` in Runtime.
+
+## settings.json
+
+Window, physics and input settings. See [Project settings](/docs/manual/project-settings).
+
+## CMakeLists.txt
+
+Generated with the project. It defines two targets:
+
+| Target | Built from | Used for |
+|---|---|---|
+| `Game` | All sources except `build/` | The standalone game, started by **Build & Run** |
+| `GameScripts` | `scripts/` only | A shared library the editor loads for hot-reloading |
+
+Both link `Nova::Engine` and define `PROJECT_DIR`. Do not edit the generated parts; the editor
+may upgrade the file when it opens the project.
+
+## src/main.cpp
+
+The game's entry point, generated with the project. It starts the engine, applies `settings.json`,
+loads the main scene and runs the game loop. You can edit it to add start-up code.
+
+## Tilemaps
+
+Tiled maps in JSON format. See [Tilemaps](/docs/manual/tilemaps).
+
+## recent_projects.txt
+
+The editor's recent-projects list, in `%APPDATA%\NovaEditor\`. One project per line, tab-separated:
+name, path, last-opened time and an optional pinned flag.

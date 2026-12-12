@@ -1,5 +1,6 @@
 // Moved from data/roadmap.ts and extended with phase grouping.
 // Update status fields here as development progresses.
+// Colours are CSS variables so they switch with the light/dark theme.
 
 export type StatusKey = "planned" | "inprogress" | "done";
 
@@ -17,21 +18,21 @@ export const STATUS_CONFIG: Record<
 > = {
   planned: {
     label: "Planned",
-    color: "#8b9eb5",
-    bg: "rgba(139,158,181,0.07)",
-    border: "rgba(139,158,181,0.2)",
+    color: "var(--nova-text-muted)",
+    bg: "color-mix(in srgb, var(--nova-text-muted) 7%, transparent)",
+    border: "color-mix(in srgb, var(--nova-text-muted) 25%, transparent)",
   },
   inprogress: {
-    label: "In Progress",
-    color: "#38bdf8",
-    bg: "rgba(56,189,248,0.07)",
-    border: "rgba(56,189,248,0.3)",
+    label: "In progress",
+    color: "var(--nova-accent)",
+    bg: "color-mix(in srgb, var(--nova-accent) 8%, transparent)",
+    border: "color-mix(in srgb, var(--nova-accent) 35%, transparent)",
   },
   done: {
     label: "Done",
-    color: "#34d399",
-    bg: "rgba(52,211,153,0.07)",
-    border: "rgba(52,211,153,0.3)",
+    color: "var(--nova-success)",
+    bg: "color-mix(in srgb, var(--nova-success) 8%, transparent)",
+    border: "color-mix(in srgb, var(--nova-success) 35%, transparent)",
   },
 };
 
@@ -39,98 +40,126 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   // Phase 1 — Foundation
   {
     id: "website",
-    label: "Website & Docs Skeleton",
-    description: "Project placeholder site and documentation skeleton.",
+    label: "Website & documentation",
+    description: "Project website, documentation site and devlog.",
     status: "inprogress",
     phase: 1,
   },
   {
     id: "ecs-core",
-    label: "ECS Core",
-    description:
-      "Entity, Component, System registry and paginated sparse-set storage.",
-    status: "planned",
+    label: "ECS core",
+    description: "Entities, paged sparse-set component storage, and systems that track entities by component signature.",
+    status: "done",
     phase: 1,
   },
   {
     id: "platform",
-    label: "Platform Layer",
-    description: "Windowing, input, and OS abstraction for Windows and Linux.",
-    status: "planned",
+    label: "Platform layer",
+    description: "Window, named input actions and file access on Windows.",
+    status: "done",
     phase: 1,
   },
   // Phase 2 — Runtime
   {
     id: "runtime",
     label: "Runtime",
-    description: "Scene management, game loop, and lifecycle coordination.",
-    status: "planned",
+    description: "Game loop, scene loading and saving, and parent–child transforms.",
+    status: "done",
     phase: 2,
   },
   {
     id: "scripting",
-    label: "C++ Scripting",
-    description: "Behaviour scripting layer in native C++.",
-    status: "planned",
+    label: "C++ behaviors",
+    description: "Gameplay written as C++ behavior classes, compiled and hot-reloaded by the editor.",
+    status: "done",
     phase: 2,
   },
   {
     id: "graphics",
-    label: "Graphics",
-    description: "2D and 3D rendering pipeline.",
-    status: "planned",
+    label: "2D graphics",
+    description: "OpenGL 3.3 sprite rendering with sprite sheets, animation and cameras.",
+    status: "done",
     phase: 2,
   },
-  // Phase 3 — Extended Systems
+  // Phase 3 — Systems
   {
     id: "physics",
-    label: "Physics",
-    description: "Collision detection and rigid-body movement.",
-    status: "planned",
+    label: "2D physics",
+    description: "Box2D rigid bodies, colliders, sensors and collision layers.",
+    status: "done",
+    phase: 3,
+  },
+  {
+    id: "tilemaps",
+    label: "Tilemaps",
+    description: "Tile maps loaded from Tiled JSON files, with tile collision.",
+    status: "done",
     phase: 3,
   },
   {
     id: "audio",
     label: "Audio",
-    description: "Audio mixing and playback system.",
+    description: "Sound playback and mixing with OpenAL.",
     status: "planned",
     phase: 3,
   },
-  // Phase 4 — Editor & Showcase
+  {
+    id: "3d",
+    label: "3D rendering and physics",
+    description: "A 3D renderer, and 3D physics with Jolt, on the same ECS.",
+    status: "planned",
+    phase: 3,
+  },
+  // Phase 4 — Editor & release
   {
     id: "editor",
     label: "Nova Editor",
-    description: "Built-in graphical editor application.",
-    status: "planned",
-    phase: 4,
-  },
-  {
-    id: "showcase",
-    label: "Showcase Projects",
-    description: "2D and 3D demonstration games.",
-    status: "planned",
-    phase: 4,
-  },
-  // Ongoing
-  {
-    id: "docs",
-    label: "Documentation",
-    description: "Setup guides, architecture docs, and API reference.",
+    description: "Scene viewport, hierarchy, inspector, asset browser, undo/redo and Build & Run.",
     status: "inprogress",
-    phase: 1,
+    phase: 4,
   },
   {
-    id: "reference",
-    label: "Technical Reference",
-    description: "Architecture notes and API reference.",
+    id: "api-reference",
+    label: "API reference",
+    description: "Reference docs generated from the public headers.",
+    status: "inprogress",
+    phase: 4,
+  },
+  {
+    id: "showcase-2d",
+    label: "2D showcase",
+    description: "A playable 2D demo built with Nova.",
+    status: "planned",
+    phase: 4,
+  },
+  {
+    id: "showcase-3d",
+    label: "3D showcase",
+    description: "A playable 3D demo scene built with Nova.",
+    status: "planned",
+    phase: 4,
+  },
+  {
+    id: "linux",
+    label: "Linux support",
+    description: "Building and running the editor and games on Linux.",
+    status: "planned",
+    phase: 4,
+  },
+  {
+    id: "release",
+    label: "First release",
+    description: "A packaged download of the engine and editor, so you don't need to build from source.",
     status: "planned",
     phase: 4,
   },
 ];
 
-export const PHASE_LABELS: Record<number, string> = {
+export const PHASES = [1, 2, 3, 4] as const;
+
+export const PHASE_LABELS: Record<(typeof PHASES)[number], string> = {
   1: "Phase 1 — Foundation",
   2: "Phase 2 — Runtime",
-  3: "Phase 3 — Extended Systems",
-  4: "Phase 4 — Editor & Showcase",
+  3: "Phase 3 — Systems",
+  4: "Phase 4 — Editor & release",
 };

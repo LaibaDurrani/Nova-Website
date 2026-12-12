@@ -1,0 +1,161 @@
+---
+title: "Sprite2D"
+description: "Sprite component for rendering 2D textures with animation support."
+---
+
+
+**Module:** Graphics  
+**Header:** `#include <Graphics/Components/Sprite2D.h>`
+
+## Constructors
+
+| Constructor |
+|---|
+| [`Sprite2D`](#sprite2d)`(Texture *texture=nullptr, int hframes=1, int vframes=1, int zIndex=0)` |
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `Texture*` | `texture` | `nullptr` |  |
+| `std::string` | `texturePath` |   |  |
+| `int` | `frame` | `0` |  |
+| `int` | `zIndex` | `0` |  |
+| `int` | `hframes` | `1` |  |
+| `int` | `vframes` | `1` |  |
+| `Rectangle` | `src` |   |  |
+| `Rectangle` | `dst` |   |  |
+| `std::unordered_map<std::string, Sprite2DAnimationData>` | `animations` | `{}` |  |
+| `bool` | `fliph` | `false` |  |
+| `bool` | `flipv` | `false` |  |
+| `float` | `ySortOrigin` | `0.0f` |  |
+| `bool` | `applyYSort` | `false` |  |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`AddAnimation`](#addanimation)`(const std::string &name, const std::vector< int > &frames, int speed)`  |
+| `void` | [`SetAnimation`](#setanimation)`(const std::string &name)`  |
+| `void` | [`DelAnimation`](#delanimation)`(const std::string &name)`  |
+| `const std::string&` | [`GetAnimation`](#getanimation)`() const`  |
+| `int` | [`GetTextureWidth`](#gettexturewidth)`() const`  |
+| `int` | [`GetTextureHeight`](#gettextureheight)`() const`  |
+| `int` | [`GetFrameWidth`](#getframewidth)`() const`  |
+| `int` | [`GetFrameHeight`](#getframeheight)`() const`  |
+| `void` | [`ReflectFields`](#reflectfields)`(Inspectables &visitor)`  |
+
+## Constructor descriptions
+
+### `Sprite2D`
+
+```cpp
+Sprite2D(Texture *texture=nullptr, int hframes=1, int vframes=1, int zIndex=0)
+```
+
+Construct a sprite component.
+
+**Parameters**
+
+- `texture`: Pointer to texture resource.
+- `hframes`: Number of horizontal frames in sprite sheet.
+- `vframes`: Number of vertical frames in sprite sheet.
+- `zIndex`: Rendering layer depth.
+
+## Method descriptions
+
+### `AddAnimation`
+
+```cpp
+void AddAnimation(const std::string &name, const std::vector< int > &frames, int speed)
+```
+
+Add or override an animation.
+
+**Parameters**
+
+- `name`: Animation name.
+- `frames`: List of frame indices to play.
+- `speed`: Playback speed in frames per second.
+
+### `SetAnimation`
+
+```cpp
+void SetAnimation(const std::string &name)
+```
+
+Set the current playing animation.
+
+**Parameters**
+
+- `name`: Animation name to play.
+
+### `DelAnimation`
+
+```cpp
+void DelAnimation(const std::string &name)
+```
+
+Delete an animation.
+
+**Parameters**
+
+- `name`: Animation name to remove.
+
+### `GetAnimation`
+
+```cpp
+const std::string& GetAnimation() const
+```
+
+Get the current animation name.
+
+**Returns:** Current animation name.
+
+### `GetTextureWidth`
+
+```cpp
+int GetTextureWidth() const
+```
+
+Get texture width in pixels.
+
+**Returns:** Total texture width.
+
+### `GetTextureHeight`
+
+```cpp
+int GetTextureHeight() const
+```
+
+Get texture height in pixels.
+
+**Returns:** Total texture height.
+
+### `GetFrameWidth`
+
+```cpp
+int GetFrameWidth() const
+```
+
+Get single frame width.
+
+**Returns:** Width of one frame in pixels.
+
+### `GetFrameHeight`
+
+```cpp
+int GetFrameHeight() const
+```
+
+Get single frame height.
+
+**Returns:** Height of one frame in pixels.
+
+### `ReflectFields`
+
+```cpp
+void ReflectFields(Inspectables &visitor)
+```
+
+*No description yet.*

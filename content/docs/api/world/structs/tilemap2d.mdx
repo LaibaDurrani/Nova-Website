@@ -1,0 +1,265 @@
+---
+title: "Tilemap2D"
+description: "Tilemap2D in the Nova API."
+---
+
+
+**Module:** World  
+**Header:** `#include <World/Components/Tilemap2D.h>`
+
+## Constructors
+
+| Constructor |
+|---|
+| [`Tilemap2D`](#tilemap2d)`(int tileW=16, int tileH=16)` |
+| [`~Tilemap2D`](#tilemap2d-1)`()` |
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `int` | `collisionLayer` | `0` |  |
+| `std::string` | `collisionGids` |   |  |
+| `std::string` | `pendingTexturePath` |   |  |
+| `int` | `pendingFirstgid` | `-1` |  |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `bool` | [`NeedsRebuild`](#needsrebuild)`() const`  |
+| `void` | [`MarkRebuildNeeded`](#markrebuildneeded)`()`  |
+| `void` | [`ClearRebuildFlag`](#clearrebuildflag)`()`  |
+| `void` | [`AddTileset`](#addtileset)`(const Texture *tileset, int firstgid=-1)`  |
+| `void` | [`AddTileset`](#addtileset-1)`(const Texture *tileset, const std::string &texturePath, int firstgid=-1)`  |
+| `void` | [`LoadTilemap`](#loadtilemap)`(const std::string &mapPath)`  |
+| `void` | [`GenerateCollisionData`](#generatecollisiondata)`(int layer, const std::vector< int > &tiles)`  |
+| `int` | [`GetMapWidth`](#getmapwidth)`() const`  |
+| `int` | [`GetMapHeight`](#getmapheight)`() const`  |
+| `int` | [`GetTileWidth`](#gettilewidth)`() const`  |
+| `int` | [`GetTileHeight`](#gettileheight)`() const`  |
+| `int` | [`GetPixelWidth`](#getpixelwidth)`() const`  |
+| `int` | [`GetPixelHeight`](#getpixelheight)`() const`  |
+| `const Vector2&` | [`GetOffset`](#getoffset)`() const`  |
+| `const std::vector<Tile2D>&` | [`GetTileset`](#gettileset)`() const`  |
+| `const std::vector<TilemapLayer2D>&` | [`GetLayers`](#getlayers)`() const`  |
+| `const std::vector<TilemapRegion2D>&` | [`GetCollisionRegions`](#getcollisionregions)`() const`  |
+| `void` | [`AddChildEntity`](#addchildentity)`(EntityID entity, TilemapChildType2D type, float dxLocal=0.0f, float dyLocal=0.0f, float offLocalX=0.0f, float offLocalY=0.0f)`  |
+| `const std::vector<TilemapChildEntity2D>&` | [`GetChildEntities`](#getchildentities)`() const`  |
+| `const std::string&` | [`GetSourceMapPath`](#getsourcemappath)`() const`  |
+| `void` | [`SetSourceMapPath`](#setsourcemappath)`(const std::string &path)`  |
+| `const std::vector<TilesetSource2D>&` | [`GetTilesetSources`](#gettilesetsources)`() const`  |
+| `void` | [`AddTilesetSourceRecord`](#addtilesetsourcerecord)`(const std::string &texturePath, int firstgid)`  |
+| `void` | [`ReflectFields`](#reflectfields)`(Inspectables &visitor)`  |
+
+## Constructor descriptions
+
+### `Tilemap2D`
+
+```cpp
+Tilemap2D(int tileW=16, int tileH=16)
+```
+
+*No description yet.*
+
+### `~Tilemap2D`
+
+```cpp
+~Tilemap2D()
+```
+
+*No description yet.*
+
+## Method descriptions
+
+### `NeedsRebuild`
+
+```cpp
+bool NeedsRebuild() const
+```
+
+*No description yet.*
+
+### `MarkRebuildNeeded`
+
+```cpp
+void MarkRebuildNeeded()
+```
+
+*No description yet.*
+
+### `ClearRebuildFlag`
+
+```cpp
+void ClearRebuildFlag()
+```
+
+*No description yet.*
+
+### `AddTileset`
+
+```cpp
+void AddTileset(const Texture *tileset, int firstgid=-1)
+```
+
+*No description yet.*
+
+### `AddTileset`
+
+```cpp
+void AddTileset(const Texture *tileset, const std::string &texturePath, int firstgid=-1)
+```
+
+*No description yet.*
+
+### `LoadTilemap`
+
+```cpp
+void LoadTilemap(const std::string &mapPath)
+```
+
+*No description yet.*
+
+### `GenerateCollisionData`
+
+```cpp
+void GenerateCollisionData(int layer, const std::vector< int > &tiles)
+```
+
+*No description yet.*
+
+### `GetMapWidth`
+
+```cpp
+int GetMapWidth() const
+```
+
+*No description yet.*
+
+### `GetMapHeight`
+
+```cpp
+int GetMapHeight() const
+```
+
+*No description yet.*
+
+### `GetTileWidth`
+
+```cpp
+int GetTileWidth() const
+```
+
+*No description yet.*
+
+### `GetTileHeight`
+
+```cpp
+int GetTileHeight() const
+```
+
+*No description yet.*
+
+### `GetPixelWidth`
+
+```cpp
+int GetPixelWidth() const
+```
+
+*No description yet.*
+
+### `GetPixelHeight`
+
+```cpp
+int GetPixelHeight() const
+```
+
+*No description yet.*
+
+### `GetOffset`
+
+```cpp
+const Vector2& GetOffset() const
+```
+
+*No description yet.*
+
+### `GetTileset`
+
+```cpp
+const std::vector<Tile2D>& GetTileset() const
+```
+
+*No description yet.*
+
+### `GetLayers`
+
+```cpp
+const std::vector<TilemapLayer2D>& GetLayers() const
+```
+
+*No description yet.*
+
+### `GetCollisionRegions`
+
+```cpp
+const std::vector<TilemapRegion2D>& GetCollisionRegions() const
+```
+
+*No description yet.*
+
+### `AddChildEntity`
+
+```cpp
+void AddChildEntity(EntityID entity, TilemapChildType2D type, float dxLocal=0.0f, float dyLocal=0.0f, float offLocalX=0.0f, float offLocalY=0.0f)
+```
+
+*No description yet.*
+
+### `GetChildEntities`
+
+```cpp
+const std::vector<TilemapChildEntity2D>& GetChildEntities() const
+```
+
+*No description yet.*
+
+### `GetSourceMapPath`
+
+```cpp
+const std::string& GetSourceMapPath() const
+```
+
+*No description yet.*
+
+### `SetSourceMapPath`
+
+```cpp
+void SetSourceMapPath(const std::string &path)
+```
+
+*No description yet.*
+
+### `GetTilesetSources`
+
+```cpp
+const std::vector<TilesetSource2D>& GetTilesetSources() const
+```
+
+*No description yet.*
+
+### `AddTilesetSourceRecord`
+
+```cpp
+void AddTilesetSourceRecord(const std::string &texturePath, int firstgid)
+```
+
+*No description yet.*
+
+### `ReflectFields`
+
+```cpp
+void ReflectFields(Inspectables &visitor)
+```
+
+*No description yet.*

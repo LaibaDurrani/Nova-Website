@@ -1,0 +1,356 @@
+---
+title: "Matrix3x3"
+description: "Matrix3x3 in the Nova API."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/Utilities/Matrix3x3.h>`
+
+3x3 matrix
+
+Matrix layout: | m11 m12 m13 | | m21 m22 m23 | | m31 m32 m33 |
+
+## Constructors
+
+| Constructor |
+|---|
+| [`Matrix3x3`](#matrix3x3)`(float m11=1, float m12=0, float m13=0, float m21=0, float m22=1, float m23=0, float m31=0, float m32=0, float m33=1)` |
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `float` | `m11` |   |  |
+| `float` | `m12` |   |  |
+| `float` | `m13` |   |  |
+| `float` | `m21` |   |  |
+| `float` | `m22` |   |  |
+| `float` | `m23` |   |  |
+| `float` | `m31` |   |  |
+| `float` | `m32` |   |  |
+| `float` | `m33` |   |  |
+| `const Matrix3x3` | `IDENTITY` |   |  |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `Matrix3x3` | [`operator*`](#operator)`(const Matrix3x3 &other) const`  |
+| `Matrix3x3&` | [`operator*=`](#operator-1)`(const Matrix3x3 &other)`  |
+| `Matrix3x3` | [`operator*`](#operator-2)`(float scalar) const`  |
+| `Matrix3x3` | [`operator+`](#operator-3)`(const Matrix3x3 &other) const`  |
+| `Matrix3x3` | [`operator-`](#operator-)`(const Matrix3x3 &other) const`  |
+| `bool` | [`operator==`](#operator-4)`(const Matrix3x3 &other) const`  |
+| `bool` | [`operator!=`](#operator-5)`(const Matrix3x3 &other) const`  |
+| `Vector2` | [`Transform`](#transform)`(const Vector2 &point) const`  |
+| `Vector3` | [`Transform`](#transform-1)`(const Vector3 &vector) const`  |
+| `float` | [`Determinant`](#determinant)`() const`  |
+| `Matrix3x3` | [`Transpose`](#transpose)`() const`  |
+| `Matrix3x3` | [`Invert`](#invert)`() const`  |
+| `Vector3` | [`GetScale`](#getscale)`() const`  |
+| `Matrix3x3` | [`Identity`](#identity)`()` *static* |
+| `Matrix3x3` | [`CreateTranslation`](#createtranslation)`(float x, float y)` *static* |
+| `Matrix3x3` | [`CreateTranslation`](#createtranslation-1)`(const Vector2 &position)` *static* |
+| `Matrix3x3` | [`CreateRotation`](#createrotation)`(float radians)` *static* |
+| `Matrix3x3` | [`CreateScale`](#createscale)`(float scaleX, float scaleY)` *static* |
+| `Matrix3x3` | [`CreateScale`](#createscale-1)`(float scale)` *static* |
+| `Matrix3x3` | [`CreateRotationX`](#createrotationx)`(float radians)` *static* |
+| `Matrix3x3` | [`CreateRotationY`](#createrotationy)`(float radians)` *static* |
+| `Matrix3x3` | [`CreateRotationZ`](#createrotationz)`(float radians)` *static* |
+| `Matrix3x3` | [`CreateFromAxisAngle`](#createfromaxisangle)`(const Vector3 &axis, float radians)` *static* |
+| `Matrix3x3` | [`CreateFromBasis`](#createfrombasis)`(const Vector3 &xAxis, const Vector3 &yAxis, const Vector3 &zAxis)` *static* |
+| `Matrix3x3` | [`Lerp`](#lerp)`(const Matrix3x3 &a, const Matrix3x3 &b, float t)` *static* |
+
+## Constructor descriptions
+
+### `Matrix3x3`
+
+```cpp
+Matrix3x3(float m11=1, float m12=0, float m13=0, float m21=0, float m22=1, float m23=0, float m31=0, float m32=0, float m33=1)
+```
+
+Constructor, creates identity matrix by default
+
+## Method descriptions
+
+### `operator*`
+
+```cpp
+Matrix3x3 operator*(const Matrix3x3 &other) const
+```
+
+Matrix multiplication
+
+**Parameters**
+
+- `other`: Matrix to multiply with
+
+**Returns:** Result of this * other
+
+### `operator*=`
+
+```cpp
+Matrix3x3& operator*=(const Matrix3x3 &other)
+```
+
+Multiply-assign operator
+
+### `operator*`
+
+```cpp
+Matrix3x3 operator*(float scalar) const
+```
+
+Scalar multiplication
+
+### `operator+`
+
+```cpp
+Matrix3x3 operator+(const Matrix3x3 &other) const
+```
+
+Matrix addition
+
+### `operator-`
+
+```cpp
+Matrix3x3 operator-(const Matrix3x3 &other) const
+```
+
+Matrix subtraction
+
+### `operator==`
+
+```cpp
+bool operator==(const Matrix3x3 &other) const
+```
+
+Equality comparison
+
+### `operator!=`
+
+```cpp
+bool operator!=(const Matrix3x3 &other) const
+```
+
+Inequality comparison
+
+### `Transform`
+
+```cpp
+Vector2 Transform(const Vector2 &point) const
+```
+
+Transforms a 2D point in homogeneous coordinates
+
+**Parameters**
+
+- `point`: Point to transform
+
+**Returns:** Transformed point
+
+### `Transform`
+
+```cpp
+Vector3 Transform(const Vector3 &vector) const
+```
+
+Transforms a 3D vector
+
+**Parameters**
+
+- `vector`: Vector to transform
+
+**Returns:** Transformed vector
+
+### `Determinant`
+
+```cpp
+float Determinant() const
+```
+
+Calculates the determinant
+
+**Returns:** Determinant value
+
+### `Transpose`
+
+```cpp
+Matrix3x3 Transpose() const
+```
+
+Transposes the matrix
+
+**Returns:** Transposed matrix
+
+### `Invert`
+
+```cpp
+Matrix3x3 Invert() const
+```
+
+Inverts the matrix
+
+**Returns:** Inverted matrix (or identity if not invertible)
+
+### `GetScale`
+
+```cpp
+Vector3 GetScale() const
+```
+
+Gets the scale from the matrix
+
+**Returns:** Scale vector
+
+### `Identity`
+
+```cpp
+static Matrix3x3 Identity()
+```
+
+Creates an identity matrix
+
+### `CreateTranslation`
+
+```cpp
+static Matrix3x3 CreateTranslation(float x, float y)
+```
+
+Creates a 2D translation matrix (homogeneous coordinates)
+
+**Parameters**
+
+- `x`: X translation
+- `y`: Y translation
+
+### `CreateTranslation`
+
+```cpp
+static Matrix3x3 CreateTranslation(const Vector2 &position)
+```
+
+Creates a 2D translation matrix (homogeneous coordinates)
+
+**Parameters**
+
+- `position`: Translation vector
+
+### `CreateRotation`
+
+```cpp
+static Matrix3x3 CreateRotation(float radians)
+```
+
+Creates a 2D rotation matrix
+
+**Parameters**
+
+- `radians`: Rotation angle in radians
+
+### `CreateScale`
+
+```cpp
+static Matrix3x3 CreateScale(float scaleX, float scaleY)
+```
+
+Creates a 2D scale matrix
+
+**Parameters**
+
+- `scaleX`: X scale factor
+- `scaleY`: Y scale factor
+
+### `CreateScale`
+
+```cpp
+static Matrix3x3 CreateScale(float scale)
+```
+
+Creates a uniform 2D scale matrix
+
+**Parameters**
+
+- `scale`: Uniform scale factor
+
+### `CreateRotationX`
+
+```cpp
+static Matrix3x3 CreateRotationX(float radians)
+```
+
+Creates a 3D rotation matrix around X axis
+
+**Parameters**
+
+- `radians`: Rotation angle in radians
+
+### `CreateRotationY`
+
+```cpp
+static Matrix3x3 CreateRotationY(float radians)
+```
+
+Creates a 3D rotation matrix around Y axis
+
+**Parameters**
+
+- `radians`: Rotation angle in radians
+
+### `CreateRotationZ`
+
+```cpp
+static Matrix3x3 CreateRotationZ(float radians)
+```
+
+Creates a 3D rotation matrix around Z axis
+
+**Parameters**
+
+- `radians`: Rotation angle in radians
+
+### `CreateFromAxisAngle`
+
+```cpp
+static Matrix3x3 CreateFromAxisAngle(const Vector3 &axis, float radians)
+```
+
+Creates a 3D rotation matrix from an axis and angle
+
+**Parameters**
+
+- `axis`: Rotation axis (should be normalized)
+- `radians`: Rotation angle in radians
+
+### `CreateFromBasis`
+
+```cpp
+static Matrix3x3 CreateFromBasis(const Vector3 &xAxis, const Vector3 &yAxis, const Vector3 &zAxis)
+```
+
+Creates a matrix from basis vectors
+
+**Parameters**
+
+- `xAxis`: X-axis basis vector
+- `yAxis`: Y-axis basis vector
+- `zAxis`: Z-axis basis vector
+
+**Returns:** Matrix with the given basis
+
+### `Lerp`
+
+```cpp
+static Matrix3x3 Lerp(const Matrix3x3 &a, const Matrix3x3 &b, float t)
+```
+
+Linear interpolation between two matrices
+
+**Parameters**
+
+- `a`: Start matrix
+- `b`: End matrix
+- `t`: Interpolation factor (0 to 1)
+
+**Returns:** Interpolated matrix

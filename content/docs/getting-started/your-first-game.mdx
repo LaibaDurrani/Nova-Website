@@ -1,0 +1,161 @@
+---
+title: Your first game
+description: Make a small 2D platformer scene with a ground, a player you control and a camera that follows.
+---
+
+In this tutorial you make a scene with a ground and a player you can move left and right and make
+jump, with a camera that follows the player. It covers projects, entities, components, physics,
+input, a C++ behavior and building the game.
+
+You need the editor [installed](/docs/getting-started/installation) and two images, one for the
+ground and one for the player. Any PNG files will do.
+
+<Steps>
+<Step>
+
+### Create a project
+
+In the launcher, choose **New Project**, enter `FirstGame`, pick a location and choose **Create
+Project**. The editor creates this folder:
+
+```text
+FirstGame/
+  project.nova       ← project name and main scene
+  CMakeLists.txt     ← builds the game and your scripts
+  assets/            ← images, maps and other files
+  scenes/            ← .nvsn scene files
+  scripts/           ← your C++ behaviors
+  src/main.cpp       ← the game's entry point (generated)
+  build/             ← build output
+```
+
+</Step>
+<Step>
+
+### Import your images
+
+In the **Asset Browser**, use **Import** to copy your two PNG files into `assets/`.
+
+</Step>
+<Step>
+
+### Add the ground
+
+1. In the **Hierarchy**, choose **+ Add Entity** and rename it `Ground` (<kbd>F2</kbd>).
+2. In the **Inspector**, choose **Add Component › Transform2D**. Set **Position** to somewhere near
+   the bottom of the view, such as `(200, 500)`.
+3. Add **Sprite2D** and set **Texture** to the ground image.
+4. Add **RigidBody2D (Box)**. Set its body type to **Static** and its size to match the image.
+
+A static body never moves, but other bodies collide with it.
+
+</Step>
+<Step>
+
+### Add the player
+
+1. Add another entity named `Player`, with a **Transform2D** placed above the ground.
+2. Add **Sprite2D** with the player image.
+3. Add **RigidBody2D (Box)** sized to the image. Leave it **Dynamic** so gravity pulls it down,
+   and turn on **Lock Rotation** so it does not tip over.
+
+</Step>
+<Step>
+
+### Set up input actions
+
+Open **Project › Input**. Add three actions, `left`, `right` and `jump`, and bind them to
+<kbd>A</kbd>, <kbd>D</kbd> and <kbd>Space</kbd> (or any keys you like). Save the settings.
+
+</Step>
+<Step>
+
+### Write the player behavior
+
+Select `Player`, choose **Add Component › Script**, enter the class name `PlayerController` and
+choose **Create & Bind**. The editor creates `scripts/PlayerController.hpp` and
+`PlayerController.cpp` and attaches the behavior.
+
+Open `PlayerController.hpp` and replace it with:
+
+```cpp title="scripts/PlayerController.hpp"
+#pragma once
+#include <Core/Behavior/Behavior.h>
+#include <Core/Services.h>
+#include <Physics/Components/RigidBody2D.h>
+#include <Platform/InputMap.h>
+
+class PlayerController : public Nova::Behavior
+{
+public:
+    const char* GetName() const override { return "PlayerController"; }
+
+    void OnUpdate(float dt) override
+    {
+        auto* input = Nova::Services::Fetch<Nova::InputMap>();
+        auto* body  = GetComponent<Nova::RigidBody2D>();
+        if (!input || !body)
+            return;
+
+        // Walk: keep the current vertical speed, replace the horizontal one
+        Nova::Vector2 velocity = body->GetLinearVelocity();
+        velocity.x = input->GetAxis("left", "right") * speed;
+        body->SetLinearVelocity(velocity);
+
+        // Jump (screen Y points down, so up is negative)
+        if (input->IsButtonJustPressed("jump"))
+            body->ApplyImpulse(Nova::Vector2(0.0f, -jumpImpulse));
+    }
+
+    // Shows these values in the inspector
+    void ReflectFields(Nova::Inspectables& fields) override
+    {
+        fields.Float("Speed", &speed, 1.0f);
+        fields.Float("Jump Impulse", &jumpImpulse, 1.0f);
+    }
+
+private:
+    float speed = 250.0f;
+    float jumpImpulse = 400.0f;
+};
+```
+
+Choose **Compile Scripts** in the Scene panel. When it finishes, **Speed** and **Jump Impulse**
+appear in the inspector, where you can tune them.
+
+<Callout>
+  This player can jump again in mid-air. To stop that, only allow a jump when the vertical
+  velocity is close to zero, or track ground contact yourself.
+</Callout>
+
+</Step>
+<Step>
+
+### Add a camera that follows the player
+
+Right-click `Player` in the Hierarchy and choose **Create Child Entity**. Name it `Camera`, then
+add **Transform2D** and **Camera2D**, and tick **Main Camera**.
+
+The camera's position is the top-left corner of the view, and a child moves with its parent. Set
+the camera's position to about `(-600, -350)` so the player sits near the middle of a 1280×720
+window.
+
+</Step>
+<Step>
+
+### Save and run
+
+Press <kbd>Ctrl+S</kbd> and save the scene as `Main` in `scenes/`. The game loads `Main.nvsn` at
+start-up.
+
+Press **Build & Run**. The first build takes a little longer. The game opens in its own window:
+press your keys to walk and jump.
+
+</Step>
+</Steps>
+
+## What's next
+
+- Read [Scripting with behaviors](/docs/manual/scripting) for everything a behavior can do.
+- Animate the player with [sprite sheets](/docs/manual/sprites-and-animation).
+- Build a level with a [tilemap](/docs/manual/tilemaps).

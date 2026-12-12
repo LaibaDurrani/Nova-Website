@@ -1,0 +1,70 @@
+---
+title: Building from source
+description: How the engine solution, its dependencies and the SDK used by game projects are built.
+---
+
+For a step-by-step setup, see [Installation](/docs/getting-started/installation). This page
+explains what happens during a build.
+
+## The solution
+
+`TheWorldEngine.sln` contains one Visual Studio project per [module](/docs/engine-details/architecture):
+Core, Platform, Graphics, Physics, World, Runtime and Editor, plus a Test project.
+
+- Platform: **x64**, configurations **Debug** and **Release**.
+- Toolset: MSVC **v145** (Visual Studio 2026).
+- The engine is compiled as **C++17**. Game projects are compiled as **C++20**.
+- Each library is written to `<Module>\bin\x64\<Configuration>\Output\<Module>.lib`.
+
+## Dependencies
+
+Third-party libraries are declared in `vcpkg.json` and installed by vcpkg in manifest mode into
+`vcpkg_installed/`:
+
+`glad`, `glfw3`, `glm`, `stb`, `freetype`, `openal-soft`, `joltphysics`, `nlohmann-json`, `box2d`,
+`imgui` (GLFW and OpenGL 3 bindings, docking) and `imguizmo`.
+
+## Staging the SDK
+
+The Editor project has a post-build step:
+
+```bat
+call "$(SolutionDir)stage_sdk.bat" $(Configuration)
+```
+
+`stage_sdk.bat [Configuration] [TargetDir]` builds the SDK next to the editor, by default in
+`Editor\bin\x64\<Configuration>\Output\sdk`:
+
+```text
+sdk/
+  include/Core, Platform, Graphics, Physics, World, Runtime   public headers
+  lib/<Configuration>/*.lib                                  engine libraries
+  vcpkg_installed/                                           third-party packages
+  NovaConfig.cmake                                           CMake package config
+```
+
+It warns, rather than fails, if a module's library has not been built for that configuration.
+
+## How games link the engine
+
+`NovaConfig.cmake` makes the SDK a CMake package. It:
+
+1. finds the vcpkg packages inside `sdk/vcpkg_installed`;
+2. creates an imported target `Nova::<Module>` for each engine library;
+3. bundles the third-party libraries into `Nova::ThirdParty`;
+4. provides `Nova::Engine`, which links everything.
+
+A game project's `CMakeLists.txt` only needs:
+
+```cmake
+list(APPEND CMAKE_PREFIX_PATH "${NOVA_SDK_DIR}")
+find_package(Nova CONFIG REQUIRED)
+target_link_libraries(Game PRIVATE Nova::Engine)
+```
+
+The editor passes `NOVA_SDK_DIR` when it configures a project.
+
+## API reference
+
+The [API reference](/docs/api) is generated with Doxygen from the public headers. Run
+`doxygen Doxyfile` in the repository root; the output goes to `docs-out/api/`.

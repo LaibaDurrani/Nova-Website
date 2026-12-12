@@ -1,0 +1,109 @@
+---
+title: "Font"
+description: "Resource container holding the GPU texture atlas and character spacing metrics."
+---
+
+
+**Module:** Graphics  
+**Header:** `#include <Graphics/Font.h>`
+
+## Constructors
+
+| Constructor |
+|---|
+| [`Font`](#font)`()=default` |
+| [`Font`](#font-1)`(Font &&other) noexcept` |
+| [`~Font`](#font-2)`()` |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `Font&` | [`operator=`](#operator)`(Font &&other) noexcept`  |
+| `bool` | [`LoadFromFile`](#loadfromfile)`(const std::string &path, float fontSize)`  |
+| `GLuint` | [`GetTextureHandle`](#gettexturehandle)`() const`  |
+| `const GlyphInfo*` | [`GetGlyph`](#getglyph)`(char c) const`  |
+| `void` | [`Destroy`](#destroy)`()`  |
+
+## Constructor descriptions
+
+### `Font`
+
+```cpp
+Font()=default
+```
+
+Instantiates a blank font asset context configuration.
+
+### `Font`
+
+```cpp
+Font(Font &&other) noexcept
+```
+
+*No description yet.*
+
+### `~Font`
+
+```cpp
+~Font()
+```
+
+*No description yet.*
+
+## Method descriptions
+
+### `operator=`
+
+```cpp
+Font& operator=(Font &&other) noexcept
+```
+
+*No description yet.*
+
+### `LoadFromFile`
+
+```cpp
+bool LoadFromFile(const std::string &path, float fontSize)
+```
+
+Parses a TrueType/OpenType font file from disk and builds a packed OpenGL texture atlas.
+
+**Parameters**
+
+- `path`: System route leading to the font file (.ttf or .otf)
+- `fontSize`: Target vertical pixel size for rasterization
+
+**Returns:** true if the font successfully loaded and cached, false otherwise
+
+### `GetTextureHandle`
+
+```cpp
+GLuint GetTextureHandle() const
+```
+
+Retrieves the raw OpenGL texture handle identifier.
+
+**Returns:** Hardware texture ID bound to the atlas sheet
+
+### `GetGlyph`
+
+```cpp
+const GlyphInfo* GetGlyph(char c) const
+```
+
+Queries metrics for a given ASCII symbol.
+
+**Parameters**
+
+- `c`: Target character to look up
+
+**Returns:** Pointer to glyph metrics record, or nullptr if the character layout is missing
+
+### `Destroy`
+
+```cpp
+void Destroy()
+```
+
+Frees allocated GPU resources and clears glyph metrics.

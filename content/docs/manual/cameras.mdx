@@ -1,0 +1,42 @@
+---
+title: Cameras
+description: Control what part of the world is shown with Camera2D.
+---
+
+`Camera2D` decides which part of the world is drawn. Without a camera, the view starts at the
+world origin.
+
+## Adding a camera
+
+Create an entity with a **Transform2D** and a **Camera2D**, and tick **Main Camera**. If several
+cameras exist, the first one marked as main is used; if none is marked, the first camera found is
+used.
+
+The camera's world position is the **top-left corner** of the view.
+
+## Following an entity
+
+The simplest way to follow the player is to make the camera a **child** of the player. Then offset
+it by half the screen size so the player is centred, for example `(-640, -360)` for a 1280×720
+window.
+
+## Zoom
+
+**Zoom** (`GetZoom` / `SetZoom`) scales the view. Values above 1 zoom in; values below 1 zoom out.
+The minimum is 0.01.
+
+## Boundaries
+
+**Left**, **Right**, **Top** and **Bottom Bound** keep the camera inside an area of the world, such
+as the edges of a level. Each defaults to infinity, meaning no limit. If the area is smaller than
+the view, it is widened to fit.
+
+```cpp
+if (auto* cam = GetComponent<Nova::Camera2D>())
+{
+    cam->SetZoom(2.0f);
+    cam->SetBoundaries({ 0.0f, 3200.0f, 0.0f, 720.0f }); // left, right, top, bottom
+}
+```
+
+The camera system updates the view size to the window size every frame.

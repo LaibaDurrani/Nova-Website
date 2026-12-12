@@ -6,7 +6,8 @@ import {
 } from "fumadocs-ui/layouts/docs/page";
 import { source } from "@/lib/source";
 import { getMDXComponents } from "@/mdx-components";
-import { notFound, redirect } from "next/navigation";
+import { DocStatus } from "@/components/docs/DocStatus";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 interface Props {
@@ -16,13 +17,8 @@ interface Props {
 export default async function Page({ params }: Props) {
   const { slug } = await params;
 
-  // Redirect bare /docs to the first real page
-  if (!slug || slug.length === 0) {
-    redirect("/docs/about/introduction");
-  }
-
+  // `/docs` itself is served by content/docs/index.mdx
   const page = source.getPage(slug);
-
   if (!page) notFound();
 
   const MDX = page.data.body;
@@ -31,6 +27,7 @@ export default async function Page({ params }: Props) {
     <DocsPage toc={page.data.toc} full={page.data.full}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
+      {page.data.status && <DocStatus status={page.data.status} />}
       <DocsBody>
         <MDX components={getMDXComponents()} />
       </DocsBody>
@@ -45,13 +42,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
-  if (!slug || slug.length === 0) return { title: "Nova Docs" };
-
   const page = source.getPage(slug);
   if (!page) return {};
 
   return {
-    title: page.data.title,
+    // The index page gets the plain "Docs" title; the root template adds "| Nova".
+    title: slug && slug.length > 0 ? page.data.title : "Docs",
     description: page.data.description,
   };
 }

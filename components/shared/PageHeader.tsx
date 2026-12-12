@@ -35,8 +35,8 @@ export function PageHeader({
   return (
     <header
       className={cn(
-        "relative overflow-hidden bg-surface-0 pb-20 lg:pb-28",
-        "pt-[calc(var(--header-h)+3rem)] lg:pt-[calc(var(--header-h)+4rem)]",
+        "relative overflow-hidden border-b border-border bg-surface-0 pb-16 lg:pb-20",
+        "pt-[calc(var(--header-h)+3.5rem)] lg:pt-[calc(var(--header-h)+5rem)]",
         className
       )}
     >
@@ -50,11 +50,10 @@ export function PageHeader({
         }}
         aria-hidden="true"
       />
-      <div className="glow-line-h absolute bottom-0 inset-x-0" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
         {eyebrow && (
-          <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.25em] text-accent">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             {eyebrow}
           </p>
         )}
@@ -62,7 +61,7 @@ export function PageHeader({
         <div className="flex flex-wrap items-start gap-4">
           <h1
             className={cn(
-              "text-[clamp(2.6rem,5.5vw,5rem)] font-black uppercase leading-[0.9] tracking-tight",
+              "max-w-4xl text-[clamp(2.25rem,5vw,3.75rem)] font-bold leading-[1.05] tracking-tight",
               gradientClass
             )}
           >
@@ -76,7 +75,7 @@ export function PageHeader({
         </div>
 
         {description && (
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-text-muted lg:text-lg">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-muted">
             {description}
           </p>
         )}

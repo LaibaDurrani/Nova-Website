@@ -1,0 +1,206 @@
+---
+title: "Rectangle"
+description: "Represents a 2D axis-aligned rectangle."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/Utilities/Rectangle.h>`
+
+## Constructors
+
+| Constructor |
+|---|
+| [`Rectangle`](#rectangle)`()=default` |
+| [`Rectangle`](#rectangle-1)`(float x, float y, float w, float h)` |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`GetMin`](#getmin)`(float &outX, float &outY) const`  |
+| `void` | [`GetMax`](#getmax)`(float &outX, float &outY) const`  |
+| `void` | [`GetCoords`](#getcoords)`(float &outX, float &outY) const`  |
+| `float` | [`GetX`](#getx)`() const`  |
+| `float` | [`GetY`](#gety)`() const`  |
+| `void` | [`SetCoords`](#setcoords)`(float x, float y)`  |
+| `void` | [`GetDimensions`](#getdimensions)`(float &outW, float &outH) const`  |
+| `float` | [`GetWidth`](#getwidth)`() const`  |
+| `float` | [`GetHeight`](#getheight)`() const`  |
+| `void` | [`SetDimensions`](#setdimensions)`(float w, float h)`  |
+| `void` | [`SetBounds`](#setbounds)`(float minX, float minY, float maxX, float maxY)`  |
+| `bool` | [`IsIntersecting`](#isintersecting)`(const Rectangle &other) const`  |
+
+## Constructor descriptions
+
+### `Rectangle`
+
+```cpp
+Rectangle()=default
+```
+
+Default constructor initializes all values to zero.
+
+### `Rectangle`
+
+```cpp
+Rectangle(float x, float y, float w, float h)
+```
+
+Initializes rectangle with specific dimensions.
+
+**Parameters**
+
+- `x`: The horizontal position.
+- `y`: The vertical position.
+- `w`: The width of the rectangle.
+- `h`: The height of the rectangle.
+
+## Method descriptions
+
+### `GetMin`
+
+```cpp
+void GetMin(float &outX, float &outY) const
+```
+
+Get minimum x and y coordinates (top left).
+
+**Parameters**
+
+- `outX`: Reference to out x coordinates
+- `outY`: Reference to out y coordinates
+
+### `GetMax`
+
+```cpp
+void GetMax(float &outX, float &outY) const
+```
+
+Get maximum x and y coordinates (bottom right).
+
+**Parameters**
+
+- `outX`: Reference to out x coordinates
+- `outY`: Reference to out y coordinates
+
+### `GetCoords`
+
+```cpp
+void GetCoords(float &outX, float &outY) const
+```
+
+Get the current rectangle coordinates.
+
+**Parameters**
+
+- `outX`: Reference to out x coordinates
+- `outY`: Reference to out y coordinates
+
+### `GetX`
+
+```cpp
+float GetX() const
+```
+
+Get the current horizontal position.
+
+**Returns:** The x coordinate
+
+### `GetY`
+
+```cpp
+float GetY() const
+```
+
+Get the current vertical position.
+
+**Returns:** The y coordinate
+
+### `SetCoords`
+
+```cpp
+void SetCoords(float x, float y)
+```
+
+Set the current rectangle coordinates.
+
+**Parameters**
+
+- `x`: The new x coordinates
+- `y`: The new y coordinates
+
+### `GetDimensions`
+
+```cpp
+void GetDimensions(float &outW, float &outH) const
+```
+
+Get the current rectangle dimensions.
+
+**Parameters**
+
+- `outW`: Reference to out width dimension
+- `outH`: Reference to out height dimension
+
+### `GetWidth`
+
+```cpp
+float GetWidth() const
+```
+
+Get the current width dimension.
+
+**Returns:** The width of the rectangle
+
+### `GetHeight`
+
+```cpp
+float GetHeight() const
+```
+
+Get the current height dimension.
+
+**Returns:** The height of the rectangle
+
+### `SetDimensions`
+
+```cpp
+void SetDimensions(float w, float h)
+```
+
+Set the rectangle dimensions and update bounds.
+
+**Parameters**
+
+- `w`: The new width of the rectangle
+- `h`: The new height of the rectangle
+
+### `SetBounds`
+
+```cpp
+void SetBounds(float minX, float minY, float maxX, float maxY)
+```
+
+Direct helper to manually override full bounding ranges securely.
+
+**Parameters**
+
+- `minX`: The minimum horizontal position
+- `minY`: The minimum vertical position
+- `maxX`: The maximum horizontal position
+- `maxY`: The maximum vertical position
+
+### `IsIntersecting`
+
+```cpp
+bool IsIntersecting(const Rectangle &other) const
+```
+
+Checks if this rectangle overlaps with another axis-aligned rectangle.
+
+**Parameters**
+
+- `other`: Reference to the external rectangle to test against
+
+**Returns:** True if there is a surface intersection, false otherwise

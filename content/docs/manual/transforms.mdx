@@ -1,0 +1,58 @@
+---
+title: Transforms and hierarchy
+description: Position, rotate and scale entities, and attach entities to parents.
+---
+
+## Transform2D
+
+`Transform2D` gives an entity a place in the world:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `position` | `Vector2` | Position in pixels, relative to the parent |
+| `rotation` | `float` | Rotation in **degrees**, relative to the parent |
+| `scale` | `Vector2` | Scale, relative to the parent. Values below 0.001 are clamped |
+
+The world origin is the top-left of the screen. **X grows to the right and Y grows downwards**,
+so moving up means a negative Y. `Vector2::UP` is `(0, -1)`.
+
+```cpp
+if (auto* t = GetComponent<Nova::Transform2D>())
+{
+    t->position += Nova::Vector2::RIGHT * 100.0f * dt;
+    t->rotation += 90.0f * dt;     // 90 degrees per second
+}
+```
+
+When you add a `Transform2D` in the editor, a `WorldTransform2D` is added with it.
+
+## Parents and children
+
+Drag an entity onto another in the **Hierarchy**, or use **Create Child Entity**, to make a
+child. A child's `Transform2D` is then relative to its parent: it moves, rotates and scales with
+it. In code, the link is the `Parent` component:
+
+```cpp
+ecs->AddComponent(child, Nova::Parent{ parentId });
+```
+
+## WorldTransform2D
+
+`WorldTransform2D` holds the final position, rotation and scale after all parents are applied.
+The transform system computes it every frame; do not set it yourself. Rendering, cameras and
+tilemaps use it.
+
+Read it when you need an entity's true position in the world, for example a child's:
+
+```cpp
+if (auto* world = GetComponent<Nova::WorldTransform2D>())
+    Nova::Debug::Log("World position: %.1f, %.1f", world->position.x, world->position.y);
+```
+
+## Rules and limits
+
+- A hierarchy can be at most **64** levels deep.
+- A parent that does not exist, or a cycle (A is the parent of B, B of A), is reported once in the
+  Console and the entity is treated as having no parent.
+- Physics bodies move the entity's `Transform2D` directly. Put rigid bodies on entities without a
+  parent, or keep their parents still.

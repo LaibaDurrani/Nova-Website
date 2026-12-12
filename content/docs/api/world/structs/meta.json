@@ -1,0 +1,11 @@
+{
+  "title": "Structs",
+  "pages": [
+    "tile2d",
+    "tilemap2d",
+    "tilemapchildentity2d",
+    "tilemaplayer2d",
+    "tilemapregion2d",
+    "tilesetsource2d"
+  ]
+}

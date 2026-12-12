@@ -1,10 +1,38 @@
 ---
 title: Introduction
-description: What is Nova?
+description: What Nova is, who it is for and what these docs cover.
 ---
 
-# Introduction
+Nova is a lightweight game engine for making 2D games, written in C++. It is built around an
+**Entity Component System (ECS)**: a game is made of entities, entities hold plain data called
+components, and systems run the logic over every entity that has the components they need.
 
-Nova is a lightweight, high-performance, ECS-based game engine written entirely in C++.
+Nova comes with a graphical **editor**. You use it to create projects, lay out scenes, set up
+sprites, physics bodies, cameras and tilemaps, and edit component values in an inspector. Gameplay
+is written in **C++** as *behaviors*: small classes the editor compiles and attaches to entities.
+There is no second scripting language.
 
-> **Status:** Nova is under active development. These docs are a work in progress.
+## Who Nova is for
+
+- **Students and hobbyists** who want an engine small enough to read and understand completely.
+- **C++ programmers** who want to write gameplay in C++ without wiring up a renderer, physics and
+  an editor themselves.
+- **Anyone curious about ECS** and data-oriented design, with an editor on top.
+
+Nova is not trying to match Unity, Unreal or Godot in scope. It aims to be small, readable and
+easy to extend.
+
+## What is built today
+
+| Area | Status |
+|---|---|
+| ECS core (entities, components, systems) | Working |
+| Editor (scenes, hierarchy, inspector, assets, undo/redo) | Working |
+| C++ behaviors compiled and loaded by the editor | Working |
+| 2D rendering (sprites, sprite sheets, animation, cameras) | Working |
+| 2D physics (Box2D rigid bodies) | Working |
+| Tilemaps from Tiled | Working |
+| Input actions | Working |
+| 3D rendering and physics | Planned |
+| Audio | Planned |
+| Packaged releases | Not yet: build from source |

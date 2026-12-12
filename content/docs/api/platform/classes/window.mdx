@@ -1,0 +1,149 @@
+---
+title: "Window"
+description: "Window in the Nova API."
+---
+
+
+**Module:** Platform  
+**Header:** `#include <Platform/Window.h>`
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `bool` | [`Init`](#init)`(int w, int h, const char *title)`  |
+| `void` | [`Exit`](#exit)`()`  |
+| `void` | [`PollEvents`](#pollevents)`()`  |
+| `bool` | [`ShouldClose`](#shouldclose)`()`  |
+| `void` | [`SwapBuffers`](#swapbuffers)`()`  |
+| `GLFWwindow*` | [`GetNativeWindow`](#getnativewindow)`()`  |
+| `int` | [`GetWidth`](#getwidth)`()`  |
+| `int` | [`GetHeight`](#getheight)`()`  |
+| `void` | [`GetSize`](#getsize)`(int *w, int *h)`  |
+| `void` | [`SetSize`](#setsize)`(int w, int h)`  |
+| `void` | [`SetResizable`](#setresizable)`(bool resizable)`  |
+| `void` | [`SetWindowMode`](#setwindowmode)`(int mode, int windowedW, int windowedH)`  |
+| `void` | [`GetFramebufferSize`](#getframebuffersize)`(int *w, int *h)`  |
+
+## Method descriptions
+
+### `Init`
+
+```cpp
+bool Init(int w, int h, const char *title)
+```
+
+Initializes GLFW and creates a window.
+
+**Parameters**
+
+- `w`: Window width in pixels
+- `h`: Window height in pixels
+- `title`: Window title text
+
+**Returns:** true if successful, false if failed
+
+### `Exit`
+
+```cpp
+void Exit()
+```
+
+Destroys window and shuts down GLFW.
+
+### `PollEvents`
+
+```cpp
+void PollEvents()
+```
+
+Processes pending window events.
+
+### `ShouldClose`
+
+```cpp
+bool ShouldClose()
+```
+
+Checks if window close was requested.
+
+**Returns:** true if window should close
+
+### `SwapBuffers`
+
+```cpp
+void SwapBuffers()
+```
+
+Swaps the front and back buffers.
+
+### `GetNativeWindow`
+
+```cpp
+GLFWwindow* GetNativeWindow()
+```
+
+Returns the native GLFW window handle.
+
+**Returns:** Pointer to GLFWwindow
+
+### `GetWidth`
+
+```cpp
+int GetWidth()
+```
+
+Gets the current window width.
+
+### `GetHeight`
+
+```cpp
+int GetHeight()
+```
+
+Gets the current window height.
+
+### `GetSize`
+
+```cpp
+void GetSize(int *w, int *h)
+```
+
+Gets the current window dimensions.
+
+**Parameters**
+
+- `w`: Output pointer for width
+- `h`: Output pointer for height
+
+### `SetSize`
+
+```cpp
+void SetSize(int w, int h)
+```
+
+*No description yet.*
+
+### `SetResizable`
+
+```cpp
+void SetResizable(bool resizable)
+```
+
+*No description yet.*
+
+### `SetWindowMode`
+
+```cpp
+void SetWindowMode(int mode, int windowedW, int windowedH)
+```
+
+*No description yet.*
+
+### `GetFramebufferSize`
+
+```cpp
+void GetFramebufferSize(int *w, int *h)
+```
+
+*No description yet.*

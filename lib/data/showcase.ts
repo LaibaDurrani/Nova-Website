@@ -1,27 +1,55 @@
-export interface ShowcaseItem {
+import { ROADMAP_ITEMS, type StatusKey } from "./roadmap";
+
+/**
+ * Projects made with Nova and its editor.
+ *
+ * Official projects are tied to a roadmap milestone, so their status always matches /roadmap.
+ * Community projects can be added once Nova has a public release: give them `author`, an
+ * `image` (a 16:9 screenshot in /public/showcase/) and a `href` to the game or its source.
+ * Never add a screenshot or video of something that has not actually been built.
+ */
+export interface ShowcaseProject {
   id: string;
   title: string;
   description: string;
-  type: "2D" | "3D";
-  status: "planned";
+  kind: "2D" | "3D";
+  author: string;
+  /** Roadmap milestone id; the project's status is read from it. */
+  roadmapId?: string;
+  /** Status for projects that are not on the roadmap (community projects). */
+  status?: StatusKey;
+  /** What the project demonstrates. */
+  highlights: string[];
+  image?: string;
+  href?: string;
 }
 
-// All showcase items are planned — no software exists yet.
-export const SHOWCASE_ITEMS: ShowcaseItem[] = [
+export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
   {
-    id: "2d-demo",
-    title: "2D Demo Game",
+    id: "showcase-2d",
+    title: "2D showcase",
     description:
-      "A planned 2D demonstration built with Nova's ECS and 2D rendering layer. No implementation exists yet.",
-    type: "2D",
-    status: "planned",
+      "A small playable 2D game built entirely in the Nova Editor, with gameplay written as C++ behaviors.",
+    kind: "2D",
+    author: "Nova team",
+    roadmapId: "showcase-2d",
+    highlights: ["Sprites", "2D physics", "Tilemaps", "C++ behaviors"],
   },
   {
-    id: "3d-demo",
-    title: "3D Demo Scene",
+    id: "showcase-3d",
+    title: "3D showcase",
     description:
-      "A planned 3D demonstration built with Nova's ECS and 3D rendering pipeline. No implementation exists yet.",
-    type: "3D",
-    status: "planned",
+      "A 3D scene assembled in the editor that exercises the renderer, physics and many entities at once.",
+    kind: "3D",
+    author: "Nova team",
+    roadmapId: "showcase-3d",
+    highlights: ["3D rendering", "Physics", "Many entities", "Editor workflow"],
   },
 ];
+
+export function projectStatus(p: ShowcaseProject): StatusKey {
+  if (p.roadmapId) {
+    return ROADMAP_ITEMS.find((r) => r.id === p.roadmapId)?.status ?? "planned";
+  }
+  return p.status ?? "planned";
+}

@@ -15,35 +15,35 @@ export default function BlogListPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Devlog"
-        title="From the team."
-        description="Development updates, design decisions, and technical deep-dives. Updated as work progresses."
+        eyebrow="Blog"
+        title="Devlog"
+        description="Development updates, design decisions and technical deep dives from the Nova team."
       />
 
-      <div className="mx-auto max-w-4xl px-6 py-16 lg:px-10">
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
         {posts.length === 0 ? (
           <p className="text-text-muted">No posts yet.</p>
         ) : (
-          <ul className="space-y-6">
+          <ul className="max-w-4xl space-y-6">
             {posts.map((post) => (
               <li key={post.url}>
                 <Link
                   href={post.url}
-                  className="group flex flex-col gap-3 rounded-xl border border-border bg-surface-1 p-7 transition-all duration-200 hover:border-accent/40 hover:bg-surface-2"
+                  className="group flex flex-col gap-3 rounded-xl border border-border bg-surface-1 p-7 transition-all duration-200 hover:border-accent/40"
                 >
                   <time
                     dateTime={post.data.date}
-                    className="text-[10px] font-mono uppercase tracking-widest text-text-subtle"
+                    className="font-mono text-xs uppercase tracking-widest text-text-subtle"
                   >
                     {new Date(post.data.date).toLocaleDateString("en-US", {
                       year: "numeric", month: "long", day: "numeric",
                     })}
                   </time>
-                  <h2 className="text-lg font-semibold text-text-primary group-hover:text-accent transition-colors">
+                  <h2 className="text-2xl font-bold tracking-tight text-text-primary transition-colors group-hover:text-accent">
                     {post.data.title}
                   </h2>
                   {post.data.description && (
-                    <p className="text-sm leading-relaxed text-text-muted">
+                    <p className="text-base leading-relaxed text-text-muted">
                       {post.data.description}
                     </p>
                   )}
@@ -52,7 +52,7 @@ export default function BlogListPage() {
                       {(post.data.tags as string[]).map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-border bg-surface-0 px-2.5 py-0.5 text-[10px] font-medium text-text-subtle"
+                          className="rounded-full border border-border bg-surface-0 px-2.5 py-0.5 text-xs font-medium text-text-subtle"
                         >
                           {tag}
                         </span>

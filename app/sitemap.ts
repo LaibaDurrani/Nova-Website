@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
-import { blogSource } from "@/lib/source";
+import { blogSource, source } from "@/lib/source";
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nova-engine.vercel.app";
 
 const STATIC_ROUTES = [
-  "/", "/features", "/architecture", "/roadmap",
-  "/download", "/showcase", "/blog", "/about", "/community",
-  "/contribute", "/press", "/license", "/privacy", "/docs",
+  "/", "/features", "/showcase", "/download", "/roadmap",
+  "/blog", "/about", "/community", "/privacy",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -24,5 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...staticEntries, ...blogEntries];
+  // Includes /docs itself (content/docs/index.mdx)
+  const docEntries: MetadataRoute.Sitemap = source.getPages().map((page) => ({
+    url: `${BASE}${page.url}`,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  return [...staticEntries, ...docEntries, ...blogEntries];
 }

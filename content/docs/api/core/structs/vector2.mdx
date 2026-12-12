@@ -1,0 +1,505 @@
+---
+title: "Vector2"
+description: "2D vector with floating point components"
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/Utilities/Vector2.h>`
+
+## Constructors
+
+| Constructor |
+|---|
+| [`Vector2`](#vector2)`(float x=0, float y=0)` |
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `float` | `x` |   |  |
+| `float` | `y` |   |  |
+| `const Vector2` | `ZERO` |   |  |
+| `const Vector2` | `ONE` |   |  |
+| `const Vector2` | `UP` |   |  |
+| `const Vector2` | `LEFT` |   |  |
+| `const Vector2` | `DOWN` |   |  |
+| `const Vector2` | `RIGHT` |   |  |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `Vector2` | [`operator+`](#operator)`(const Vector2 &b) const`  |
+| `Vector2` | [`operator-`](#operator-)`(const Vector2 &b) const`  |
+| `Vector2` | [`operator*`](#operator-1)`(float s) const`  |
+| `Vector2` | [`operator/`](#operator-2)`(float s) const`  |
+| `Vector2` | [`operator-`](#operator--1)`() const`  |
+| `Vector2&` | [`operator+=`](#operator-3)`(const Vector2 &b)`  |
+| `Vector2&` | [`operator-=`](#operator--2)`(const Vector2 &b)`  |
+| `Vector2&` | [`operator*=`](#operator-4)`(float s)`  |
+| `Vector2&` | [`operator/=`](#operator-5)`(float s)`  |
+| `bool` | [`operator==`](#operator-6)`(const Vector2 &b) const`  |
+| `bool` | [`operator!=`](#operator-7)`(const Vector2 &b) const`  |
+| `bool` | [`operator>`](#operator-8)`(const Vector2 &b) const`  |
+| `bool` | [`operator>=`](#operator-9)`(const Vector2 &b) const`  |
+| `bool` | [`operator<`](#operator-10)`(const Vector2 &b) const`  |
+| `bool` | [`operator<=`](#operator-11)`(const Vector2 &b) const`  |
+| `Vector2` | [`Add`](#add)`(const Vector2 &b) const`  |
+| `Vector2` | [`Subtract`](#subtract)`(const Vector2 &b) const`  |
+| `Vector2` | [`Multiply`](#multiply)`(float s) const`  |
+| `Vector2` | [`Divide`](#divide)`(float s) const`  |
+| `Vector2` | [`Negate`](#negate)`() const`  |
+| `float` | [`Dot`](#dot)`(const Vector2 &b) const`  |
+| `float` | [`Cross`](#cross)`(const Vector2 &b) const`  |
+| `float` | [`MagnitudeSquared`](#magnitudesquared)`() const`  |
+| `float` | [`Magnitude`](#magnitude)`() const`  |
+| `Vector2` | [`Normalize`](#normalize)`() const`  |
+| `bool` | [`Equals`](#equals)`(const Vector2 &b) const`  |
+| `Vector2` | [`Add`](#add-1)`(const Vector2 &a, const Vector2 &b)` *static* |
+| `Vector2` | [`Subtract`](#subtract-1)`(const Vector2 &a, const Vector2 &b)` *static* |
+| `Vector2` | [`Multiply`](#multiply-1)`(const Vector2 &a, float s)` *static* |
+| `Vector2` | [`Divide`](#divide-1)`(const Vector2 &a, float s)` *static* |
+| `Vector2` | [`Negate`](#negate-1)`(const Vector2 &a)` *static* |
+| `float` | [`Dot`](#dot-1)`(const Vector2 &a, const Vector2 &b)` *static* |
+| `float` | [`Cross`](#cross-1)`(const Vector2 &a, const Vector2 &b)` *static* |
+| `float` | [`MagnitudeSquared`](#magnitudesquared-1)`(const Vector2 &a)` *static* |
+| `float` | [`Magnitude`](#magnitude-1)`(const Vector2 &a)` *static* |
+| `Vector2` | [`Normalize`](#normalize-1)`(const Vector2 &a)` *static* |
+| `bool` | [`Equals`](#equals-1)`(const Vector2 &a, const Vector2 &b)` *static* |
+
+## Constructor descriptions
+
+### `Vector2`
+
+```cpp
+Vector2(float x=0, float y=0)
+```
+
+Constructor
+
+**Parameters**
+
+- `x`: X component (default 0)
+- `y`: Y component (default 0)
+
+## Method descriptions
+
+### `operator+`
+
+```cpp
+Vector2 operator+(const Vector2 &b) const
+```
+
+*No description yet.*
+
+### `operator-`
+
+```cpp
+Vector2 operator-(const Vector2 &b) const
+```
+
+*No description yet.*
+
+### `operator*`
+
+```cpp
+Vector2 operator*(float s) const
+```
+
+*No description yet.*
+
+### `operator/`
+
+```cpp
+Vector2 operator/(float s) const
+```
+
+*No description yet.*
+
+### `operator-`
+
+```cpp
+Vector2 operator-() const
+```
+
+*No description yet.*
+
+### `operator+=`
+
+```cpp
+Vector2& operator+=(const Vector2 &b)
+```
+
+*No description yet.*
+
+### `operator-=`
+
+```cpp
+Vector2& operator-=(const Vector2 &b)
+```
+
+*No description yet.*
+
+### `operator*=`
+
+```cpp
+Vector2& operator*=(float s)
+```
+
+*No description yet.*
+
+### `operator/=`
+
+```cpp
+Vector2& operator/=(float s)
+```
+
+*No description yet.*
+
+### `operator==`
+
+```cpp
+bool operator==(const Vector2 &b) const
+```
+
+*No description yet.*
+
+### `operator!=`
+
+```cpp
+bool operator!=(const Vector2 &b) const
+```
+
+*No description yet.*
+
+### `operator>`
+
+```cpp
+bool operator>(const Vector2 &b) const
+```
+
+*No description yet.*
+
+### `operator>=`
+
+```cpp
+bool operator>=(const Vector2 &b) const
+```
+
+*No description yet.*
+
+### `operator<`
+
+```cpp
+bool operator<(const Vector2 &b) const
+```
+
+*No description yet.*
+
+### `operator<=`
+
+```cpp
+bool operator<=(const Vector2 &b) const
+```
+
+*No description yet.*
+
+### `Add`
+
+```cpp
+Vector2 Add(const Vector2 &b) const
+```
+
+Adds another vector to this vector
+
+**Parameters**
+
+- `b`: Vector to add
+
+**Returns:** New vector as (*this + b)
+
+### `Subtract`
+
+```cpp
+Vector2 Subtract(const Vector2 &b) const
+```
+
+Subtracts another vector from this vector
+
+**Parameters**
+
+- `b`: Vector to subtract
+
+**Returns:** New vector as (*this - b)
+
+### `Multiply`
+
+```cpp
+Vector2 Multiply(float s) const
+```
+
+Multiplies this vector by a scalar
+
+**Parameters**
+
+- `s`: Scalar value
+
+**Returns:** New vector as (*this * s)
+
+### `Divide`
+
+```cpp
+Vector2 Divide(float s) const
+```
+
+Divides this vector by a scalar
+
+**Parameters**
+
+- `s`: Scalar value (non-zero)
+
+**Returns:** New vector as (*this / s)
+
+### `Negate`
+
+```cpp
+Vector2 Negate() const
+```
+
+Negates this vector
+
+**Returns:** New vector as (-*this)
+
+### `Dot`
+
+```cpp
+float Dot(const Vector2 &b) const
+```
+
+Dot product with another vector
+
+**Parameters**
+
+- `b`: Other vector
+
+**Returns:** Dot product (x * b.x + y * b.y)
+
+### `Cross`
+
+```cpp
+float Cross(const Vector2 &b) const
+```
+
+2D cross product with another vector (z-component of 3D cross product)
+
+**Parameters**
+
+- `b`: Other vectorthe
+
+**Returns:** 2D cross product scalar value (x * b.y - y * b.x)
+
+### `MagnitudeSquared`
+
+```cpp
+float MagnitudeSquared() const
+```
+
+Squared magnitude (length) of this vector
+
+**Returns:** x² + y²
+
+### `Magnitude`
+
+```cpp
+float Magnitude() const
+```
+
+Magnitude (length) of this vector
+
+**Returns:** sqrt(x² + y²)
+
+### `Normalize`
+
+```cpp
+Vector2 Normalize() const
+```
+
+Normalized unit vector
+
+**Returns:** Vector with same direction, length 1 (or zero vector if length is 0)
+
+### `Equals`
+
+```cpp
+bool Equals(const Vector2 &b) const
+```
+
+Check equality with another vector
+
+**Parameters**
+
+- `b`: Vector to compare
+
+**Returns:** True if x == b.x and y == b.y
+
+### `Add`
+
+```cpp
+static Vector2 Add(const Vector2 &a, const Vector2 &b)
+```
+
+Adds two vectors
+
+**Parameters**
+
+- `a`: First vector
+- `b`: Second vector
+
+**Returns:** Vector (a + b)
+
+### `Subtract`
+
+```cpp
+static Vector2 Subtract(const Vector2 &a, const Vector2 &b)
+```
+
+Subtracts two vectors
+
+**Parameters**
+
+- `a`: First vector
+- `b`: Second vector
+
+**Returns:** Vector (a - b)
+
+### `Multiply`
+
+```cpp
+static Vector2 Multiply(const Vector2 &a, float s)
+```
+
+Multiplies vector by scalar
+
+**Parameters**
+
+- `a`: Vector
+- `s`: Scalar value
+
+**Returns:** Vector (a * s)
+
+### `Divide`
+
+```cpp
+static Vector2 Divide(const Vector2 &a, float s)
+```
+
+Divides vector by scalar
+
+**Parameters**
+
+- `a`: Vector
+- `s`: Scalar value (non-zero)
+
+**Returns:** Vector (a / s)
+
+### `Negate`
+
+```cpp
+static Vector2 Negate(const Vector2 &a)
+```
+
+Negates a vector
+
+**Parameters**
+
+- `a`: Vector
+
+**Returns:** Vector (-a)
+
+### `Dot`
+
+```cpp
+static float Dot(const Vector2 &a, const Vector2 &b)
+```
+
+Dot product of two vectors
+
+**Parameters**
+
+- `a`: First vector
+- `b`: Second vector
+
+**Returns:** Dot product (a.x * b.x + a.y * b.y)
+
+### `Cross`
+
+```cpp
+static float Cross(const Vector2 &a, const Vector2 &b)
+```
+
+2D cross product of two vectors (z-component of the 3D cross product)
+
+**Parameters**
+
+- `a`: First vector
+- `b`: Second vector
+
+**Returns:** 2D cross product scalar value (a.x * b.y - a.y * b.x)
+
+### `MagnitudeSquared`
+
+```cpp
+static float MagnitudeSquared(const Vector2 &a)
+```
+
+Squared magnitude of a vector
+
+**Parameters**
+
+- `a`: Vector
+
+**Returns:** a.x² + a.y²
+
+### `Magnitude`
+
+```cpp
+static float Magnitude(const Vector2 &a)
+```
+
+Magnitude (length) of a vector
+
+**Parameters**
+
+- `a`: Vector
+
+**Returns:** sqrt(a.x² + a.y²)
+
+### `Normalize`
+
+```cpp
+static Vector2 Normalize(const Vector2 &a)
+```
+
+Normalized unit vector
+
+**Parameters**
+
+- `a`: Vector
+
+**Returns:** Vector with same direction, length 1 (or zero vector if length is 0)
+
+### `Equals`
+
+```cpp
+static bool Equals(const Vector2 &a, const Vector2 &b)
+```
+
+Checks if two vectors are equal
+
+**Parameters**
+
+- `a`: First vector
+- `b`: Second vector
+
+**Returns:** True if a.x == b.x and a.y == b.y

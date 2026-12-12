@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { blogSource } from "@/lib/source";
 import { getMDXComponents } from "@/mdx-components";
-import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
@@ -54,38 +53,31 @@ export default async function BlogPostPage({ params }: Props) {
       <div className="relative z-10 mx-auto max-w-3xl px-6 pt-[calc(var(--header-h)+2rem)] pb-20 lg:px-10">
         <Link
           href="/blog"
-          className="mb-8 inline-flex items-center gap-1.5 text-xs text-text-muted hover:text-text-primary transition-colors"
+          className="mb-10 inline-flex items-center gap-1.5 text-sm text-text-muted transition-colors hover:text-text-primary"
         >
-          <ArrowLeft size={12} aria-hidden="true" /> Back to devlog
+          <ArrowLeft size={14} aria-hidden="true" /> All posts
         </Link>
 
-        <Breadcrumbs
-          items={[
-            { label: "Blog", href: "/blog" },
-            { label: post.data.title },
-          ]}
-          className="mb-8"
-        />
 
         <header className="mb-12 space-y-4">
           <time
             dateTime={post.data.date}
-            className="text-[10px] font-mono uppercase tracking-widest text-text-subtle"
+            className="font-mono text-xs uppercase tracking-widest text-text-subtle"
           >
             {new Date(post.data.date).toLocaleDateString("en-US", {
               year: "numeric", month: "long", day: "numeric",
             })}
           </time>
-          <h1 className="text-[clamp(1.8rem,4vw,3rem)] font-black uppercase leading-[0.92] tracking-tight text-gradient-blue">
+          <h1 className="text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.1] tracking-tight text-text-primary">
             {post.data.title}
           </h1>
           {post.data.description && (
-            <p className="text-base leading-relaxed text-text-muted max-w-xl">
+            <p className="max-w-2xl text-lg leading-relaxed text-text-muted">
               {post.data.description}
             </p>
           )}
           {post.data.author && (
-            <p className="text-xs text-text-subtle">
+            <p className="text-sm text-text-subtle">
               By {post.data.author as string}
             </p>
           )}
@@ -94,7 +86,7 @@ export default async function BlogPostPage({ params }: Props) {
               {(post.data.tags as string[]).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-border bg-surface-1 px-2.5 py-0.5 text-[10px] font-medium text-text-subtle"
+                  className="rounded-full border border-border bg-surface-1 px-2.5 py-0.5 text-xs font-medium text-text-subtle"
                 >
                   {tag}
                 </span>
@@ -103,16 +95,7 @@ export default async function BlogPostPage({ params }: Props) {
           )}
         </header>
 
-        <article className="prose prose-invert prose-sm max-w-none
-          prose-headings:font-black prose-headings:uppercase prose-headings:tracking-tight
-          prose-h1:text-text-primary prose-h2:text-text-primary prose-h3:text-text-primary
-          prose-p:text-text-muted prose-p:leading-relaxed
-          prose-a:text-accent prose-a:no-underline hover:prose-a:text-accent-bright
-          prose-code:text-accent prose-code:bg-surface-2 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm
-          prose-pre:bg-surface-2 prose-pre:border prose-pre:border-border prose-pre:rounded-xl
-          prose-blockquote:border-l-accent prose-blockquote:text-text-muted
-          prose-strong:text-text-primary
-          prose-hr:border-border">
+        <article className="prose max-w-none">
           <MDX components={getMDXComponents()} />
         </article>
       </div>

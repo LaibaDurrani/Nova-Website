@@ -1,0 +1,68 @@
+---
+title: "ScriptSystem"
+description: "ScriptSystem in the Nova API."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/Systems/ScriptSystem.h>`  
+**Inherits:** [`ISystem`](/docs/api/core/interfaces/isystem)
+
+## Constructors
+
+| Constructor |
+|---|
+| [`ScriptSystem`](#scriptsystem)`()` |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`Update`](#update)`(float dt) override` *virtual* |
+| `void` | [`OnEntityAdded`](#onentityadded)`(EntityID e) override` *virtual* |
+| `void` | [`OnEntityRemoved`](#onentityremoved)`(EntityID e) override` *virtual* |
+| `void` | [`OnAllEntitiesRemoved`](#onallentitiesremoved)`() override` *virtual* |
+
+## Constructor descriptions
+
+### `ScriptSystem`
+
+```cpp
+ScriptSystem()
+```
+
+*No description yet.*
+
+## Method descriptions
+
+### `Update`
+
+```cpp
+void Update(float dt) override
+```
+
+*No description yet.*
+
+### `OnEntityAdded`
+
+```cpp
+void OnEntityAdded(EntityID e) override
+```
+
+*No description yet.*
+
+### `OnEntityRemoved`
+
+```cpp
+void OnEntityRemoved(EntityID e) override
+```
+
+*No description yet.*
+
+### `OnAllEntitiesRemoved`
+
+```cpp
+void OnAllEntitiesRemoved() override
+```
+
+*No description yet.*

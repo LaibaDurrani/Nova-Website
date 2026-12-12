@@ -1,0 +1,273 @@
+---
+title: "ECS"
+description: "Central ECS coordinator."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/ECS/ECS.h>`
+
+Manages entities, components, and systems
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `std::function<void()>` | [`SnapshotComponents`](#snapshotcomponents)`(EntityID entity)`  |
+| `std::function<bool()>` | [`SnapshotEntity`](#snapshotentity)`(EntityID entity)`  |
+| `std::function<EntityID()>` | [`CaptureEntity`](#captureentity)`(EntityID entity)`  |
+| `void` | [`Init`](#init)`()`  |
+| `EntityID` | [`CreateEntity`](#createentity)`()`  |
+| `void` | [`DeleteEntity`](#deleteentity)`(EntityID entity)`  |
+| `void` | [`DeleteAllEntities`](#deleteallentities)`()`  |
+| `bool` | [`EntityExists`](#entityexists)`(EntityID entity)`  |
+| `size_t` | [`GetEntityCount`](#getentitycount)`()`  |
+| `void` | [`RegisterComponent`](#registercomponent)`()` *template* |
+| `void` | [`AddComponent`](#addcomponent)`(EntityID entity, T component)` *template* |
+| `void` | [`RemoveComponent`](#removecomponent)`(EntityID entity)` *template* |
+| `bool` | [`HasComponent`](#hascomponent)`(EntityID entity)` *template* |
+| `T*` | [`GetComponent`](#getcomponent)`(EntityID entity)` *template* |
+| `ComponentID` | [`GetComponentID`](#getcomponentid)`()` *template* |
+| `std::shared_ptr<T>` | [`RegisterSystem`](#registersystem)`()` *template* |
+| `std::shared_ptr<T>` | [`GetSystem`](#getsystem)`()` *template* |
+| `void` | [`AddComponentToSystem`](#addcomponenttosystem)`()` *template* |
+
+## Method descriptions
+
+### `SnapshotComponents`
+
+```cpp
+std::function<void()> SnapshotComponents(EntityID entity)
+```
+
+Initializes ECS managers.
+
+Call once after creation
+
+### `SnapshotEntity`
+
+```cpp
+std::function<bool()> SnapshotEntity(EntityID entity)
+```
+
+*No description yet.*
+
+### `CaptureEntity`
+
+```cpp
+std::function<EntityID()> CaptureEntity(EntityID entity)
+```
+
+*No description yet.*
+
+### `Init`
+
+```cpp
+void Init()
+```
+
+*No description yet.*
+
+### `CreateEntity`
+
+```cpp
+EntityID CreateEntity()
+```
+
+Creates a new entity.
+
+**Returns:** New entity ID
+
+### `DeleteEntity`
+
+```cpp
+void DeleteEntity(EntityID entity)
+```
+
+Deletes an entity and all its components.
+
+**Parameters**
+
+- `entity`: ID of entity to delete
+
+### `DeleteAllEntities`
+
+```cpp
+void DeleteAllEntities()
+```
+
+Deletes all entities and components.
+
+### `EntityExists`
+
+```cpp
+bool EntityExists(EntityID entity)
+```
+
+Checks if an entity exists or not.
+
+**Parameters**
+
+- `entity`: ID of entity to check
+
+**Returns:** True if entity exists, false otherwise
+
+### `GetEntityCount`
+
+```cpp
+size_t GetEntityCount()
+```
+
+Gets current active entity count.
+
+**Returns:** Number of active entities
+
+### `RegisterComponent`
+
+```cpp
+template <typename T>
+void RegisterComponent()
+```
+
+Registers a component type with the ECS.
+
+**Template parameters**
+
+- `T`: Component type
+
+### `AddComponent`
+
+```cpp
+template <typename T>
+void AddComponent(EntityID entity, T component)
+```
+
+Adds a component to an entity.
+
+**Template parameters**
+
+- `T`: Component type
+
+**Parameters**
+
+- `entity`: Target entity
+- `component`: Component data
+
+### `RemoveComponent`
+
+```cpp
+template <typename T>
+void RemoveComponent(EntityID entity)
+```
+
+Removes a component from an entity.
+
+**Template parameters**
+
+- `T`: Component type
+
+**Parameters**
+
+- `entity`: Target entity
+
+### `HasComponent`
+
+```cpp
+template <typename T>
+bool HasComponent(EntityID entity)
+```
+
+Checks if entity has a component.
+
+**Template parameters**
+
+- `T`: Component type
+
+**Parameters**
+
+- `entity`: Target entity
+
+**Returns:** True if component exists
+
+### `GetComponent`
+
+```cpp
+template <typename T>
+T* GetComponent(EntityID entity)
+```
+
+Gets pointer to entity's component.
+
+**Template parameters**
+
+- `T`: Component type
+
+**Parameters**
+
+- `entity`: Target entity
+
+**Returns:** Pointer to component, nullptr if not found
+
+### `GetComponentID`
+
+```cpp
+template <typename T>
+ComponentID GetComponentID()
+```
+
+Gets the unique ID for a component type.
+
+**Template parameters**
+
+- `T`: Component type
+
+**Returns:** Component ID
+
+### `RegisterSystem`
+
+```cpp
+template <typename T>
+std::shared_ptr<T> RegisterSystem()
+```
+
+Registers a system.
+
+**Template parameters**
+
+- `T`: System type
+- `Args`: Additional constructor argument types
+
+**Parameters**
+
+- `args`: Additional constructor arguments (e.g. ECS*, Camera*, Renderer*)
+
+**Returns:** Shared pointer to registered system
+
+### `GetSystem`
+
+```cpp
+template <typename T>
+std::shared_ptr<T> GetSystem()
+```
+
+Retrieves a registered system.
+
+**Template parameters**
+
+- `T`: System type
+
+**Returns:** Shared pointer to system
+
+### `AddComponentToSystem`
+
+```cpp
+template <typename T, typename U>
+void AddComponentToSystem()
+```
+
+Adds a component type to a system's signature.
+
+**Template parameters**
+
+- `T`: Component type
+- `U`: System type

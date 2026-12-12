@@ -1,0 +1,14 @@
+{
+  "title": "Classes",
+  "pages": [
+    "behavior",
+    "behaviorregistry",
+    "debug",
+    "ecs",
+    "entitymanager",
+    "services",
+    "sparseset",
+    "systemmanager",
+    "threadpool"
+  ]
+}

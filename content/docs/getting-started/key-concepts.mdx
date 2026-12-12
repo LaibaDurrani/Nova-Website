@@ -1,0 +1,78 @@
+---
+title: Key concepts
+description: The handful of ideas you need to make a game in Nova.
+---
+
+Every Nova game is built from a few ideas. Learn them here; the rest of the docs build on them.
+
+## Entities
+
+An **entity** is one thing in your game: the player, an enemy, a coin, the camera, a wall. On its
+own, an entity is just a number (an `EntityID`) with a name in the editor. It has no position, no
+image and no behaviour until you give it components.
+
+## Components
+
+A **component** is a piece of data you attach to an entity. Each gives the entity one ability:
+
+| Component | Gives the entity |
+|---|---|
+| `Transform2D` | A position, rotation and scale |
+| `Sprite2D` | An image to draw, optionally animated |
+| `RigidBody2D` | A physics body that collides and falls |
+| `Camera2D` | A view into the world |
+| `Tilemap2D` | A level made of tiles |
+| `BehaviorScript` | Your own C++ gameplay code |
+
+An entity can have any mix of components. A player might have `Transform2D`, `Sprite2D`,
+`RigidBody2D` and a `BehaviorScript`; a background image only needs `Transform2D` and `Sprite2D`.
+
+Components only hold data. They do not run code themselves.
+
+## Systems
+
+A **system** is the code that makes components do something. Each system works on every entity
+that has a particular set of components. For example:
+
+- the sprite system draws every entity that has a sprite and a transform;
+- the physics system moves every entity that has a rigid body and a transform.
+
+Nova's built-in systems run automatically every frame. You do not call them yourself.
+
+## Behaviors
+
+A **behavior** is how you add your own gameplay. It is a C++ class with callbacks:
+
+```cpp
+class Coin : public Nova::Behavior
+{
+public:
+    const char* GetName() const override { return "Coin"; }
+
+    void OnStart() override { /* runs once */ }
+    void OnUpdate(float dt) override { /* runs every frame */ }
+};
+```
+
+You attach a behavior to an entity with a `BehaviorScript` component. Inside it, you can read and
+change the entity's other components. See [Scripting with behaviors](/docs/manual/scripting).
+
+## Scenes
+
+A **scene** is a saved set of entities with their components: a level, a menu, a test room. You
+edit scenes in the editor and save them as `.nvsn` files. When the game starts, it loads the
+project's main scene.
+
+## Projects
+
+A **project** is a folder holding your scenes, scripts, assets and settings. The editor creates it
+for you. See [Your first game](/docs/getting-started/your-first-game) for its layout.
+
+## Putting it together
+
+1. Create an entity.
+2. Add the components it needs, and set their values in the inspector.
+3. Add a behavior for anything the built-in components cannot do.
+4. Save the scene, then build and run the game.
+
+Next: [install Nova](/docs/getting-started/installation).

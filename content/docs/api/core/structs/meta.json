@@ -1,0 +1,17 @@
+{
+  "title": "Structs",
+  "pages": [
+    "behaviorscript",
+    "color",
+    "logentry",
+    "matrix3x3",
+    "matrix4x4",
+    "parent",
+    "rectangle",
+    "scriptsystem",
+    "transform2d",
+    "vector2",
+    "vector4",
+    "worldtransform2d"
+  ]
+}

@@ -21,7 +21,7 @@
   /* Text */
   --nova-text-primary: #f1f5f9;
   --nova-text-muted:   #8b9eb5;
-  --nova-text-subtle:  #4b5e73;
+  --nova-text-subtle:  #6b7f96;
   --nova-text-dim:     #2d3f54;
 
   /* Borders */
@@ -29,13 +29,21 @@
   --nova-border-subtle: rgba(56,189,248,0.05);
   --nova-border-strong: rgba(56,189,248,0.25);
 
-  /* Accent stays the same in both themes */
+  /* Accent and palette — darker values in .light so text stays readable */
   --nova-accent:        #38bdf8;
   --nova-accent-dim:    #0ea5e9;
   --nova-accent-bright: #7dd3fc;
   --nova-cyan:          #22d3ee;
   --nova-violet:        #a78bfa;
   --nova-violet-dim:    #7c3aed;
+  --nova-success:       #34d399;
+  --nova-green:         #4ade80;
+  --nova-amber:         #fcd34d;
+  --nova-string:        #6ee7b7;
+
+  /* Ten distinct colours for per-entity cells in the home-page diagrams */
+  --nova-c0: #38bdf8; --nova-c1: #a78bfa; --nova-c2: #22d3ee; --nova-c3: #34d399; --nova-c4: #fb923c;
+  --nova-c5: #f472b6; --nova-c6: #a3e635; --nova-c7: #60a5fa; --nova-c8: #c084fc; --nova-c9: #4ade80;
 
   /* Glass */
   --nova-glass-bg:      rgba(13,17,23,0.82);
@@ -79,12 +87,26 @@
 
   --nova-text-primary: #0f172a;
   --nova-text-muted:   #475569;
-  --nova-text-subtle:  #64748b;
+  --nova-text-subtle:  #526072;
   --nova-text-dim:     #94a3b8;
 
-  --nova-border:        rgba(15,23,42,0.10);
-  --nova-border-subtle: rgba(15,23,42,0.05);
-  --nova-border-strong: rgba(15,23,42,0.20);
+  --nova-accent:        #0369a1;
+  --nova-accent-dim:    #0c4a6e;
+  --nova-accent-bright: #075985;
+  --nova-cyan:          #0e7490;
+  --nova-violet:        #6d28d9;
+  --nova-violet-dim:    #5b21b6;
+  --nova-success:       #047857;
+  --nova-green:         #15803d;
+  --nova-amber:         #b45309;
+  --nova-string:        #047857;
+
+  --nova-c0: #0369a1; --nova-c1: #6d28d9; --nova-c2: #0e7490; --nova-c3: #047857; --nova-c4: #c2410c;
+  --nova-c5: #be185d; --nova-c6: #4d7c0f; --nova-c7: #1d4ed8; --nova-c8: #9333ea; --nova-c9: #15803d;
+
+  --nova-border:        rgba(15,23,42,0.12);
+  --nova-border-subtle: rgba(15,23,42,0.06);
+  --nova-border-strong: rgba(15,23,42,0.24);
 
   --nova-glass-bg:      rgba(248,250,252,0.85);
   --nova-glass-border:  rgba(15,23,42,0.10);
@@ -100,16 +122,18 @@
   --color-fd-foreground:         #0f172a;
   --color-fd-muted:              #f1f5f9;
   --color-fd-muted-foreground:   #475569;
+  --color-fd-popover:            #ffffff;
+  --color-fd-popover-foreground: #0f172a;
   --color-fd-card:               #ffffff;
   --color-fd-card-foreground:    #0f172a;
   --color-fd-border:             rgba(15,23,42,0.08);
-  --color-fd-primary:            #0ea5e9;
+  --color-fd-primary:            #0369a1;
   --color-fd-primary-foreground: #ffffff;
   --color-fd-secondary:          #e8edf5;
   --color-fd-secondary-foreground:#0f172a;
-  --color-fd-accent:             rgba(14,165,233,0.08);
+  --color-fd-accent:             rgba(3,105,161,0.08);
   --color-fd-accent-foreground:  #0f172a;
-  --color-fd-ring:               #0ea5e9;
+  --color-fd-ring:               #0369a1;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -135,6 +159,10 @@
   --color-cyan:          var(--nova-cyan);
   --color-violet:        var(--nova-violet);
   --color-violet-dim:    var(--nova-violet-dim);
+  --color-success:       var(--nova-success);
+  --color-green:         var(--nova-green);
+  --color-amber:         var(--nova-amber);
+  --color-string:        var(--nova-string);
 
   --color-text-primary:  var(--nova-text-primary);
   --color-text-muted:    var(--nova-text-muted);
@@ -196,14 +224,14 @@ body {
 }
 
 .text-gradient-blue {
-  background: linear-gradient(135deg, var(--nova-text-primary) 0%, #38bdf8 55%, #7dd3fc 100%);
+  background: linear-gradient(135deg, var(--nova-text-primary) 0%, var(--nova-accent) 55%, var(--nova-accent-bright) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .text-gradient-violet {
-  background: linear-gradient(135deg, var(--nova-text-primary) 0%, #a78bfa 55%, #38bdf8 100%);
+  background: linear-gradient(135deg, var(--nova-text-primary) 0%, var(--nova-violet) 55%, var(--nova-accent) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -290,7 +318,7 @@ body {
   padding-top: var(--header-h);
 }
 :focus-visible {
-  outline: 2px solid #38bdf8;
+  outline: 2px solid var(--nova-accent);
   outline-offset: 3px;
   border-radius: 3px;
 }
@@ -298,7 +326,7 @@ body {
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: var(--nova-surface-0); }
 ::-webkit-scrollbar-thumb { background: var(--nova-border-strong); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+::-webkit-scrollbar-thumb:hover { background: var(--nova-accent); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

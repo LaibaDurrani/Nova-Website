@@ -10,25 +10,32 @@ interface StatusChipProps {
 }
 
 const CONFIG: Record<
-  Exclude<ChipStatus, "planned">,
+  ChipStatus,
   { label: string; color: string; bg: string; border: string; dot: string }
 > = {
+  planned: {
+    label: "Planned",
+    color: "text-text-muted",
+    bg: "bg-text-muted/10",
+    border: "border-text-muted/30",
+    dot: "bg-text-muted",
+  },
   done: {
     label: "Done",
-    color: "text-emerald-300",
-    bg: "bg-emerald-500/10",
-    border: "border-emerald-500/30",
-    dot: "bg-emerald-400",
+    color: "text-success",
+    bg: "bg-success/10",
+    border: "border-success/30",
+    dot: "bg-success",
   },
   inprogress: {
-    label: "In Progress",
+    label: "In progress",
     color: "text-accent",
     bg: "bg-accent/10",
     border: "border-accent/30",
     dot: "bg-accent",
   },
   "coming-soon": {
-    label: "Coming Soon",
+    label: "Coming soon",
     color: "text-accent",
     bg: "bg-accent/10",
     border: "border-accent/30",
@@ -44,13 +51,11 @@ const CONFIG: Record<
 };
 
 export function StatusChip({ status, className }: StatusChipProps) {
-  if (status === "planned") return null;
-
   const cfg = CONFIG[status];
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider",
         cfg.color,
         cfg.bg,
         cfg.border,

@@ -1,0 +1,51 @@
+---
+title: Tilemaps
+description: Build levels in Tiled and load them with Tilemap2D, including collision.
+---
+
+`Tilemap2D` draws a level made of tiles. You design the level in the free
+[Tiled](https://www.mapeditor.org/) map editor and Nova loads the saved file.
+
+## Making a map in Tiled
+
+1. Create a map with the tile size of your tileset, for example 16×16.
+2. Add your tileset image and paint one or more tile layers.
+3. Save or export the map in **JSON** format into your project's `assets/` folder.
+
+Both fixed-size and **infinite** Tiled maps are supported.
+
+## Loading the map
+
+1. Create an entity and add **Transform2D** and **Tilemap2D**.
+2. Under **Map**, set **Path** to the `.json` file and set **Tile W** and **Tile H** to the map's
+   tile size.
+3. Under **Tilesets**, set **New Texture** to the tileset `.png` and choose **Add Tileset**. Repeat
+   for each tileset the map uses.
+
+The inspector shows the map size, the number of layers, collision regions and the entities the
+tilemap created.
+
+### First GID
+
+Tiled numbers tiles across all tilesets with *global IDs* (GIDs). Each tileset starts at its
+**first GID**. Leave **First GID** at `-1` to assign it automatically, in order. If tiles appear
+from the wrong tileset, set each tileset's first GID to the `firstgid` value in the map file.
+
+## Collision
+
+Under **Collision**, list the GIDs of solid tiles, separated by commas (for example `1,2,5`), and
+choose a collision **Layer**. Nova merges neighbouring solid tiles into rectangles and creates a
+static physics body for each, so the player can stand on them.
+
+## How it works
+
+Each tile layer becomes a child entity with a sprite, and each collision rectangle becomes a child
+entity with a static `RigidBody2D`. These children are owned by the tilemap: they are rebuilt when
+you change the map, and deleted with it. Move the tilemap entity to move the whole level.
+
+From code:
+
+```cpp
+auto* map = GetComponent<Nova::Tilemap2D>();
+map->LoadTilemap("assets/level1.json");
+```

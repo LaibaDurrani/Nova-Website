@@ -1,0 +1,97 @@
+---
+title: 2D physics
+description: Simulate bodies, collisions, sensors and character movement with RigidBody2D, powered by Box2D.
+---
+
+Nova's 2D physics uses [Box2D](https://box2d.org). Add a `RigidBody2D` to an entity with a
+`Transform2D` and the physics system creates a Box2D body for it.
+
+## Units
+
+You work in **pixels**. Nova converts to Box2D's metres internally at **64 pixels per metre**
+(`PHYSICS_PPM`). Gravity is the exception: it is set in metres per second squared, so the default
+`9.81` is Earth gravity pointing down.
+
+## Body types
+
+| Type | Behaviour |
+|---|---|
+| **Static** | Never moves. Use for ground, walls and platforms |
+| **Dynamic** | Fully simulated: gravity, forces and collisions move it |
+| **Kinematic** | Moved only by your code. Not affected by gravity or collisions |
+
+## Shapes
+
+In the inspector, choose **Add Component › RigidBody2D (Box)** or **RigidBody2D (Circle)**. Set
+**Width** and **Height**, or **Radius**, in pixels. From code:
+
+```cpp
+using namespace Nova;
+
+// Box: centre offset, width, height, type
+ecs->AddComponent(e, RigidBody2D(Vector2::ZERO, 32.0f, 48.0f, RigidBodyType2D::Dynamic));
+
+// Circle: centre offset, radius, type
+ecs->AddComponent(ball, RigidBody2D(Vector2::ZERO, 16.0f, RigidBodyType2D::Dynamic));
+```
+
+## Properties
+
+| Inspector | Function | Meaning |
+|---|---|---|
+| Density | `SetDensity` | Mass per area |
+| Friction | `SetFriction` | 0 to 1 |
+| Restitution | `SetRestitution` | Bounciness, 0 to 1 |
+| Linear Damping | `SetLinearDamping` | Slows movement over time |
+| Angular Damping | `SetAngularDamping` | Slows rotation over time |
+| Lock Rotation | `SetLockRotation` | Stops the body rotating |
+| Apply Gravity | `SetApplyGravity` | Turns gravity off for this body |
+| Sensor | `SetSensor` | Detects overlaps without colliding |
+
+## Moving bodies
+
+For **dynamic** bodies, use forces, impulses or velocity:
+
+```cpp
+auto* body = GetComponent<Nova::RigidBody2D>();
+
+body->ApplyForce(Nova::Vector2(200.0f, 0.0f));     // continuous push
+body->ApplyImpulse(Nova::Vector2(0.0f, -400.0f));  // instant kick, e.g. a jump
+body->ApplyTorque(5.0f);
+
+Nova::Vector2 v = body->GetLinearVelocity();       // pixels per second
+body->SetLinearVelocity(Nova::Vector2(150.0f, v.y));
+```
+
+For **kinematic** bodies, `MoveAndSlide(velocity)` moves the body on the next physics step and
+slides it along anything it hits. Afterwards, these tell you what it is touching:
+
+| Function | `true` when touching |
+|---|---|
+| `IsOnFloor()` | Ground below |
+| `IsOnCeiling()` | A ceiling above |
+| `IsOnLeftWall()` / `IsOnRightWall()` | A wall to that side |
+
+`GetSlideVelocity()` returns the velocity left after sliding.
+
+## Collision layers and masks
+
+Each body is on some of **8 layers** and collides with bodies on the layers in its **mask**. By
+default, every body is on layer 0 and collides with layer 0.
+
+```cpp
+body->SetCollisionLayer(1, true);   // this body is on layer 1
+body->SetCollisionMask(2, true);    // and collides with layer 2
+```
+
+## World settings
+
+Gravity, sub-steps, sleeping and continuous collision are set in **Project › Physics**, and saved
+in [`settings.json`](/docs/manual/project-settings). From code, use the physics system:
+
+```cpp
+auto* ecs = Nova::Services::Fetch<Nova::ECS>();
+auto physics = ecs->GetSystem<Nova::RigidBodySystem2D>();
+physics->SetGravity(Nova::Vector2(0.0f, 9.81f));
+physics->SetSubStepCount(4);
+```

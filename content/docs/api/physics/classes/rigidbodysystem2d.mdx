@@ -1,0 +1,185 @@
+---
+title: "RigidBodySystem2D"
+description: "RigidBodySystem2D in the Nova API."
+---
+
+
+**Module:** Physics  
+**Header:** `#include <Physics/Systems/RigidBodySystem2D.h>`  
+**Inherits:** [`ISystem`](/docs/api/core/interfaces/isystem)
+
+## Constructors
+
+| Constructor |
+|---|
+| [`RigidBodySystem2D`](#rigidbodysystem2d)`()` |
+| [`~RigidBodySystem2D`](#rigidbodysystem2d-1)`()` |
+| [`RigidBodySystem2D`](#rigidbodysystem2d-2)`(const RigidBodySystem2D &)=delete` |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `RigidBodySystem2D&` | [`operator=`](#operator)`(const RigidBodySystem2D &)=delete`  |
+| `void` | [`Update`](#update)`(float dt)` *virtual* |
+| `void` | [`OnEntityAdded`](#onentityadded)`(EntityID e)` *virtual* |
+| `void` | [`OnEntityRemoved`](#onentityremoved)`(EntityID e)` *virtual* |
+| `void` | [`OnAllEntitiesRemoved`](#onallentitiesremoved)`()` *virtual* |
+| `Vector2` | [`GetGravity`](#getgravity)`() const`  |
+| `void` | [`SetGravity`](#setgravity)`(const Vector2 &pixelsPerSecSq)`  |
+| `int` | [`GetSubStepCount`](#getsubstepcount)`() const`  |
+| `void` | [`SetSubStepCount`](#setsubstepcount)`(int count)`  |
+| `bool` | [`GetEnableSleeping`](#getenablesleeping)`() const`  |
+| `void` | [`SetEnableSleeping`](#setenablesleeping)`(bool enabled)`  |
+| `bool` | [`GetEnableContinuous`](#getenablecontinuous)`() const`  |
+| `void` | [`SetEnableContinuous`](#setenablecontinuous)`(bool enabled)`  |
+| `void` | [`TeleportEntity`](#teleportentity)`(EntityID e)`  |
+| `b2WorldId` | [`GetWorldId`](#getworldid)`() const`  |
+
+## Constructor descriptions
+
+### `RigidBodySystem2D`
+
+```cpp
+RigidBodySystem2D()
+```
+
+*No description yet.*
+
+### `~RigidBodySystem2D`
+
+```cpp
+~RigidBodySystem2D()
+```
+
+*No description yet.*
+
+### `RigidBodySystem2D`
+
+```cpp
+RigidBodySystem2D(const RigidBodySystem2D &)=delete
+```
+
+*No description yet.*
+
+## Method descriptions
+
+### `operator=`
+
+```cpp
+RigidBodySystem2D& operator=(const RigidBodySystem2D &)=delete
+```
+
+*No description yet.*
+
+### `Update`
+
+```cpp
+virtual void Update(float dt)
+```
+
+*No description yet.*
+
+### `OnEntityAdded`
+
+```cpp
+virtual void OnEntityAdded(EntityID e)
+```
+
+*No description yet.*
+
+### `OnEntityRemoved`
+
+```cpp
+virtual void OnEntityRemoved(EntityID e)
+```
+
+*No description yet.*
+
+### `OnAllEntitiesRemoved`
+
+```cpp
+virtual void OnAllEntitiesRemoved()
+```
+
+*No description yet.*
+
+### `GetGravity`
+
+```cpp
+Vector2 GetGravity() const
+```
+
+*No description yet.*
+
+### `SetGravity`
+
+```cpp
+void SetGravity(const Vector2 &pixelsPerSecSq)
+```
+
+*No description yet.*
+
+### `GetSubStepCount`
+
+```cpp
+int GetSubStepCount() const
+```
+
+*No description yet.*
+
+### `SetSubStepCount`
+
+```cpp
+void SetSubStepCount(int count)
+```
+
+*No description yet.*
+
+### `GetEnableSleeping`
+
+```cpp
+bool GetEnableSleeping() const
+```
+
+*No description yet.*
+
+### `SetEnableSleeping`
+
+```cpp
+void SetEnableSleeping(bool enabled)
+```
+
+*No description yet.*
+
+### `GetEnableContinuous`
+
+```cpp
+bool GetEnableContinuous() const
+```
+
+*No description yet.*
+
+### `SetEnableContinuous`
+
+```cpp
+void SetEnableContinuous(bool enabled)
+```
+
+*No description yet.*
+
+### `TeleportEntity`
+
+```cpp
+void TeleportEntity(EntityID e)
+```
+
+*No description yet.*
+
+### `GetWorldId`
+
+```cpp
+b2WorldId GetWorldId() const
+```
+
+*No description yet.*

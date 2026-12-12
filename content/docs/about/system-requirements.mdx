@@ -1,0 +1,33 @@
+---
+title: System requirements
+description: What you need to build and run the Nova Editor and Nova games.
+---
+
+## Running the editor and games
+
+| | Requirement |
+|---|---|
+| Operating system | Windows 10 or 11, 64-bit |
+| Graphics | A GPU and driver with **OpenGL 3.3** support |
+| Memory | 4 GB RAM or more |
+
+Most GPUs from the last ten years, including integrated Intel and AMD graphics, support OpenGL 3.3.
+
+## Building the editor and compiling game scripts
+
+Nova has no packaged release yet, so you build the editor from source. Game scripts are also
+compiled on your machine.
+
+| Tool | Used for |
+|---|---|
+| **Visual Studio 2026** with the *Desktop development with C++* workload | Building the engine and editor (MSVC toolset v145) |
+| **vcpkg** | Installing third-party libraries |
+| **CMake 3.20 or later**, on your `PATH` | Building game projects and scripts |
+| **Git** | Getting the source |
+
+See [Installation](/docs/getting-started/installation) for the steps.
+
+<Callout title="Linux and macOS">
+  The editor currently builds and runs on Windows only. Parts of the code already support Linux,
+  and Linux support is planned. macOS is not planned.
+</Callout>

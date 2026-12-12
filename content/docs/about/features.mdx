@@ -1,0 +1,64 @@
+---
+title: List of features
+description: Everything Nova can do today, and what is planned.
+---
+
+This page lists what is in the engine now. Planned features are marked as such.
+
+## Editor
+
+- Project launcher with recent and pinned projects; create, open and delete projects.
+- Dockable panels: **Scene** viewport, **Hierarchy**, **Inspector**, **Asset Browser**, **Console**,
+  **Input Map** and **Project Settings**. The layout can be reset from the **View** menu.
+- Multiple scenes open in tabs; unsaved changes are kept when you switch tabs.
+- Move entities in the viewport with a transform gizmo.
+- Hierarchy with parenting, move up or down, rename (<kbd>F2</kbd>) and multi-select.
+- Copy, paste, duplicate and delete entities (<kbd>Ctrl+C</kbd>, <kbd>Ctrl+V</kbd>,
+  <kbd>Ctrl+D</kbd>, <kbd>Del</kbd>).
+- Undo and redo (<kbd>Ctrl+Z</kbd>, <kbd>Ctrl+Y</kbd>) for entity changes, inspector edits and
+  settings.
+- Copy and paste component values between entities.
+- **Compile Scripts** builds your C++ behaviors and loads them into the editor.
+- **Build & Run** builds the game as a standalone executable and starts it.
+
+## Scripting
+
+- Gameplay is written in C++ as [behaviors](/docs/manual/scripting) with `OnStart`, `OnUpdate`
+  and `OnDestroy` callbacks.
+- The editor generates a new behavior's `.hpp` and `.cpp` files for you.
+- Behavior fields can be shown and edited in the inspector.
+- Access any component on the entity, or engine services such as input, from a behavior.
+
+## ECS
+
+- Entities are plain IDs; components are plain structs.
+- Components are stored in [sparse sets](/docs/engine-details/sparse-sets) for fast add, remove
+  and lookup.
+- Systems choose their entities with component signatures and are notified when entities match
+  or stop matching.
+- Up to 32 component types.
+
+## 2D
+
+- **Sprites** with sprite sheets, frame animation, flipping, z-index and Y-sorting.
+- **Cameras** with zoom and world boundaries.
+- **Transforms** with parent–child hierarchies.
+- **Physics** with Box2D: static, dynamic and kinematic bodies, box and circle shapes, sensors,
+  8 collision layers, forces, impulses and `MoveAndSlide` for character movement.
+- **Tilemaps** loaded from [Tiled](https://www.mapeditor.org/) JSON maps, with collision for
+  chosen tiles.
+
+## Platform
+
+- Window modes, resizing and three stretch modes (disabled, stretch, keep aspect).
+- Named input actions bound to keys, with axis and vector helpers.
+- OpenGL 3.3 renderer.
+- Windows, built with Visual Studio.
+
+## Planned
+
+- 3D rendering and 3D physics (Jolt is already a dependency).
+- Audio (OpenAL is already a dependency).
+- Linux support for the editor.
+- Packaged releases.
+- 2D and 3D showcase projects.

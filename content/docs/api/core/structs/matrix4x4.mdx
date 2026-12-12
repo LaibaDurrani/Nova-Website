@@ -1,0 +1,446 @@
+---
+title: "Matrix4x4"
+description: "Matrix4x4 in the Nova API."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/Utilities/Matrix4x4.h>`
+
+4x4 transformation matrix for 3D graphics
+
+Matrix layout (row-major): | m11 m12 m13 m14 | | m21 m22 m23 m24 | | m31 m32 m33 m34 | | m41 m42 m43 m44 |
+
+## Constructors
+
+| Constructor |
+|---|
+| [`Matrix4x4`](#matrix4x4)`(float m11=1, float m12=0, float m13=0, float m14=0, float m21=0, float m22=1, float m23=0, float m24=0, float m31=0, float m32=0, float m33=1, float m34=0, float m41=0, float m42=0, float m43=0, float m44=1)` |
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `float` | `m11` |   |  |
+| `float` | `m12` |   |  |
+| `float` | `m13` |   |  |
+| `float` | `m14` |   |  |
+| `float` | `m21` |   |  |
+| `float` | `m22` |   |  |
+| `float` | `m23` |   |  |
+| `float` | `m24` |   |  |
+| `float` | `m31` |   |  |
+| `float` | `m32` |   |  |
+| `float` | `m33` |   |  |
+| `float` | `m34` |   |  |
+| `float` | `m41` |   |  |
+| `float` | `m42` |   |  |
+| `float` | `m43` |   |  |
+| `float` | `m44` |   |  |
+| `const Matrix4x4` | `IDENTITY` |   |  |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `Matrix4x4` | [`operator*`](#operator)`(const Matrix4x4 &other) const`  |
+| `Matrix4x4&` | [`operator*=`](#operator-1)`(const Matrix4x4 &other)`  |
+| `bool` | [`operator==`](#operator-2)`(const Matrix4x4 &other) const`  |
+| `bool` | [`operator!=`](#operator-3)`(const Matrix4x4 &other) const`  |
+| `Vector3` | [`Transform`](#transform)`(const Vector3 &point) const`  |
+| `Vector4` | [`Transform`](#transform-1)`(const Vector4 &vector) const`  |
+| `Vector3` | [`TransformNormal`](#transformnormal)`(const Vector3 &vector) const`  |
+| `Matrix4x4` | [`Transpose`](#transpose)`() const`  |
+| `float` | [`Determinant`](#determinant)`() const`  |
+| `Matrix4x4` | [`Invert`](#invert)`() const`  |
+| `bool` | [`Decompose`](#decompose)`(Vector3 &scale, Matrix4x4 &rotation, Vector3 &translation) const`  |
+| `Vector3` | [`GetTranslation`](#gettranslation)`() const`  |
+| `void` | [`SetTranslation`](#settranslation)`(const Vector3 &translation)`  |
+| `Matrix4x4` | [`Identity`](#identity)`()` *static* |
+| `Matrix4x4` | [`CreateTranslation`](#createtranslation)`(const Vector3 &position)` *static* |
+| `Matrix4x4` | [`CreateTranslation`](#createtranslation-1)`(float x, float y, float z)` *static* |
+| `Matrix4x4` | [`CreateScale`](#createscale)`(float scale)` *static* |
+| `Matrix4x4` | [`CreateScale`](#createscale-1)`(float scaleX, float scaleY, float scaleZ)` *static* |
+| `Matrix4x4` | [`CreateScale`](#createscale-2)`(const Vector3 &scale)` *static* |
+| `Matrix4x4` | [`CreateRotationX`](#createrotationx)`(float radians)` *static* |
+| `Matrix4x4` | [`CreateRotationY`](#createrotationy)`(float radians)` *static* |
+| `Matrix4x4` | [`CreateRotationZ`](#createrotationz)`(float radians)` *static* |
+| `Matrix4x4` | [`CreateFromAxisAngle`](#createfromaxisangle)`(const Vector3 &axis, float radians)` *static* |
+| `Matrix4x4` | [`CreateFromYawPitchRoll`](#createfromyawpitchroll)`(float yaw, float pitch, float roll)` *static* |
+| `Matrix4x4` | [`CreateLookAt`](#createlookat)`(const Vector3 &position, const Vector3 &target, const Vector3 &up)` *static* |
+| `Matrix4x4` | [`CreatePerspectiveFieldOfView`](#createperspectivefieldofview)`(float fieldOfView, float aspectRatio, float nearPlane, float farPlane)` *static* |
+| `Matrix4x4` | [`CreateOrthographic`](#createorthographic)`(float width, float height, float nearPlane, float farPlane)` *static* |
+| `Matrix4x4` | [`CreateOrthographicOffCenter`](#createorthographicoffcenter)`(float left, float right, float bottom, float top, float nearPlane, float farPlane)` *static* |
+| `Matrix4x4` | [`Lerp`](#lerp)`(const Matrix4x4 &a, const Matrix4x4 &b, float t)` *static* |
+
+## Constructor descriptions
+
+### `Matrix4x4`
+
+```cpp
+Matrix4x4(float m11=1, float m12=0, float m13=0, float m14=0, float m21=0, float m22=1, float m23=0, float m24=0, float m31=0, float m32=0, float m33=1, float m34=0, float m41=0, float m42=0, float m43=0, float m44=1)
+```
+
+Constructor - creates identity matrix by default
+
+## Method descriptions
+
+### `operator*`
+
+```cpp
+Matrix4x4 operator*(const Matrix4x4 &other) const
+```
+
+Matrix multiplication
+
+**Parameters**
+
+- `other`: Matrix to multiply with
+
+**Returns:** Result of this * other
+
+### `operator*=`
+
+```cpp
+Matrix4x4& operator*=(const Matrix4x4 &other)
+```
+
+Multiply-assign operator
+
+### `operator==`
+
+```cpp
+bool operator==(const Matrix4x4 &other) const
+```
+
+Equality comparison
+
+### `operator!=`
+
+```cpp
+bool operator!=(const Matrix4x4 &other) const
+```
+
+Inequality comparison
+
+### `Transform`
+
+```cpp
+Vector3 Transform(const Vector3 &point) const
+```
+
+Transforms a 3D point by this matrix
+
+**Parameters**
+
+- `point`: Point to transform
+
+**Returns:** Transformed point
+
+### `Transform`
+
+```cpp
+Vector4 Transform(const Vector4 &vector) const
+```
+
+Transforms a 4D vector by this matrix
+
+**Parameters**
+
+- `vector`: Vector to transform
+
+**Returns:** Transformed vector
+
+### `TransformNormal`
+
+```cpp
+Vector3 TransformNormal(const Vector3 &vector) const
+```
+
+Transforms a 3D vector (direction) by this matrix, ignoring translation
+
+**Parameters**
+
+- `vector`: Vector to transform
+
+**Returns:** Transformed vector
+
+### `Transpose`
+
+```cpp
+Matrix4x4 Transpose() const
+```
+
+Transposes the matrix
+
+**Returns:** Transposed matrix
+
+### `Determinant`
+
+```cpp
+float Determinant() const
+```
+
+Calculates the determinant of the matrix
+
+**Returns:** Determinant value
+
+### `Invert`
+
+```cpp
+Matrix4x4 Invert() const
+```
+
+Inverts the matrix
+
+**Returns:** Inverted matrix (or identity if not invertible)
+
+### `Decompose`
+
+```cpp
+bool Decompose(Vector3 &scale, Matrix4x4 &rotation, Vector3 &translation) const
+```
+
+Decomposes the matrix into scale, rotation, and translation
+
+**Parameters**
+
+- `scale`: Output scale vector
+- `rotation`: Output rotation matrix
+- `translation`: Output translation vector
+
+**Returns:** True if decomposition was successful
+
+### `GetTranslation`
+
+```cpp
+Vector3 GetTranslation() const
+```
+
+Gets the translation component
+
+**Returns:** Translation vector
+
+### `SetTranslation`
+
+```cpp
+void SetTranslation(const Vector3 &translation)
+```
+
+Sets the translation component
+
+**Parameters**
+
+- `translation`: New translation vector
+
+### `Identity`
+
+```cpp
+static Matrix4x4 Identity()
+```
+
+Creates an identity matrix
+
+### `CreateTranslation`
+
+```cpp
+static Matrix4x4 CreateTranslation(const Vector3 &position)
+```
+
+Creates a translation matrix
+
+**Parameters**
+
+- `position`: Translation vector
+
+### `CreateTranslation`
+
+```cpp
+static Matrix4x4 CreateTranslation(float x, float y, float z)
+```
+
+Creates a translation matrix
+
+**Parameters**
+
+- `x`: X translation
+- `y`: Y translation
+- `z`: Z translation
+
+### `CreateScale`
+
+```cpp
+static Matrix4x4 CreateScale(float scale)
+```
+
+Creates a uniform scale matrix
+
+**Parameters**
+
+- `scale`: Uniform scale factor
+
+### `CreateScale`
+
+```cpp
+static Matrix4x4 CreateScale(float scaleX, float scaleY, float scaleZ)
+```
+
+Creates a non-uniform scale matrix
+
+**Parameters**
+
+- `scaleX`: X scale factor
+- `scaleY`: Y scale factor
+- `scaleZ`: Z scale factor
+
+### `CreateScale`
+
+```cpp
+static Matrix4x4 CreateScale(const Vector3 &scale)
+```
+
+Creates a scale matrix from a vector
+
+**Parameters**
+
+- `scale`: Scale vector
+
+### `CreateRotationX`
+
+```cpp
+static Matrix4x4 CreateRotationX(float radians)
+```
+
+Creates a rotation matrix around the X axis
+
+**Parameters**
+
+- `radians`: Rotation angle in radians
+
+### `CreateRotationY`
+
+```cpp
+static Matrix4x4 CreateRotationY(float radians)
+```
+
+Creates a rotation matrix around the Y axis
+
+**Parameters**
+
+- `radians`: Rotation angle in radians
+
+### `CreateRotationZ`
+
+```cpp
+static Matrix4x4 CreateRotationZ(float radians)
+```
+
+Creates a rotation matrix around the Z axis
+
+**Parameters**
+
+- `radians`: Rotation angle in radians
+
+### `CreateFromAxisAngle`
+
+```cpp
+static Matrix4x4 CreateFromAxisAngle(const Vector3 &axis, float radians)
+```
+
+Creates a rotation matrix around an arbitrary axis
+
+**Parameters**
+
+- `axis`: Axis to rotate around (should be normalized)
+- `radians`: Rotation angle in radians
+
+### `CreateFromYawPitchRoll`
+
+```cpp
+static Matrix4x4 CreateFromYawPitchRoll(float yaw, float pitch, float roll)
+```
+
+Creates a rotation matrix from Euler angles (pitch, yaw, roll)
+
+**Parameters**
+
+- `pitch`: Rotation around X axis (radians)
+- `yaw`: Rotation around Y axis (radians)
+- `roll`: Rotation around Z axis (radians)
+
+### `CreateLookAt`
+
+```cpp
+static Matrix4x4 CreateLookAt(const Vector3 &position, const Vector3 &target, const Vector3 &up)
+```
+
+Creates a look-at view matrix (right-handed)
+
+**Parameters**
+
+- `position`: Camera position
+- `target`: Point camera is looking at
+- `up`: Up direction (usually (0, 1, 0))
+
+### `CreatePerspectiveFieldOfView`
+
+```cpp
+static Matrix4x4 CreatePerspectiveFieldOfView(float fieldOfView, float aspectRatio, float nearPlane, float farPlane)
+```
+
+Creates a perspective projection matrix (right-handed)
+
+**Parameters**
+
+- `fieldOfView`: Vertical field of view in radians
+- `aspectRatio`: Aspect ratio (width / height)
+- `nearPlane`: Near clipping plane distance
+- `farPlane`: Far clipping plane distance
+
+### `CreateOrthographic`
+
+```cpp
+static Matrix4x4 CreateOrthographic(float width, float height, float nearPlane, float farPlane)
+```
+
+Creates an orthographic projection matrix
+
+**Parameters**
+
+- `width`: View width
+- `height`: View height
+- `nearPlane`: Near clipping plane
+- `farPlane`: Far clipping plane
+
+### `CreateOrthographicOffCenter`
+
+```cpp
+static Matrix4x4 CreateOrthographicOffCenter(float left, float right, float bottom, float top, float nearPlane, float farPlane)
+```
+
+Creates an orthographic projection matrix with explicit bounds
+
+**Parameters**
+
+- `left`: Left boundary
+- `right`: Right boundary
+- `bottom`: Bottom boundary
+- `top`: Top boundary
+- `nearPlane`: Near clipping plane
+- `farPlane`: Far clipping plane
+
+### `Lerp`
+
+```cpp
+static Matrix4x4 Lerp(const Matrix4x4 &a, const Matrix4x4 &b, float t)
+```
+
+Linear interpolation between two matrices
+
+**Parameters**
+
+- `a`: Start matrix
+- `b`: End matrix
+- `t`: Interpolation factor (0 to 1)
+
+**Returns:** Interpolated matrix

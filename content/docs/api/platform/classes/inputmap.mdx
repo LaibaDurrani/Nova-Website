@@ -1,0 +1,267 @@
+---
+title: "InputMap"
+description: "InputMap in the Nova API."
+---
+
+
+**Module:** Platform  
+**Header:** `#include <Platform/InputMap.h>`
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`Bind`](#bind)`(const std::string &action, int glfwKey)`  |
+| `void` | [`ClearBindings`](#clearbindings)`()`  |
+| `void` | [`Update`](#update)`(GLFWwindow *window)`  |
+| `bool` | [`IsRawInputPressed`](#israwinputpressed)`(int glfwKey) const`  |
+| `bool` | [`IsRawInputReleased`](#israwinputreleased)`(int glfwKey) const`  |
+| `bool` | [`IsRawInputJustPressed`](#israwinputjustpressed)`(int glfwKey) const`  |
+| `bool` | [`IsRawInputJustReleased`](#israwinputjustreleased)`(int glfwKey) const`  |
+| `bool` | [`IsButtonPressed`](#isbuttonpressed)`(const std::string &action) const`  |
+| `bool` | [`IsButtonReleased`](#isbuttonreleased)`(const std::string &action) const`  |
+| `bool` | [`IsButtonJustPressed`](#isbuttonjustpressed)`(const std::string &action) const`  |
+| `bool` | [`IsButtonJustReleased`](#isbuttonjustreleased)`(const std::string &action) const`  |
+| `float` | [`GetRawInputAxis`](#getrawinputaxis)`(int negKey, int posKey)`  |
+| `Vector2` | [`GetRawInputVector`](#getrawinputvector)`(int negXKey, int posXKey, int negYKey, int posYKey)`  |
+| `float` | [`GetAxis`](#getaxis)`(const std::string &neg, const std::string &pos)`  |
+| `Vector2` | [`GetVector`](#getvector)`(const std::string &negX, const std::string &posX, const std::string &negY, const std::string &posY)`  |
+| `void` | [`GetGlobalMousePosition`](#getglobalmouseposition)`(int *x, int *y) const`  |
+| `void` | [`GetLocalCursorPosition`](#getlocalcursorposition)`(int *x, int *y) const`  |
+
+## Method descriptions
+
+### `Bind`
+
+```cpp
+void Bind(const std::string &action, int glfwKey)
+```
+
+Binds a string action name to a physical GLFW key.
+
+**Parameters**
+
+- `action`: The name of the action
+- `glfwKey`: The GLFW key code (e.g., GLFW_KEY_SPACE)
+
+### `ClearBindings`
+
+```cpp
+void ClearBindings()
+```
+
+Removes all existing action bindings and their states.
+
+### `Update`
+
+```cpp
+void Update(GLFWwindow *window)
+```
+
+Polls and updates key and mouse states for the frame.
+
+**Parameters**
+
+- `window`: Pointer to the active GLFW window
+
+### `IsRawInputPressed`
+
+```cpp
+bool IsRawInputPressed(int glfwKey) const
+```
+
+Checks if the raw GLFW key is currently held down.
+
+**Parameters**
+
+- `glfwKey`: The GLFW key code to check
+
+**Returns:** true if the key is down
+
+### `IsRawInputReleased`
+
+```cpp
+bool IsRawInputReleased(int glfwKey) const
+```
+
+Checks if the raw GLFW key is currently released.
+
+**Parameters**
+
+- `glfwKey`: The GLFW key code to check
+
+**Returns:** true if the key is up
+
+### `IsRawInputJustPressed`
+
+```cpp
+bool IsRawInputJustPressed(int glfwKey) const
+```
+
+Checks if the raw GLFW key was pressed exactly this frame.
+
+**Parameters**
+
+- `glfwKey`: The GLFW key code to check
+
+**Returns:** true if transitioned from up to down
+
+### `IsRawInputJustReleased`
+
+```cpp
+bool IsRawInputJustReleased(int glfwKey) const
+```
+
+Checks if the raw GLFW key was released exactly this frame.
+
+**Parameters**
+
+- `glfwKey`: The GLFW key code to check
+
+**Returns:** true if transitioned from down to up
+
+### `IsButtonPressed`
+
+```cpp
+bool IsButtonPressed(const std::string &action) const
+```
+
+Checks if the action's key is currently held down.
+
+**Parameters**
+
+- `action`: The name of the action to check
+
+**Returns:** true if the key is down
+
+### `IsButtonReleased`
+
+```cpp
+bool IsButtonReleased(const std::string &action) const
+```
+
+Checks if the action's key is currently released.
+
+**Parameters**
+
+- `action`: The name of the action to check
+
+**Returns:** true if the key is up
+
+### `IsButtonJustPressed`
+
+```cpp
+bool IsButtonJustPressed(const std::string &action) const
+```
+
+Checks if the action's key was pressed exactly this frame.
+
+**Parameters**
+
+- `action`: The name of the action to check
+
+**Returns:** true if transitioned from up to down
+
+### `IsButtonJustReleased`
+
+```cpp
+bool IsButtonJustReleased(const std::string &action) const
+```
+
+Checks if the action's key was released exactly this frame.
+
+**Parameters**
+
+- `action`: The name of the action to check
+
+**Returns:** true if transitioned from down to up
+
+### `GetRawInputAxis`
+
+```cpp
+float GetRawInputAxis(int negKey, int posKey)
+```
+
+Gets the axis value for a pair of raw GLFW keys.
+
+**Parameters**
+
+- `negKey`: The GLFW key code for the negative direction
+- `posKey`: The GLFW key code for the positive direction
+
+**Returns:** A float in the range [-1.0, 1.0] representing the axis value
+
+### `GetRawInputVector`
+
+```cpp
+Vector2 GetRawInputVector(int negXKey, int posXKey, int negYKey, int posYKey)
+```
+
+Gets a 2D vector based on four raw GLFW keys representing the negative and positive directions of the axes.
+
+**Parameters**
+
+- `negXKey`: The GLFW key code for the negative X direction
+- `posXKey`: The GLFW key code for the positive X direction
+- `negYKey`: The GLFW key code for the negative Y direction
+- `posYKey`: The GLFW key code for the positive Y direction
+
+**Returns:** A [`Vector2`](/docs/api/core/structs/vector2) representing the combined axis values
+
+### `GetAxis`
+
+```cpp
+float GetAxis(const std::string &neg, const std::string &pos)
+```
+
+Gets the axis value for a pair of actions.
+
+**Parameters**
+
+- `neg`: The action name for the negative direction
+- `pos`: The action name for the positive direction
+
+**Returns:** A float in the range [-1.0, 1.0] representing the axis value
+
+### `GetVector`
+
+```cpp
+Vector2 GetVector(const std::string &negX, const std::string &posX, const std::string &negY, const std::string &posY)
+```
+
+Gets a 2D vector based on four actions representing the negative and positive directions of the axes.
+
+**Parameters**
+
+- `negX`: The action name for the negative X direction
+- `posX`: The action name for the positive X direction
+- `negY`: The action name for the negative Y direction
+- `posY`: The action name for the positive Y direction
+
+**Returns:** A [`Vector2`](/docs/api/core/structs/vector2) representing the combined axis values
+
+### `GetGlobalMousePosition`
+
+```cpp
+void GetGlobalMousePosition(int *x, int *y) const
+```
+
+Gets mouse coordinates relative to the screen.
+
+**Parameters**
+
+- `x`: Output pointer for screen X coordinate
+- `y`: Output pointer for screen Y coordinate
+
+### `GetLocalCursorPosition`
+
+```cpp
+void GetLocalCursorPosition(int *x, int *y) const
+```
+
+Gets mouse coordinates relative to the window client area.
+
+**Parameters**
+
+- `x`: Output pointer for window X coordinate
+- `y`: Output pointer for window Y coordinate

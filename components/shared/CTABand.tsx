@@ -30,7 +30,7 @@ export function CTABand({
   return (
     <section
       className={cn(
-        "relative overflow-hidden bg-surface-0 py-24 lg:py-32",
+        "relative overflow-hidden border-t border-border bg-surface-0 py-20 lg:py-28",
         className
       )}
     >
@@ -43,21 +43,20 @@ export function CTABand({
         }}
       />
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" aria-hidden="true" />
-      <div className="glow-line-h absolute top-0 inset-x-0" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-4xl px-6 text-center lg:px-10">
         {eyebrow && (
-          <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.25em] text-accent">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             {eyebrow}
           </p>
         )}
 
-        <h2 className="text-[clamp(2rem,5vw,3.6rem)] font-black uppercase leading-[0.92] tracking-tight text-gradient-blue">
+        <h2 className="text-3xl font-bold tracking-tight text-text-primary sm:text-5xl">
           {title}
         </h2>
 
         {description && (
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-text-muted">
+          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-text-muted">
             {description}
           </p>
         )}
@@ -68,7 +67,7 @@ export function CTABand({
               action.disabled ? (
                 <span
                   key={action.label}
-                  className="inline-flex cursor-not-allowed items-center gap-2 rounded border border-border px-6 py-3 text-sm font-semibold uppercase tracking-wider text-text-subtle opacity-50"
+                  className="inline-flex cursor-not-allowed items-center gap-2 rounded-md border border-border px-6 py-3 text-sm font-semibold text-text-subtle opacity-50"
                 >
                   {action.label}
                 </span>
@@ -76,7 +75,7 @@ export function CTABand({
                 <Link
                   key={action.label}
                   href={action.href}
-                  className="inline-flex items-center gap-2 rounded border border-border px-6 py-3 text-sm font-medium uppercase tracking-wider text-text-muted transition-all duration-200 hover:border-accent/40 hover:text-text-primary"
+                  className="inline-flex items-center gap-2 rounded-md border border-border bg-surface-1/60 px-6 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-accent/40"
                 >
                   {action.label}
                 </Link>
@@ -84,7 +83,7 @@ export function CTABand({
                 <Link
                   key={action.label}
                   href={action.href}
-                  className="group inline-flex items-center gap-2 rounded bg-accent px-6 py-3 text-sm font-semibold uppercase tracking-wider text-surface-0 transition-all duration-200 hover:bg-accent-bright"
+                  className="group inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-semibold text-surface-0 transition-colors hover:bg-accent-bright"
                 >
                   {action.label}
                   <ArrowRight

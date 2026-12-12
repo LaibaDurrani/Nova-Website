@@ -1,0 +1,60 @@
+---
+title: The game loop
+description: What the engine does at start-up, every frame and at shutdown.
+---
+
+`Nova::Engine` (in Runtime) runs a game. A game's `main.cpp` calls `Init`, `Update` (which runs
+until the window closes) and `Close`.
+
+## Start-up: `Init()`
+
+1. Create the service registry and register the ECS, window, renderer, content loader, input map
+   and scene manager as [services](/docs/manual/logging-and-services).
+2. Open a 1280×720 window with an OpenGL 3.3 context. V-sync is off.
+3. Initialise the renderer and the ECS.
+4. Register the built-in components: `Transform2D`, `Parent`, `WorldTransform2D`, `BehaviorScript`,
+   `Sprite2D`, `RigidBody2D`, `Tilemap2D` and `Camera2D`.
+5. Register the built-in systems and their signatures:
+
+| System | Runs on entities with |
+|---|---|
+| `TransformSystem2D` | `Transform2D` + `WorldTransform2D` |
+| `ScriptSystem` | `BehaviorScript` |
+| `SpriteSystem2D` | `WorldTransform2D` + `Sprite2D` |
+| `CameraSystem2D` | `Camera2D` |
+| `RigidBodySystem2D` | `Transform2D` + `RigidBody2D` |
+| `TilemapSystem2D` | `Transform2D` + `WorldTransform2D` + `Tilemap2D` |
+
+The generated `main.cpp` then applies `settings.json` and loads the main scene.
+
+## Every frame: `Update()`
+
+```text
+dt = time since last frame, capped at 0.05 s
+poll window events
+update input
+RigidBodySystem2D   step physics, write positions back to Transform2D
+TransformSystem2D   compute WorldTransform2D from parents
+TilemapSystem2D     rebuild changed tilemaps
+CameraSystem2D      pick the main camera, follow its position
+render:
+    clear, set projection (depends on stretch mode)
+    SpriteSystem2D  cull, animate, sort and queue sprites
+    ScriptSystem    OnStart / OnUpdate for every behavior
+    flush sprites to the GPU
+swap buffers
+```
+
+Capping `dt` at 0.05 seconds stops a long pause, such as dragging the window, from making
+everything jump.
+
+## In the editor: `UpdateEditMode()`
+
+The editor calls `UpdateEditMode` instead of `Update`. It runs only the transform and tilemap
+systems and draws sprites into the Scene panel's framebuffer. Physics and behaviors do not run,
+so the scene does not change while you edit it.
+
+## Shutdown: `Close()`
+
+Deletes all entities (calling `OnDestroy` on behaviors), releases textures and fonts, closes the
+window and clears the services.

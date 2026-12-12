@@ -1,0 +1,145 @@
+---
+title: "Renderer"
+description: "Renderer in the Nova API."
+---
+
+
+**Module:** Graphics  
+**Header:** `#include <Graphics/Renderer.h>`
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`Init`](#init)`()`  |
+| `void` | [`Begin`](#begin)`(const Matrix4x4 &projection)`  |
+| `void` | [`DrawLine`](#drawline)`(Vector2 a, Vector2 b, const Color &color, float thickness=2.0f)`  |
+| `void` | [`DrawQuad`](#drawquad)`(GLuint texture, Vector2 pos, Vector2 size, float rotation, float tx, float ty, float tw, float th, const Color &color, float depth)`  |
+| `void` | [`SubmitBatch`](#submitbatch)`(GLuint texture, const SpriteInstance *instances, size_t count)`  |
+| `void` | [`DrawRect`](#drawrect)`(Vector2 pos, Vector2 size, float rotation, const Color &color, bool outline=false, float thickness=2.0f)`  |
+| `void` | [`DrawCircle`](#drawcircle)`(Vector2 center, float radius, const Color &color, bool outline=false, int segments=32, float thickness=2.0f)`  |
+| `void` | [`DrawText`](#drawtext)`(const Font &font, const std::string &text, Vector2 pos, float scale, const Color &color=Color::WHITE)`  |
+| `void` | [`Flush`](#flush)`()`  |
+
+## Method descriptions
+
+### `Init`
+
+```cpp
+void Init()
+```
+
+Initializes OpenGL buffers, shaders, and the white fallback texture.
+
+### `Begin`
+
+```cpp
+void Begin(const Matrix4x4 &projection)
+```
+
+Begins a new render frame with the given projection matrix.
+
+**Parameters**
+
+- `projection`: Projection matrix (e.g. orthographic).
+
+### `DrawLine`
+
+```cpp
+void DrawLine(Vector2 a, Vector2 b, const Color &color, float thickness=2.0f)
+```
+
+*No description yet.*
+
+### `DrawQuad`
+
+```cpp
+void DrawQuad(GLuint texture, Vector2 pos, Vector2 size, float rotation, float tx, float ty, float tw, float th, const Color &color, float depth)
+```
+
+Draws a textured and tinted quad.
+
+**Parameters**
+
+- `texture`: OpenGL texture ID.
+- `pos`: Top-left position.
+- `size`: Width and height.
+- `rotation`: Rotation in degrees.
+- `tx`: [`Texture`](/docs/api/graphics/classes/texture) coordinate X offset (normalized).
+- `ty`: [`Texture`](/docs/api/graphics/classes/texture) coordinate Y offset (normalized).
+- `tw`: [`Texture`](/docs/api/graphics/classes/texture) coordinate width (normalized).
+- `th`: [`Texture`](/docs/api/graphics/classes/texture) coordinate height (normalized).
+- `color`: Tint color applied to the texture sample.
+- `depth`: Depth value for sorting (lower = closer to camera).
+
+### `SubmitBatch`
+
+```cpp
+void SubmitBatch(GLuint texture, const SpriteInstance *instances, size_t count)
+```
+
+Submits a contiguous group of sprites that share one texture.
+
+**Parameters**
+
+- `texture`: OpenGL texture ID shared by all instances.
+- `instances`: Pointer to the first instance in the group.
+- `count`: Number of instances to submit.
+
+### `DrawRect`
+
+```cpp
+void DrawRect(Vector2 pos, Vector2 size, float rotation, const Color &color, bool outline=false, float thickness=2.0f)
+```
+
+Draws a rectangle, either filled or as a wireframe outline.
+
+**Parameters**
+
+- `pos`: Top-left position of the rectangle.
+- `size`: Width and height of the rectangle.
+- `rotation`: Rotation in degrees.
+- `color`: Fill or outline color.
+- `outline`: If true, draws only the border. If false, draws filled.
+- `thickness`: Border thickness in pixels (only used when outline=true).
+
+### `DrawCircle`
+
+```cpp
+void DrawCircle(Vector2 center, float radius, const Color &color, bool outline=false, int segments=32, float thickness=2.0f)
+```
+
+Draws a circle, either filled or as a wireframe outline.
+
+**Parameters**
+
+- `center`: World-space center of the circle.
+- `radius`: Radius in pixels.
+- `color`: Fill or outline color.
+- `outline`: If true, draws only the border. If false, draws filled.
+- `segments`: Number of segments used to approximate the circle (higher = smoother).
+- `thickness`: Segment quad size in pixels (only used when outline=true).
+
+### `DrawText`
+
+```cpp
+void DrawText(const Font &font, const std::string &text, Vector2 pos, float scale, const Color &color=Color::WHITE)
+```
+
+Draws a string of text in a given font.
+
+**Parameters**
+
+- `font`: The pre-loaded [`Font`](/docs/api/graphics/classes/font) asset resource containing the texture atlas and glyph metrics.
+- `text`: The string sequence to be rasterized and displayed on screen.
+- `pos`: The initial top-left anchor point or baseline starting coordinate for the text layout block.
+- `scale`: Visual uniform magnification factor (1.0f represents native font pixel sizing).
+- `color`: RGBA color multiplier to dynamically tint the text geometry (defaults to opaque absolute white).
+
+### `Flush`
+
+```cpp
+void Flush()
+```
+
+Flushes all batched quads to the GPU and draws them.

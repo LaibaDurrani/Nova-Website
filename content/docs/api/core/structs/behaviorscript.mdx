@@ -1,0 +1,58 @@
+---
+title: "BehaviorScript"
+description: "BehaviorScript in the Nova API."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/Components/BehaviorScript.h>`
+
+## Constructors
+
+| Constructor |
+|---|
+| [`BehaviorScript`](#behaviorscript)`()=default` |
+| [`BehaviorScript`](#behaviorscript-1)`(BehaviorScript &&)=default` |
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `std::string` | `scriptPath` |   |  |
+| `std::string` | `behaviorName` |   |  |
+| `std::unique_ptr<Behavior>` | `instance` |   |  |
+| `bool` | `started` | `false` |  |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `BehaviorScript&` | [`operator=`](#operator)`(BehaviorScript &&)=default`  |
+
+## Constructor descriptions
+
+### `BehaviorScript`
+
+```cpp
+BehaviorScript()=default
+```
+
+*No description yet.*
+
+### `BehaviorScript`
+
+```cpp
+BehaviorScript(BehaviorScript &&)=default
+```
+
+*No description yet.*
+
+## Method descriptions
+
+### `operator=`
+
+```cpp
+BehaviorScript& operator=(BehaviorScript &&)=default
+```
+
+*No description yet.*

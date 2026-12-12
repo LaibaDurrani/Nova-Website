@@ -1,0 +1,62 @@
+---
+title: Sparse-set storage
+description: How Nova stores components in paged sparse sets for constant-time add, remove and lookup.
+---
+
+Each component type is stored in its own `SparseSet<T>` (`Core/ECS/SparseSet.h`).
+
+## Layout
+
+A sparse set has three arrays:
+
+```text
+dense          [ T₀ ][ T₁ ][ T₂ ]          packed component data
+denseToEntity  [ 7  ][ 2  ][ 41 ]          which entity each slot belongs to
+sparse         entity → index in dense, or INVALID_ENTITY
+```
+
+The **dense** array holds the components back to back with no gaps, so going through all of them
+is cache-friendly. The **sparse** array answers "where is entity *e*'s component?" in one step.
+
+## Paging
+
+Entity IDs can be large, and a plain sparse array would need one slot per possible ID. Nova splits
+the sparse array into **pages of 1024 entries** and only creates a page when an entity in that
+range first gets the component:
+
+```text
+page  = entity / 1024
+index = entity % 1024
+```
+
+An entity whose page does not exist simply does not have the component.
+
+## Operations
+
+| Operation | How | Cost |
+|---|---|---|
+| `HasData(e)` | Look up `e` in the sparse pages | O(1) |
+| `GetData(e)` | Look up, then index into `dense` | O(1) |
+| `AddData(e, c)` | Overwrite if present, else append to `dense` and record the index | O(1) amortised |
+| `RemoveData(e)` | Swap with the last element, fix the moved entity's index, pop | O(1) |
+
+### Swap and pop
+
+Removing from the middle of `dense` would leave a gap. Instead, the last component is moved into
+the removed slot:
+
+```text
+remove entity 2:
+dense          [ T₀ ][ T₁ ][ T₂ ]   →   [ T₀ ][ T₂ ]
+denseToEntity  [ 7  ][ 2  ][ 41 ]   →   [ 7  ][ 41 ]
+sparse[41] = 1, sparse[2] = INVALID
+```
+
+This is why a pointer from `GetComponent` can become invalid after another entity's component of
+the same type is removed.
+
+## Type erasure
+
+The ECS keeps all sparse sets in one map through the `ISparseSet` interface, which covers what the
+ECS needs without knowing `T`: `Contains`, `OnEntityDestroyed`, `OnAllEntitiesDestroyed`, and the
+`Backup` functions used for snapshots.

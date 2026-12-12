@@ -1,0 +1,30 @@
+---
+title: "SceneLoader"
+description: "SceneLoader in the Nova API."
+---
+
+
+**Module:** Runtime  
+**Header:** `#include <Runtime/Scene/SceneLoader.h>`
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `bool` | [`Load`](#load)`(const std::string &path, std::vector< LoadedEntity > *outEntities=nullptr)`  |
+
+## Method descriptions
+
+### `Load`
+
+```cpp
+bool Load(const std::string &path, std::vector< LoadedEntity > *outEntities=nullptr)
+```
+
+Loads a new scene from file, clears previous one.
+
+**Parameters**
+
+- `path`: File path to the .json scene
+
+**Returns:** True on successful scene load, false otherwise

@@ -1,0 +1,88 @@
+---
+title: Writing docs
+description: How to add or edit a page on this documentation site.
+---
+
+These docs are MDX files in the website repository, rendered with [Fumadocs](https://fumadocs.dev).
+
+## How the docs are organised
+
+| Section | Folder | Contains |
+|---|---|---|
+| About | `about/` | What Nova is: introduction, features, requirements, FAQ, license |
+| Getting started | `getting-started/` | Concepts and step-by-step tutorials for new users |
+| Manual | `manual/` | One page per feature, for people making games |
+| Engine details | `engine-details/` | How the engine works inside, for contributors |
+| Community | `community/` | Contributing |
+| Engine API | `api/` | **Generated** from the engine headers. Do not edit; see below |
+
+Put a new page in the section its reader would look in. A page that explains how to *use* a
+feature goes in the Manual; how it is *implemented* goes in Engine details.
+
+## Where pages live
+
+```text
+content/docs/
+  meta.json            ← order of the sections in the sidebar
+  index.mdx            ← /docs
+  manual/
+    meta.json          ← section title and page order
+    physics.mdx        ← /docs/manual/physics
+```
+
+A file's path becomes its URL. To add a page, create the `.mdx` file and add its name, without the
+extension, to the `pages` list in that folder's `meta.json`.
+
+## Frontmatter
+
+Every page starts with:
+
+```md
+---
+title: Tilemaps
+description: One sentence, shown under the title and in search results.
+---
+```
+
+Pages about features that are not built yet can add `status: design` (or `in-progress`) to show
+a badge under the title.
+
+## Components
+
+These are available in any page without an import:
+
+| Component | Use for |
+|---|---|
+| `<Callout>` | Notes and warnings. Add `type="warn"` for warnings |
+| `<Cards>` / `<Card>` | Link grids |
+| `<Steps>` / `<Step>` | Numbered procedures, as in tutorials |
+| `<Tabs>` / `<Tab>` | Alternatives side by side |
+
+Give code blocks a language, and a `title` when the code belongs in a particular file:
+
+````md
+```cpp title="scripts/Player.hpp"
+```
+````
+
+## The Engine API pages
+
+Everything in `content/docs/api/` is generated from the engine's Doxygen comments by
+`scripts/generate-api-docs.py`, and is overwritten each time it runs. To change an API page, edit
+the comment in the engine header and regenerate (see the README).
+
+## Writing rules
+
+- **Describe the engine as it is.** Check names, fields and menu items against the code. Mark
+  anything planned as planned.
+- **Code samples must compile** against the current engine.
+- **Use the editor's names** for menus, panels and fields, in **bold**.
+- **Link to the [Engine API](/docs/api)** for full function lists instead of copying them.
+
+## Previewing
+
+```bash
+npm run dev
+```
+
+Then open [localhost:3000/docs](http://localhost:3000/docs).

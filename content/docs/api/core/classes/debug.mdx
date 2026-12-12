@@ -1,0 +1,78 @@
+---
+title: "Debug"
+description: "Debug in the Nova API."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/Debug.h>`
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`Log`](#log)`(const char *format,...)` *static* |
+| `void` | [`LogInfo`](#loginfo)`(const char *format,...)` *static* |
+| `void` | [`LogWarn`](#logwarn)`(const char *format,...)` *static* |
+| `void` | [`LogError`](#logerror)`(const char *format,...)` *static* |
+| `void` | [`LogErrorAndExit`](#logerrorandexit)`(const char *format,...)` *static* |
+| `const std::vector<LogEntry>&` | [`GetEntries`](#getentries)`()` *static* |
+| `void` | [`Clear`](#clear)`()` *static* |
+
+## Method descriptions
+
+### `Log`
+
+```cpp
+static void Log(const char *format,...)
+```
+
+*No description yet.*
+
+### `LogInfo`
+
+```cpp
+static void LogInfo(const char *format,...)
+```
+
+*No description yet.*
+
+### `LogWarn`
+
+```cpp
+static void LogWarn(const char *format,...)
+```
+
+*No description yet.*
+
+### `LogError`
+
+```cpp
+static void LogError(const char *format,...)
+```
+
+*No description yet.*
+
+### `LogErrorAndExit`
+
+```cpp
+static void LogErrorAndExit(const char *format,...)
+```
+
+*No description yet.*
+
+### `GetEntries`
+
+```cpp
+static const std::vector<LogEntry>& GetEntries()
+```
+
+*No description yet.*
+
+### `Clear`
+
+```cpp
+static void Clear()
+```
+
+*No description yet.*

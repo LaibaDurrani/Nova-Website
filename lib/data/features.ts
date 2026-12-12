@@ -1,107 +1,149 @@
 export type FeatureStatus = "planned" | "inprogress" | "done";
 
+export type FeatureCategory = "core" | "workflow" | "platforms";
+
+export const FEATURE_CATEGORIES: { id: FeatureCategory; title: string; description: string }[] = [
+  {
+    id: "core",
+    title: "Core engine",
+    description: "A data-oriented ECS core, and gameplay code that runs as fast as the engine.",
+  },
+  {
+    id: "workflow",
+    title: "Workflow",
+    description: "Build and test scenes visually, without leaving the engine.",
+  },
+  {
+    id: "platforms",
+    title: "Rendering & platforms",
+    description: "2D today on Windows, with 3D and Linux planned on the same ECS foundation.",
+  },
+];
+
 export interface Feature {
   id: string;
+  category: FeatureCategory;
   anchor: string;
   title: string;
   shortTitle: string;
   status: FeatureStatus;
   description: string;
   detail: string;
-  docsHref: string;
+  /** Link to the docs page for this feature. Omit until that page exists. */
+  docsHref?: string;
   tags: string[];
 }
 
 export const FEATURES: Feature[] = [
   {
     id: "sparse-set-storage",
+    category: "core",
+    docsHref: "/docs/engine-details/sparse-sets",
     anchor: "sparse-set-storage",
-    title: "Sparse-Set Component Storage",
-    shortTitle: "Sparse-Set Storage",
-    status: "planned",
+    title: "Sparse-set component storage",
+    shortTitle: "Sparse-set storage",
+    status: "done",
     description:
-      "Component data is stored in paginated sparse sets. The sparse array maps entity IDs to indices into a tightly packed dense array, keeping component data contiguous in memory.",
+      "Each component type is stored in its own sparse set: a packed dense array of components plus a paged sparse index from entity ID to slot.",
     detail:
-      "Cache-friendly iteration is the goal. Because the dense array holds all live component data back-to-back, the CPU can prefetch ahead without touching dead memory slots. Swap-and-pop removal keeps the dense array tight without gaps.",
-    docsHref: "/docs/about/introduction",
-    tags: ["ECS", "Memory", "Cache"],
+      "Adding, removing and finding a component are all constant time. Removal swaps the last component into the gap, so the dense array never has holes, and the sparse index is allocated in 1024-entry pages only where entities exist.",
+    tags: ["ECS", "Memory"],
   },
   {
-    id: "direct-iteration",
-    anchor: "direct-iteration",
-    title: "Direct Component Iteration",
-    shortTitle: "Direct Iteration",
-    status: "planned",
+    id: "signature-systems",
+    category: "core",
+    docsHref: "/docs/engine-details/ecs-internals",
+    anchor: "signature-systems",
+    title: "Signature-based systems",
+    shortTitle: "Systems",
+    status: "done",
     description:
-      "Systems walk the dense component array directly, with no virtual dispatch and no indirection through a base-class hierarchy.",
+      "Each system declares the components it needs as a signature. The ECS keeps every system's entity list up to date as components are added and removed.",
     detail:
-      "Because components are plain data structs and systems are free functions, the compiler can inline and vectorise iteration loops. There are no vtable lookups, no dynamic casts, and no hidden allocations.",
-    docsHref: "/docs/about/introduction",
-    tags: ["ECS", "Performance", "Systems"],
+      "Systems never search for their entities. When an entity's components change, the ECS compares its signature with each system's and adds or removes it, notifying the system through OnEntityAdded and OnEntityRemoved.",
+    tags: ["ECS", "Systems"],
   },
   {
     id: "native-cpp-scripting",
+    category: "core",
+    docsHref: "/docs/manual/scripting",
     anchor: "native-cpp-scripting",
-    title: "Native C++ Gameplay Scripting",
-    shortTitle: "Native C++ Scripting",
-    status: "planned",
+    title: "Gameplay in C++",
+    shortTitle: "C++ behaviors",
+    status: "done",
     description:
-      "Gameplay logic is written in the same C++ as the engine itself. There is no scripting language bridge, no data marshalling, and no foreign-function overhead.",
+      "Gameplay is written as behaviors: C++ classes with OnStart, OnUpdate and OnDestroy that you attach to entities. There is no scripting language or bridge in between.",
     detail:
-      "The engine and the game code compile as a single binary. What you write in a system is what executes at runtime — no interpreter, no JIT warmup, no language-boundary copy.",
-    docsHref: "/docs/about/introduction",
-    tags: ["C++", "Scripting", "No Boundary"],
+      "The editor compiles your behaviors with CMake and reloads them without restarting. Fields you expose with ReflectFields appear in the inspector, and a built game links them straight into the executable.",
+    tags: ["C++", "Scripting", "Hot reload"],
   },
   {
     id: "integrated-editor",
+    category: "workflow",
+    docsHref: "/docs/getting-started/the-editor",
     anchor: "integrated-editor",
-    title: "Integrated Graphical Editor",
-    shortTitle: "Integrated Editor",
-    status: "planned",
+    title: "Integrated editor",
+    shortTitle: "Editor",
+    status: "inprogress",
     description:
-      "A built-in GUI editor sits as a layer on top of the engine's own modules. It provides viewport, hierarchy, and inspector panels.",
+      "Build scenes visually with a viewport, hierarchy, inspector, asset browser and console, with undo and redo for every change.",
     detail:
-      "The editor is not a separate application that communicates with the engine over a socket — it is a GUI layer that accesses engine internals through the same stable interfaces used by gameplay code.",
-    docsHref: "/docs/about/introduction",
-    tags: ["Editor", "GUI"],
+      "The editor runs the engine in the same process and uses the same API as your game. Compile Scripts reloads your behaviors, and Build & Run produces a standalone game.",
+    tags: ["Editor", "Undo/redo", "Build & Run"],
   },
   {
     id: "2d",
+    category: "platforms",
+    docsHref: "/docs/manual/sprites-and-animation",
     anchor: "2d",
-    title: "2D Rendering",
+    title: "2D games",
     shortTitle: "2D",
-    status: "planned",
+    status: "done",
     description:
-      "2D sprite and shape rendering via the Graphics module, built on top of the ECS core.",
+      "Sprites with sprite sheets and animation, cameras, Box2D physics, and tilemaps loaded from Tiled.",
     detail:
-      "Sprites, tilemaps, and 2D physics are planned as first-class features. Implementation details are still being designed.",
-    docsHref: "/docs/about/introduction",
-    tags: ["2D", "Graphics"],
+      "Rendering uses OpenGL 3.3 with z-index and Y-sorting. Physics supports static, dynamic and kinematic bodies, sensors, collision layers and MoveAndSlide for character movement.",
+    tags: ["2D", "Graphics", "Physics", "Tilemaps"],
   },
   {
     id: "3d",
+    category: "platforms",
     anchor: "3d",
-    title: "3D Rendering",
+    title: "3D rendering and physics",
     shortTitle: "3D",
     status: "planned",
     description:
-      "3D mesh rendering, transform hierarchy, and camera system via the Graphics module.",
+      "3D rendering, and 3D physics with Jolt, built on the same ECS and editor as 2D.",
     detail:
-      "The 3D pipeline will sit above Core in the layered architecture, using the same ECS primitives as 2D. Exact rendering API (OpenGL, Vulkan, or other) is TBD.",
-    docsHref: "/docs/about/introduction",
-    tags: ["3D", "Graphics"],
+      "Jolt is already a project dependency. The 3D renderer has not been started yet.",
+    tags: ["3D", "Graphics", "Physics"],
   },
   {
-    id: "cross-platform",
-    anchor: "cross-platform",
-    title: "Windows + Linux",
-    shortTitle: "Windows + Linux",
+    id: "windows",
+    category: "platforms",
+    docsHref: "/docs/about/system-requirements",
+    anchor: "windows",
+    title: "Windows",
+    shortTitle: "Windows",
+    status: "done",
+    description:
+      "The engine and editor build with Visual Studio and run on 64-bit Windows 10 and 11 with an OpenGL 3.3 GPU.",
+    detail:
+      "The Platform module wraps the window, input and file access, so the rest of the engine has no OS-specific code.",
+    tags: ["Platform", "Windows"],
+  },
+  {
+    id: "linux",
+    category: "platforms",
+    docsHref: "/docs/about/system-requirements",
+    anchor: "linux",
+    title: "Linux",
+    shortTitle: "Linux",
     status: "planned",
     description:
-      "The Platform layer abstracts windowing and input for Windows and Linux. macOS support is not currently planned.",
+      "Linux support for the editor and games is planned. Parts of the code already support it. macOS is not planned.",
     detail:
-      "The Platform module provides OS-specific windowing, input handling, and file I/O, keeping all other layers free of OS dependencies.",
-    docsHref: "/docs/about/introduction",
-    tags: ["Platform", "Windows", "Linux"],
+      "Because OS-specific code is kept in the Platform module, porting mostly means work there and in the build setup.",
+    tags: ["Platform", "Linux"],
   },
 ];

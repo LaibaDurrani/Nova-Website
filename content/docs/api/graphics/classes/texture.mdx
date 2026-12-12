@@ -1,0 +1,162 @@
+---
+title: "Texture"
+description: "2D texture loaded from an image file."
+---
+
+
+**Module:** Graphics  
+**Header:** `#include <Graphics/Texture.h>`
+
+## Constructors
+
+| Constructor |
+|---|
+| [`Texture`](#texture)`()=default` |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `bool` | [`LoadFromFile`](#loadfromfile)`(const std::string &path)`  |
+| `bool` | [`CreateRenderTexture`](#createrendertexture)`(int width, int height)`  |
+| `void` | [`BindFBO`](#bindfbo)`()`  |
+| `void` | [`UnbindFBO`](#unbindfbo)`()`  |
+| `void` | [`ClearFBO`](#clearfbo)`()`  |
+| `void` | [`Destroy`](#destroy)`()`  |
+| `int` | [`GetWidth`](#getwidth)`() const`  |
+| `int` | [`GetHeight`](#getheight)`() const`  |
+| `unsigned int` | [`GetHandle`](#gethandle)`() const`  |
+| `unsigned char*` | [`GetPixels`](#getpixels)`() const`  |
+| `int` | [`GetPitch`](#getpitch)`() const`  |
+| `int` | [`GetFrameWidth`](#getframewidth)`(int hframes=1) const`  |
+| `int` | [`GetFrameHeight`](#getframeheight)`(int vframes=1) const`  |
+
+## Constructor descriptions
+
+### `Texture`
+
+```cpp
+Texture()=default
+```
+
+Creates an empty texture.
+
+## Method descriptions
+
+### `LoadFromFile`
+
+```cpp
+bool LoadFromFile(const std::string &path)
+```
+
+Load texture from an image file (e.g. PNG, JPG).
+
+**Parameters**
+
+- `path`: Image file path.
+
+**Returns:** True on success, false on failure.
+
+### `CreateRenderTexture`
+
+```cpp
+bool CreateRenderTexture(int width, int height)
+```
+
+*No description yet.*
+
+### `BindFBO`
+
+```cpp
+void BindFBO()
+```
+
+*No description yet.*
+
+### `UnbindFBO`
+
+```cpp
+void UnbindFBO()
+```
+
+*No description yet.*
+
+### `ClearFBO`
+
+```cpp
+void ClearFBO()
+```
+
+*No description yet.*
+
+### `Destroy`
+
+```cpp
+void Destroy()
+```
+
+Release texture data and handle.
+
+### `GetWidth`
+
+```cpp
+int GetWidth() const
+```
+
+Texture width in pixels.
+
+### `GetHeight`
+
+```cpp
+int GetHeight() const
+```
+
+Texture height in pixels.
+
+### `GetHandle`
+
+```cpp
+unsigned int GetHandle() const
+```
+
+Graphics API texture handle.
+
+### `GetPixels`
+
+```cpp
+unsigned char* GetPixels() const
+```
+
+Pointer to raw RGBA pixel data.
+
+### `GetPitch`
+
+```cpp
+int GetPitch() const
+```
+
+Bytes per row (width × 4).
+
+### `GetFrameWidth`
+
+```cpp
+int GetFrameWidth(int hframes=1) const
+```
+
+Width of a single frame in a sprite sheet.
+
+**Parameters**
+
+- `hframes`: Number of horizontal frames.
+
+### `GetFrameHeight`
+
+```cpp
+int GetFrameHeight(int vframes=1) const
+```
+
+Height of a single frame in a sprite sheet.
+
+**Parameters**
+
+- `vframes`: Number of vertical frames.

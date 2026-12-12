@@ -1,67 +1,96 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Monitor, Terminal, ChevronRight } from "lucide-react";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { CTABand } from "@/components/shared/CTABand";
-import { ComingSoonBadge } from "@/components/ui/ComingSoonBadge";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Download",
-  description: "Nova is not yet available for download. Under active development.",
+  description: "Get Nova for Windows. There is no packaged release yet, but you can build the engine and editor from source today.",
 };
+
+const PLATFORMS = [
+  {
+    os: "Windows",
+    icon: Monitor,
+    note: "Windows 10 or 11, 64-bit · OpenGL 3.3",
+    action: { label: "Build from source", href: "/docs/getting-started/installation" },
+    status: "No installer yet. Building takes Visual Studio, vcpkg and CMake.",
+  },
+  {
+    os: "Linux",
+    icon: Terminal,
+    note: "Planned",
+    action: null,
+    status: "Linux support is planned. Parts of the code already support it.",
+  },
+];
 
 export default function DownloadPage() {
   return (
     <>
       <PageHeader
         eyebrow="Download"
-        title="Coming Soon."
-        status="coming-soon"
-        description={
-          "Nova is under active development. No binary or source release is available yet. " +
-          "Follow the roadmap to track progress."
-        }
+        title="Download Nova."
+        description="There is no packaged release yet. You can build the engine and editor from source on Windows today, and installers will be available here once the first version ships."
       />
 
-      <div className="mx-auto max-w-4xl px-6 py-16 lg:px-10 space-y-10">
-        <div className="rounded-xl border border-accent/20 bg-accent/5 p-8 text-center space-y-5">
-          <ComingSoonBadge size="lg" />
-          <p className="text-base text-text-muted max-w-lg mx-auto">
-            When Nova is ready for its first release, downloads will appear here for
-            Windows and Linux. macOS support is not currently planned.
-          </p>
-          <div className="flex flex-wrap gap-3 justify-center">
-            <Link href="/roadmap" className="inline-flex items-center gap-2 rounded border border-border px-5 py-2.5 text-sm font-medium text-text-muted transition hover:border-accent/40 hover:text-text-primary">
-              View roadmap
-            </Link>
-            <Link href="/blog" className="inline-flex items-center gap-2 rounded bg-accent px-5 py-2.5 text-sm font-semibold text-surface-0 transition hover:bg-accent-bright">
-              Follow the devlog
-            </Link>
-          </div>
-        </div>
-
-        {/* Platform targets */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {[
-            { os: "Windows", note: "Target platform — planned" },
-            { os: "Linux",   note: "Target platform — planned" },
-          ].map((p) => (
-            <div key={p.os} className="rounded-xl border border-border bg-surface-1 p-6 flex items-center gap-4">
-              <span className="text-2xl font-black text-text-primary">{p.os}</span>
-              <span className="rounded-full border border-border bg-surface-2 px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-text-subtle">
-                {p.note}
-              </span>
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-6 py-16 lg:px-10 lg:py-20">
+        <div className="grid max-w-4xl grid-cols-1 gap-5 sm:grid-cols-2">
+          {PLATFORMS.map(({ os, icon: Icon, note, action, status }) => (
+            <div key={os} className="flex flex-col gap-5 rounded-xl border border-border bg-surface-1 p-6">
+              <div className="flex items-center gap-4">
+                <span className="flex h-12 w-12 items-center justify-center rounded-lg border border-border bg-surface-2 text-text-muted">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <div>
+                  <h2 className="text-xl font-bold text-text-primary">{os}</h2>
+                  <p className="text-sm text-text-subtle">{note}</p>
+                </div>
+              </div>
+              <p className="flex-1 text-sm leading-relaxed text-text-muted">{status}</p>
+              {action ? (
+                <Link
+                  href={action.href}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-surface-0 transition-colors hover:bg-accent-bright"
+                >
+                  {action.label} <ChevronRight size={15} aria-hidden="true" />
+                </Link>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="inline-flex cursor-not-allowed items-center justify-center rounded-md border border-border bg-surface-2 px-5 py-2.5 text-sm font-semibold text-text-subtle"
+                >
+                  Not available yet
+                </span>
+              )}
             </div>
           ))}
+        </div>
+
+        <div className="max-w-4xl rounded-xl border border-border bg-surface-1 p-6 text-sm leading-relaxed text-text-muted">
+          <h2 className="mb-2 text-base font-semibold text-text-primary">What you get</h2>
+          <ul className="flex list-disc flex-col gap-1 pl-5">
+            <li>The Nova Editor</li>
+            <li>The engine libraries: Core, Platform, Graphics, Physics, World and Runtime</li>
+            <li>The engine SDK the editor uses to compile your C++ behaviors and build your game</li>
+          </ul>
+          <p className="mt-4">
+            The first release will add an installer and 2D and 3D showcase projects to learn from.
+            macOS is not planned.{" "}
+            <Link href="/docs/about/system-requirements" className="inline-flex items-center font-semibold text-accent hover:text-accent-bright">
+              System requirements <ChevronRight size={14} aria-hidden="true" />
+            </Link>
+          </p>
         </div>
       </div>
 
       <CTABand
-        eyebrow="In the meantime"
-        title="Read the docs."
-        description="The documentation covers the architecture, ECS concepts, and design goals — available now."
+        title="Want to know when the installer ships?"
+        description="Releases will be announced on the devlog, which also has an RSS feed."
         actions={[
-          { label: "Read the docs",  href: "/docs" },
-          { label: "View roadmap",   href: "/roadmap", variant: "secondary" },
+          { label: "Read the devlog", href: "/blog" },
+          { label: "View roadmap", href: "/roadmap", variant: "secondary" },
         ]}
       />
     </>

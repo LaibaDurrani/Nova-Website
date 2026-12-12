@@ -1,0 +1,61 @@
+---
+title: "Engine API"
+description: "Every public class, struct, enum and interface in Nova, by module."
+---
+
+
+This reference is generated from the public headers of each engine module, so it matches the code it was built from. The Editor is not part of the public API.
+
+Everything is in the `Nova` namespace. Include headers by module, for example `#include <Core/ECS/ECS.h>`.
+
+<Callout title="The API is still changing">
+Nova is in active development, so names and signatures can change between versions.
+</Callout>
+
+## Core
+
+**Classes:** [`Behavior`](/docs/api/core/classes/behavior), [`BehaviorRegistry`](/docs/api/core/classes/behaviorregistry), [`Debug`](/docs/api/core/classes/debug), [`ECS`](/docs/api/core/classes/ecs), [`EntityManager`](/docs/api/core/classes/entitymanager), [`Services`](/docs/api/core/classes/services), [`SparseSet`](/docs/api/core/classes/sparseset), [`SystemManager`](/docs/api/core/classes/systemmanager), [`ThreadPool`](/docs/api/core/classes/threadpool)
+
+**Structs:** [`BehaviorScript`](/docs/api/core/structs/behaviorscript), [`Color`](/docs/api/core/structs/color), [`LogEntry`](/docs/api/core/structs/logentry), [`Matrix3x3`](/docs/api/core/structs/matrix3x3), [`Matrix4x4`](/docs/api/core/structs/matrix4x4), [`Parent`](/docs/api/core/structs/parent), [`Rectangle`](/docs/api/core/structs/rectangle), [`ScriptSystem`](/docs/api/core/structs/scriptsystem), [`Transform2D`](/docs/api/core/structs/transform2d), [`Vector2`](/docs/api/core/structs/vector2), [`Vector4`](/docs/api/core/structs/vector4), [`WorldTransform2D`](/docs/api/core/structs/worldtransform2d)
+
+**Enums:** [`LogLevel`](/docs/api/core/enums/loglevel), [`Shape2D`](/docs/api/core/enums/shape2d)
+
+**Interfaces:** [`Inspectables`](/docs/api/core/interfaces/inspectables), [`ISparseSet`](/docs/api/core/interfaces/isparseset), [`ISystem`](/docs/api/core/interfaces/isystem)
+
+**Other:** [Types and constants](/docs/api/core/types)
+
+## Platform
+
+**Classes:** [`InputMap`](/docs/api/platform/classes/inputmap), [`Window`](/docs/api/platform/classes/window)
+
+## Graphics
+
+**Classes:** [`Font`](/docs/api/graphics/classes/font), [`Renderer`](/docs/api/graphics/classes/renderer), [`Texture`](/docs/api/graphics/classes/texture)
+
+**Structs:** [`Camera2D`](/docs/api/graphics/structs/camera2d), [`CameraSystem2D`](/docs/api/graphics/structs/camerasystem2d), [`GlyphInfo`](/docs/api/graphics/structs/glyphinfo), [`Sprite2D`](/docs/api/graphics/structs/sprite2d), [`Sprite2DAnimationData`](/docs/api/graphics/structs/sprite2danimationdata), [`SpriteInstance`](/docs/api/graphics/structs/spriteinstance), [`SpriteSystem2D`](/docs/api/graphics/structs/spritesystem2d), [`Vertex`](/docs/api/graphics/structs/vertex)
+
+## Physics
+
+**Classes:** [`RigidBodySystem2D`](/docs/api/physics/classes/rigidbodysystem2d)
+
+**Structs:** [`RigidBody2D`](/docs/api/physics/structs/rigidbody2d)
+
+**Enums:** [`RigidBodyType2D`](/docs/api/physics/enums/rigidbodytype2d)
+
+**Other:** [Types and constants](/docs/api/physics/types)
+
+## World
+
+**Classes:** [`TilemapSystem2D`](/docs/api/world/classes/tilemapsystem2d)
+
+**Structs:** [`Tile2D`](/docs/api/world/structs/tile2d), [`Tilemap2D`](/docs/api/world/structs/tilemap2d), [`TilemapChildEntity2D`](/docs/api/world/structs/tilemapchildentity2d), [`TilemapLayer2D`](/docs/api/world/structs/tilemaplayer2d), [`TilemapRegion2D`](/docs/api/world/structs/tilemapregion2d), [`TilesetSource2D`](/docs/api/world/structs/tilesetsource2d)
+
+**Enums:** [`TilemapChildType2D`](/docs/api/world/enums/tilemapchildtype2d)
+
+## Runtime
+
+**Classes:** [`ContentLoader`](/docs/api/runtime/classes/contentloader), [`Engine`](/docs/api/runtime/classes/engine), [`SceneLoader`](/docs/api/runtime/classes/sceneloader), [`SceneManager`](/docs/api/runtime/classes/scenemanager), [`TransformSystem2D`](/docs/api/runtime/classes/transformsystem2d)
+
+**Structs:** [`LoadedEntity`](/docs/api/runtime/structs/loadedentity)
+
+**Other:** [Types and constants](/docs/api/runtime/types)

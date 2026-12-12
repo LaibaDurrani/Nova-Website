@@ -1,0 +1,39 @@
+---
+title: Assets
+description: Import images, fonts and maps into a project and load them from code.
+---
+
+Assets are the files your game uses: images, fonts and Tiled maps. They live in the project's
+`assets/` folder.
+
+## The Asset Browser
+
+| Action | How |
+|---|---|
+| Import a file | **Import**, then pick a file. It is copied into the current folder |
+| New folder | **New Folder** |
+| Rename or delete | Right-click the file |
+| Open in Explorer | Right-click › **Show in Explorer** |
+| Copy a path | Right-click › **Copy path** |
+
+## Supported files
+
+| Type | Used by |
+|---|---|
+| `.png` | `Sprite2D` textures and tilesets |
+| `.json` (Tiled) | `Tilemap2D` maps |
+| Font files | Text rendering through `ContentLoader::LoadFont` |
+
+## Loading from code
+
+`ContentLoader` loads each file once and returns the same object on later calls:
+
+```cpp
+#include <Runtime/ContentLoader.h>
+
+auto* content = Nova::Services::Fetch<Nova::ContentLoader>();
+Nova::Texture* tex = content->LoadTexture("assets/coin.png");
+Nova::Font* font   = content->LoadFont("assets/ui.ttf", 24.0f);
+```
+
+All loaded assets are released when the engine closes.

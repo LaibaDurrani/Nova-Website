@@ -1,0 +1,18 @@
+{
+  "title": "Manual",
+  "pages": [
+    "ecs",
+    "scripting",
+    "transforms",
+    "sprites-and-animation",
+    "cameras",
+    "physics",
+    "tilemaps",
+    "input",
+    "scenes",
+    "project-settings",
+    "assets",
+    "logging-and-services",
+    "math"
+  ]
+}

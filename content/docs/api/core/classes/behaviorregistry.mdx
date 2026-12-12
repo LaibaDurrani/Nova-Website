@@ -1,0 +1,57 @@
+---
+title: "BehaviorRegistry"
+description: "BehaviorRegistry in the Nova API."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/Behavior/BehaviorRegistry.h>`
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `BehaviorRegistry&` | [`Get`](#get)`()` *static* |
+| `void` | [`Register`](#register)`(const std::string &name, Factory factory)`  |
+| `std::unique_ptr<Behavior>` | [`Create`](#create)`(const std::string &name) const`  |
+| `const std::vector<std::string>&` | [`GetNames`](#getnames)`() const`  |
+
+## Types
+
+| Name | Type | Description |
+|---|---|---|
+| `Factory` | `std::function<std::unique_ptr<Behavior>()>` |  |
+
+## Method descriptions
+
+### `Get`
+
+```cpp
+static BehaviorRegistry& Get()
+```
+
+*No description yet.*
+
+### `Register`
+
+```cpp
+void Register(const std::string &name, Factory factory)
+```
+
+*No description yet.*
+
+### `Create`
+
+```cpp
+std::unique_ptr<Behavior> Create(const std::string &name) const
+```
+
+*No description yet.*
+
+### `GetNames`
+
+```cpp
+const std::vector<std::string>& GetNames() const
+```
+
+*No description yet.*

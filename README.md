@@ -26,61 +26,65 @@ npm run lint
 
 ```
 app/
-  (site)/            # Public pages — shared SiteHeader + SiteFooter
-    page.tsx         # Home (/)
-    features/        # /features
-    architecture/    # /architecture
-    roadmap/         # /roadmap
-    download/        # /download (Coming Soon)
-    showcase/        # /showcase
-    about/           # /about
-    community/       # /community
-    contribute/      # /contribute
-    blog/            # /blog + /blog/[slug]
-    press/           # /press
-    license/         # /license
-    privacy/         # /privacy
-  docs/[[...slug]]/  # /docs — Fumadocs layout (unchanged)
-  layout.tsx         # Root layout
-  not-found.tsx      # Custom 404
-  sitemap.ts         # /sitemap.xml
-  robots.ts          # /robots.txt
-  rss.xml/route.ts   # /rss.xml
+  (site)/              # Public pages — shared SiteHeader + SiteFooter
+    page.tsx           # Home (/)
+    features/          # /features  (includes the architecture overview)
+    download/          # /download  (no release yet)
+    showcase/          # /showcase  (projects made with Nova; data in lib/data/showcase.ts)
+    roadmap/           # /roadmap
+    blog/              # /blog + /blog/[slug]
+    community/         # /community (how to contribute)
+    about/             # /about     (project, goals, team)
+    privacy/           # /privacy
+  docs/[[...slug]]/    # /docs — Fumadocs
+  api/search/          # Docs search endpoint (Ctrl+K)
+  not-found.tsx, sitemap.ts, robots.ts, rss.xml/
 
 components/
-  site/              # NavDropdown, SiteHeader, SiteFooter
-  home/              # Home-page-specific components
-  landing/           # Existing section components (kept as-is)
-  shared/            # Primitives: PageHeader, Card, CTABand, Breadcrumbs, StatusChip
-  ui/                # Badge, Button, ComingSoonBadge, Container, Section
-  features/          # StickyFeatureNav, FeatureSection
-  roadmap/           # MilestoneCard
+  site/                # SiteHeader, SiteFooter, LogoMark
+  home/                # Home-page sections and visuals
+  features/            # FeatureCard, LayerStack
+  roadmap/             # MilestoneCard
+  showcase/            # ShowcaseCard
+  docs/                # DocStatus badge
+  shared/              # PageHeader, Card, CTABand, StatusChip
 
-lib/data/
-  features.ts        # Feature list (7 items)
-  roadmap.ts         # Roadmap items + phase labels
-  nav.ts             # Nav group definitions
-  footer.ts          # Footer column definitions
-  getting-started.ts # 3 getting-started steps
-  showcase.ts        # Showcase items and status data
-
+lib/data/              # nav, footer, features, roadmap, showcase — edit these to update the site
 content/
-  blog/              # MDX blog posts
-  docs/              # MDX docs (Fumadocs)
+  blog/                # Devlog posts (MDX)
+  docs/                # Documentation (MDX) — see /docs/community/writing-docs
+    api/               # Generated Engine API pages (scripts/generate-api-docs.py)
 ```
 
-## TODO items
+Removed pages redirect: `/architecture` → `/features#architecture`, `/contribute` → `/community`,
+and `/press`, `/license` → `/about` (until there is content for them).
 
-The following are marked TODO in the codebase and must be resolved before a public launch:
+## Updating the API reference
 
-| # | Item | File |
-|---|------|------|
-| 1 | Real GitHub repository URL | `data/nav.ts`, `lib/data/nav.ts`, `lib/data/footer.ts`, `components/landing/Navbar.tsx`, `components/landing/Footer.tsx`, `app/(site)/community/page.tsx`, `app/(site)/contribute/page.tsx` |
-| 2 | GitHub Discussions URL | `components/home/LearnCards.tsx`, `app/(site)/community/page.tsx` |
-| 3 | License choice and text | `app/(site)/license/page.tsx` |
-| 4 | Downloadable logo files (SVG/PNG) | `app/(site)/press/page.tsx` |
-| 5 | `NEXT_PUBLIC_SITE_URL` environment variable | `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts`, `app/rss.xml/route.ts` |
-| 6 | macOS support scope (currently listed as not planned) | `lib/data/features.ts`, `app/(site)/download/page.tsx` |
+The **Engine API** section of the docs (`content/docs/api/`) is generated from the engine's
+public headers (every module except Editor). Do not edit those files by hand. After the engine
+headers change, regenerate them:
+
+```powershell
+cd C:\Users\noorl\TheWorldEngine
+doxygen Doxyfile                                   # writes docs-out\xml\
+cd C:\Nova
+python scripts/generate-api-docs.py C:\Users\noorl\TheWorldEngine\docs-out\xml
+```
+
+The script rewrites `content/docs/api/` completely: one page per class, struct, enum and
+interface, grouped by module, plus a "Types and constants" page per module. It needs only
+Python 3.9+.
+
+## Before a public launch
+
+| # | Item | Where |
+|---|------|-------|
+| 1 | Set the repository URL. GitHub links, the footer "Source code" link and community cards appear automatically once it is set. | `GITHUB_URL` in `lib/data/nav.ts` |
+| 2 | Choose a license, then add a `/license` page and remove its redirect | `next.config.ts` |
+| 3 | Set `NEXT_PUBLIC_SITE_URL` in the deployment environment | used by `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts`, `app/rss.xml/route.ts` |
+| 4 | Update milestone statuses as work lands | `lib/data/roadmap.ts` |
+| 5 | Update each docs page's `status` frontmatter as features are implemented | `content/docs/**` |
 
 ## Honesty rules
 
@@ -88,4 +92,4 @@ The following are marked TODO in the codebase and must be resolved before a publ
 - No fake testimonials, benchmarks, download counts, or screenshots of unbuilt software.
 - Editor visuals are labelled "Concept mockup" in-component.
 - SparseSetDemo is captioned "Illustrative sketch of the intended storage model, not final implementation."
-- LanguageBoundary diagram is captioned "Simplified illustration based on the project proposal."
+- Code samples are captioned "Illustrative sketch — not the final API."

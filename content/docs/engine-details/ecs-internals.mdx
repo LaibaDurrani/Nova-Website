@@ -1,0 +1,63 @@
+---
+title: ECS internals
+description: How entities, signatures, component storage and system matching work inside Nova's ECS.
+---
+
+The ECS lives in `Core/ECS`. `ECS` is a facade over three parts:
+
+| Part | Owns |
+|---|---|
+| `EntityManager` | Which entity IDs are alive, and each entity's signature |
+| Sparse sets, one per component type | The component data |
+| `SystemManager` | The systems and their signatures |
+
+## Entity IDs
+
+`EntityID` is a `uint32_t`. The `EntityManager` keeps a queue of free IDs and grows its arrays as
+needed instead of reserving the maximum up front. A deleted entity's ID goes back on the queue and
+is reused.
+
+`ReclaimEntity` takes a specific free ID back off the queue. Undo uses it to restore a deleted
+entity with its original ID.
+
+## Component IDs and signatures
+
+Each registered component type gets a `ComponentID` from 0 upwards, in registration order. A
+**signature** is a `std::bitset<32>` with one bit per component type, so Nova supports up to 32
+component types.
+
+- Each **entity** has a signature: the components it has.
+- Each **system** has a signature: the components it needs.
+
+`AddComponentToSystem<T, S>()` sets `T`'s bit in system `S`'s signature.
+
+## Matching entities to systems
+
+When a component is added or removed, the ECS updates the entity's signature and calls
+`SystemManager::OnEntitySignatureChanged`. For each system:
+
+```cpp
+if ((entitySignature & systemSignature) == systemSignature)
+    // add to system.entities, call OnEntityAdded if it was not there
+else
+    // remove from system.entities, call OnEntityRemoved if it was there
+```
+
+So a system's `entities` set is always exactly the entities that have all its components, and
+systems never search for entities themselves.
+
+Deleting an entity removes its components from every sparse set and calls `OnEntityRemoved` on
+every system that had it.
+
+## Snapshots
+
+`SnapshotComponents`, `SnapshotEntity` and `CaptureEntity` ask each sparse set to copy an entity's
+component and return a function that puts it back. The editor's undo, redo and duplicate are built
+on these. Components that cannot be copied, such as `BehaviorScript`, are skipped.
+
+## Trade-offs
+
+- Systems hold their entities in a `std::unordered_set`, so iteration order is not the storage
+  order, and each component is fetched by lookup. This keeps the design simple; iterating sparse
+  sets directly would be faster for large numbers of entities.
+- Systems are stored by type, so there is one instance of each system type.

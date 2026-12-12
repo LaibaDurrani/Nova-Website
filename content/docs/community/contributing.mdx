@@ -1,0 +1,84 @@
+---
+title: Contributing
+description: How to contribute to the Nova engine, editor and documentation.
+---
+
+Nova welcomes contributions: bug reports, fixes, new features, documentation and example projects.
+
+## Ways to help
+
+| You can | Start here |
+|---|---|
+| Report a bug | Open an issue with steps to reproduce it, what you expected and what happened. Attach the Console output or `build/build.log` if relevant |
+| Fix a bug or add a feature | Read the steps below |
+| Improve these docs | See [Writing docs](/docs/community/writing-docs) |
+| Make something with Nova | Share it, and it may be added to the [showcase](/showcase) |
+
+## Making a change to the engine
+
+<Steps>
+<Step>
+
+### Build from source
+
+Follow [Installation](/docs/getting-started/installation) and check that the editor runs.
+
+</Step>
+<Step>
+
+### Learn the layout
+
+Read [Architecture](/docs/engine-details/architecture). Keep its main rule: modules depend only
+on modules below them, and **Core depends on nothing else in Nova**. Editor-only code, including
+anything using ImGui, belongs in the Editor.
+
+</Step>
+<Step>
+
+### Talk first for big changes
+
+For anything larger than a small fix, open an issue describing the change before writing code,
+so work is not duplicated.
+
+</Step>
+<Step>
+
+### Make the change
+
+- Follow the style of the surrounding code: classes in `PascalCase`, members prefixed with `m_`,
+  everything in the `Nova` namespace (editor code in `Nova::Editor`).
+- Put public headers in the module's `include/<Module>/` folder and implementation in `src/`.
+- Document public functions with Doxygen comments (`@brief`, `@param`, `@return`) so they appear
+  in the [API reference](/docs/api).
+- If you add a component the editor should show and save, give it a `ReflectFields` function and
+  add it to the scene serializer and loader.
+
+</Step>
+<Step>
+
+### Test it
+
+Build the whole solution in Debug and Release. Open a project in the editor, check the feature
+works in a scene, and use **Build & Run** to check the built game. Changes to Core should keep the
+ECS behaving the same for existing systems.
+
+</Step>
+<Step>
+
+### Open a pull request
+
+Explain what changed and why, and link the issue.
+
+</Step>
+</Steps>
+
+## How work is tracked
+
+Work is planned on a Kanban board, grouped by area (core, graphics, physics, editor, scripting and
+so on). Each task moves from **To Do** to **In Progress** to **Done**. The public
+[roadmap](/roadmap) shows the larger milestones.
+
+## License
+
+Nova is licensed under the [GPL v3](/docs/about/license). By contributing, you agree that your
+contribution is released under the same license.

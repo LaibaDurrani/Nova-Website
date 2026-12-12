@@ -1,0 +1,102 @@
+---
+title: "Color"
+description: "Color in the Nova API."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/Utilities/Color.h>`
+
+## Constructors
+
+| Constructor |
+|---|
+| [`Color`](#color)`()` |
+| [`Color`](#color-1)`(uint8_t red, uint8_t green, uint8_t blue, uint8_t alpha=255)` |
+| [`Color`](#color-2)`(float h, float s, float v, uint8_t alpha=255)` |
+| [`Color`](#color-3)`(const std::string &hexCode)` |
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `uint8_t` | `r` |   |  |
+| `uint8_t` | `g` |   |  |
+| `uint8_t` | `b` |   |  |
+| `uint8_t` | `a` |   |  |
+| `const Color` | `RED` |   |  |
+| `const Color` | `GREEN` |   |  |
+| `const Color` | `BLUE` |   |  |
+| `const Color` | `BLACK` |   |  |
+| `const Color` | `WHITE` |   |  |
+| `const Color` | `GRAY` |   |  |
+| `const Color` | `LIGHT_GRAY` |   |  |
+| `const Color` | `DARK_GRAY` |   |  |
+| `const Color` | `YELLOW` |   |  |
+| `const Color` | `CYAN` |   |  |
+| `const Color` | `MAGENTA` |   |  |
+| `const Color` | `ORANGE` |   |  |
+| `const Color` | `PURPLE` |   |  |
+| `const Color` | `PINK` |   |  |
+| `const Color` | `BROWN` |   |  |
+| `const Color` | `LIME` |   |  |
+| `const Color` | `OLIVE` |   |  |
+| `const Color` | `MAROON` |   |  |
+| `const Color` | `NAVY` |   |  |
+| `const Color` | `TEAL` |   |  |
+| `const Color` | `SILVER` |   |  |
+| `const Color` | `GOLD` |   |  |
+| `const Color` | `TRANSPARENT` |   |  |
+| `const Color` | `CLEAR` |   |  |
+
+## Constructor descriptions
+
+### `Color`
+
+```cpp
+Color()
+```
+
+Default constructor (pure white color)
+
+### `Color`
+
+```cpp
+Color(uint8_t red, uint8_t green, uint8_t blue, uint8_t alpha=255)
+```
+
+RGB constructor
+
+**Parameters**
+
+- `red`: Red component (0-255)
+- `green`: Green component (0-255)
+- `blue`: Blue component (0-255)
+- `alpha`: Alpha component (0-255), defaults to 255
+
+### `Color`
+
+```cpp
+Color(float h, float s, float v, uint8_t alpha=255)
+```
+
+HSV constructor
+
+**Parameters**
+
+- `h`: Hue (0.0-1.0)
+- `s`: Saturation (0.0-1.0)
+- `v`: Value (0.0-1.0)
+- `alpha`: Alpha component (0-255), defaults to 255
+
+### `Color`
+
+```cpp
+Color(const std::string &hexCode)
+```
+
+Hex code constructor
+
+**Parameters**
+
+- `hexCode`: Color in hex format (#RRGGBB or #RRGGBBAA)

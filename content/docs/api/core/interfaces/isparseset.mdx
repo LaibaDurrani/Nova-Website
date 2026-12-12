@@ -1,0 +1,79 @@
+---
+title: "ISparseSet"
+description: "ISparseSet in the Nova API."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/ECS/SparseSet.h>`  
+**Inherited by:** [`SparseSet< T >`](/docs/api/core/classes/sparseset)
+
+Interface for type erased component storage Allows polymorphic handling of different component types
+
+## Constructors
+
+| Constructor |
+|---|
+| [`~ISparseSet`](#isparseset)`()=default` *virtual* |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`OnEntityDestroyed`](#onentitydestroyed)`(EntityID e)=0` *pure virtual* |
+| `void` | [`OnAllEntitiesDestroyed`](#onallentitiesdestroyed)`()=0` *pure virtual* |
+| `std::function<void()>` | [`Backup`](#backup)`(EntityID e)=0` *pure virtual* |
+| `bool` | [`Contains`](#contains)`(EntityID e)=0` *pure virtual* |
+| `std::function<void(EntityID)>` | [`BackupTemplate`](#backuptemplate)`(EntityID e)=0` *pure virtual* |
+
+## Constructor descriptions
+
+### `~ISparseSet`
+
+```cpp
+virtual ~ISparseSet()=default
+```
+
+*No description yet.*
+
+## Method descriptions
+
+### `OnEntityDestroyed`
+
+```cpp
+virtual void OnEntityDestroyed(EntityID e)=0
+```
+
+*No description yet.*
+
+### `OnAllEntitiesDestroyed`
+
+```cpp
+virtual void OnAllEntitiesDestroyed()=0
+```
+
+*No description yet.*
+
+### `Backup`
+
+```cpp
+virtual std::function<void()> Backup(EntityID e)=0
+```
+
+*No description yet.*
+
+### `Contains`
+
+```cpp
+virtual bool Contains(EntityID e)=0
+```
+
+*No description yet.*
+
+### `BackupTemplate`
+
+```cpp
+virtual std::function<void(EntityID)> BackupTemplate(EntityID e)=0
+```
+
+*No description yet.*

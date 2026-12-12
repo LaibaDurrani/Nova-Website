@@ -1,0 +1,13 @@
+{
+  "title": "Structs",
+  "pages": [
+    "camera2d",
+    "camerasystem2d",
+    "glyphinfo",
+    "sprite2d",
+    "sprite2danimationdata",
+    "spriteinstance",
+    "spritesystem2d",
+    "vertex"
+  ]
+}

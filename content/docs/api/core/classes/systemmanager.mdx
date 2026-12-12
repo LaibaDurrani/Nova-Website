@@ -1,0 +1,124 @@
+---
+title: "SystemManager"
+description: "Manages registration, storage, and retrieval of systems."
+---
+
+
+**Module:** Core  
+**Header:** `#include <Core/ECS/SystemManager.h>`
+
+Systems are stored as shared pointers and keyed by type
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `std::shared_ptr<T>` | [`RegisterSystem`](#registersystem)`()` *template* |
+| `std::shared_ptr<T>` | [`GetSystem`](#getsystem)`()` *template* |
+| `Signature` | [`GetSignature`](#getsignature)`()` *template* |
+| `void` | [`SetSignature`](#setsignature)`(Signature signature)` *template* |
+| `void` | [`OnEntityDestroyed`](#onentitydestroyed)`(EntityID entity)`  |
+| `void` | [`OnAllEntitesDestroyed`](#onallentitesdestroyed)`()`  |
+| `void` | [`OnEntitySignatureChanged`](#onentitysignaturechanged)`(EntityID entity, Signature entitySignature)`  |
+
+## Method descriptions
+
+### `RegisterSystem`
+
+```cpp
+template <typename T>
+std::shared_ptr<T> RegisterSystem()
+```
+
+Registers a new system.
+
+**Template parameters**
+
+- `T`: System type (must derive from [`ISystem`](/docs/api/core/interfaces/isystem))
+- `Args`: Additional constructor argument types
+
+**Parameters**
+
+- `args`: Additional constructor arguments (e.g. ECS*, Camera*, Renderer*)
+
+**Returns:** Shared pointer to the newly created system
+
+### `GetSystem`
+
+```cpp
+template <typename T>
+std::shared_ptr<T> GetSystem()
+```
+
+Retrieves a registered system.
+
+**Template parameters**
+
+- `T`: System type
+
+**Returns:** Shared pointer to the system
+
+### `GetSignature`
+
+```cpp
+template <typename T>
+Signature GetSignature()
+```
+
+Gets the component signature for a system.
+
+**Template parameters**
+
+- `T`: System type
+
+**Returns:** [`Signature`](/docs/api/core/types) bitset of components the system uses
+
+### `SetSignature`
+
+```cpp
+template <typename T>
+void SetSignature(Signature signature)
+```
+
+Sets the component signature for a system.
+
+**Template parameters**
+
+- `T`: System type
+
+**Parameters**
+
+- `signature`: [`Signature`](/docs/api/core/types) bitset of components the system uses
+
+### `OnEntityDestroyed`
+
+```cpp
+void OnEntityDestroyed(EntityID entity)
+```
+
+Notifies all systems that an entity has been destroyed.
+
+**Parameters**
+
+- `entity`: ID of destroyed entity
+
+### `OnAllEntitesDestroyed`
+
+```cpp
+void OnAllEntitesDestroyed()
+```
+
+Notifies all systems that all entities have been cleared.
+
+### `OnEntitySignatureChanged`
+
+```cpp
+void OnEntitySignatureChanged(EntityID entity, Signature entitySignature)
+```
+
+Notifies all systems that an entity's signature has changed.
+
+**Parameters**
+
+- `entity`: Entity whose signature changed
+- `entitySignature`: New signature of the entity

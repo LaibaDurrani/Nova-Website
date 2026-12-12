@@ -1,0 +1,12 @@
+{
+  "title": "Nova",
+  "defaultOpen": true,
+  "pages": [
+    "core",
+    "platform",
+    "graphics",
+    "physics",
+    "world",
+    "runtime"
+  ]
+}
