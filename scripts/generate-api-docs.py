@@ -316,6 +316,26 @@ def render_enum(m, docs, level="##") -> str:
     return "\n\n".join(out)
 
 
+def self_explanatory(m, owner: str, owner_kind: str) -> bool:
+    """True for members whose signature says everything, so an undocumented one gets no
+    "No description yet" note: operators, destructors, copy/move and default constructors,
+    and constructors of plain structs (their parameters mirror the struct's fields)."""
+    name = m.findtext("name") or ""
+    if name.startswith("operator") or name.startswith("~"):
+        return True
+    if name != owner:
+        return False
+    if owner_kind == "struct":
+        return True
+    params = m.findall("param")
+    if all(p.find("defval") is not None for p in params):
+        return True  # default constructor, or every argument has a default
+    if len(params) == 1:
+        ptype = flat(params[0].find("type"))
+        return short(owner) in ptype and "&" in ptype  # copy or move constructor
+    return False
+
+
 def render_compound(c, docs) -> str:
     docs.current = c.url
     root = c.root
@@ -423,7 +443,10 @@ def render_compound(c, docs) -> str:
             parts.append("```cpp\n" + signature(m) + "\n```")
             text = "\n\n".join(p for p in (docs.block(m.find("briefdescription")),
                                            docs.block(m.find("detaileddescription"))) if p)
-            parts.append(text or "*No description yet.*")
+            if text:
+                parts.append(text)
+            elif not self_explanatory(m, c.name, c.kind):
+                parts.append("*No description yet.*")
             d = m.find("detaileddescription")
             tparams = docs.params(d, "templateparam")
             params = docs.params(d, "param")

@@ -24,9 +24,8 @@ const nextConfig: NextConfig = {
       { source: "/docs/api-reference", destination: "/docs/api", permanent: true },
       { source: "/api-reference", destination: "/docs/api", permanent: true },
       { source: "/api-reference/:path*", destination: "/docs/api", permanent: true },
-      // Removed until there is content for them (logo files, chosen license).
+      // Removed until there is content for it (logo files).
       { source: "/press", destination: "/about", permanent: false },
-      { source: "/license", destination: "/about", permanent: false },
     ];
   },
 };

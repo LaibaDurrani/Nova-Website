@@ -27,6 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.data.description,
       type: "article",
       publishedTime: post.data.date,
+      siteName: "Nova Engine",
+      // Setting openGraph here replaces the inherited image, so point at the shared card.
+      images: "/opengraph-image",
     },
   };
 }

@@ -22,6 +22,10 @@ export const metadata: Metadata = {
     description:
       "Sparse-set ECS, a built-in editor, and gameplay in plain C++. Open source, for Windows.",
     url: "/",
+    siteName: "Nova Engine",
+    type: "website",
+    // Setting openGraph here replaces the inherited image, so point at the shared card.
+    images: "/opengraph-image",
   },
 };
 

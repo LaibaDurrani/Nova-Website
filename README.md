@@ -29,16 +29,18 @@ app/
   (site)/              # Public pages — shared SiteHeader + SiteFooter
     page.tsx           # Home (/)
     features/          # /features  (includes the architecture overview)
-    download/          # /download  (no release yet)
+    download/          # /download  (build from source; no installer yet)
     showcase/          # /showcase  (projects made with Nova; data in lib/data/showcase.ts)
     roadmap/           # /roadmap
     blog/              # /blog + /blog/[slug]
     community/         # /community (how to contribute)
     about/             # /about     (project, goals, team)
+    license/           # /license
     privacy/           # /privacy
   docs/[[...slug]]/    # /docs — Fumadocs
   api/search/          # Docs search endpoint (Ctrl+K)
   not-found.tsx, sitemap.ts, robots.ts, rss.xml/
+  opengraph-image.tsx  # Social preview card for shared links
 
 components/
   site/                # SiteHeader, SiteFooter, LogoMark
@@ -57,7 +59,7 @@ content/
 ```
 
 Removed pages redirect: `/architecture` → `/features#architecture`, `/contribute` → `/community`,
-and `/press`, `/license` → `/about` (until there is content for them).
+and `/press` → `/about` (until there is content for it).
 
 ## Updating the API reference
 
@@ -81,14 +83,13 @@ Python 3.9+.
 | # | Item | Where |
 |---|------|-------|
 | 1 | Set the repository URL. GitHub links, the footer "Source code" link and community cards appear automatically once it is set. | `GITHUB_URL` in `lib/data/nav.ts` |
-| 2 | Choose a license, then add a `/license` page and remove its redirect | `next.config.ts` |
-| 3 | Set `NEXT_PUBLIC_SITE_URL` in the deployment environment | used by `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts`, `app/rss.xml/route.ts` |
-| 4 | Update milestone statuses as work lands | `lib/data/roadmap.ts` |
-| 5 | Update each docs page's `status` frontmatter as features are implemented | `content/docs/**` |
+| 2 | Set `NEXT_PUBLIC_SITE_URL` in the deployment environment | used by `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts`, `app/rss.xml/route.ts` |
+| 3 | Update milestone statuses as work lands | `lib/data/roadmap.ts` |
+| 4 | Update each docs page's `status` frontmatter as features are implemented | `content/docs/**` |
 
 ## Honesty rules
 
-- Nothing is released. Unbuilt features are described accurately and are not presented as available.
+- There is no packaged release yet. Unbuilt features are described accurately and are not presented as available.
 - No fake testimonials, benchmarks, download counts, or screenshots of unbuilt software.
 - Editor visuals are labelled "Concept mockup" in-component.
 - SparseSetDemo is captioned "Illustrative sketch of the intended storage model, not final implementation."

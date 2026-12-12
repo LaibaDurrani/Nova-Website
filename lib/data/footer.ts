@@ -37,6 +37,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "About", href: "/about" },
       { label: "Community", href: "/community" },
       ...(GITHUB_URL ? [{ label: "Source code", href: GITHUB_URL, external: true }] : []),
+      { label: "License", href: "/license" },
       { label: "Privacy", href: "/privacy" },
     ],
   },

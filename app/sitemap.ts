@@ -5,7 +5,7 @@ const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nova-engine.vercel.app
 
 const STATIC_ROUTES = [
   "/", "/features", "/showcase", "/download", "/roadmap",
-  "/blog", "/about", "/community", "/privacy",
+  "/blog", "/about", "/community", "/license", "/privacy",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

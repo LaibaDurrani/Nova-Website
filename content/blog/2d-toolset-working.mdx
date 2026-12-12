@@ -1,0 +1,50 @@
+---
+title: The 2D toolset is working
+description: Nova now has a working ECS core, 2D rendering and physics, tilemaps, C++ behaviors and an editor. Here is what was built and what changed from the original plan.
+date: "2026-12-12"
+tags: [nova, milestone, editor, 2d]
+---
+
+When we [introduced Nova](/blog/introducing-nova), almost everything was a plan. This post is a
+progress report: you can now build the engine and editor from source on Windows and make a small
+2D game with them.
+
+## What works today
+
+- **ECS core.** Entities are IDs, components are plain structs, and each component type is stored
+  in a paged [sparse set](/blog/why-sparse-sets). Systems declare the components they need, and
+  the ECS keeps each system's entity list up to date.
+- **C++ behaviors.** Gameplay is written as behavior classes with `OnStart`, `OnUpdate` and
+  `OnDestroy`. The editor compiles them with CMake and reloads them without restarting, and
+  fields you expose appear in the inspector.
+- **2D rendering.** OpenGL 3.3 sprites with sprite sheets, frame animation, z-index and Y-sorting,
+  plus cameras with zoom and world bounds.
+- **2D physics.** Box2D rigid bodies with box and circle colliders, sensors, collision layers,
+  and `MoveAndSlide` for character movement.
+- **Tilemaps.** Maps made in [Tiled](https://www.mapeditor.org/) load straight into a scene, with
+  collision for the tiles you choose.
+- **The Nova Editor.** A scene viewport, hierarchy, inspector, asset browser and console, with
+  undo and redo, scene tabs and **Build & Run** to produce a standalone game.
+
+## What changed from the plan
+
+Building the engine changed a few early ideas:
+
+- **Behaviors instead of free functions.** The first post said systems would be free functions.
+  Engine systems are classes, and gameplay code is written as behaviors attached to entities,
+  which turned out to be much easier to use from the editor.
+- **A new World module.** Tilemaps needed both graphics and physics, so they got their own module
+  between those and the Runtime.
+- **No Audio module yet.** Audio is still planned, with OpenAL already set up as a dependency.
+- **Windows first.** The editor builds with Visual Studio and runs on Windows. Linux support is
+  planned.
+
+## What's next
+
+- Audio, then 3D rendering and physics.
+- 2D and 3D showcase projects built in the editor.
+- A packaged first release, so you don't need to build from source.
+
+You can follow each milestone on the [roadmap](/roadmap). To try Nova now, start with
+[Installation](/docs/getting-started/installation) and then make
+[your first game](/docs/getting-started/your-first-game).

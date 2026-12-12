@@ -7,7 +7,7 @@ tags: [ecs, storage, sparse-set, performance]
 
 Nova's ECS is designed around paginated sparse sets as the primary component storage mechanism. This post explains the problem they solve and why that matters for a game engine.
 
-> **Note:** This describes Nova's intended design. The implementation is planned and does not exist yet.
+> **Update, December 2026:** This is now how Nova stores components. The sparse array is paged in blocks of 1024 entries, and removal uses swap-and-pop as described below. One difference from this post: systems don't scan the dense arrays directly. Each system keeps the set of entities that match its components and looks each component up by entity ID, in constant time. [Sparse-set storage](/docs/engine-details/sparse-sets) in the docs describes the final version.
 
 ## The problem: entity IDs are sparse
 
