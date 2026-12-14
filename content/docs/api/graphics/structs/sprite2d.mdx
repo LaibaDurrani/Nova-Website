@@ -35,10 +35,12 @@ description: "Sprite component for rendering 2D textures with animation support.
 
 | Returns | Method |
 |---|---|
+| `void` | [`InvalidateAnimationCache`](#invalidateanimationcache)`()`  |
 | `void` | [`AddAnimation`](#addanimation)`(const std::string &name, const std::vector< int > &frames, int speed)`  |
 | `void` | [`SetAnimation`](#setanimation)`(const std::string &name)`  |
 | `void` | [`DelAnimation`](#delanimation)`(const std::string &name)`  |
 | `const std::string&` | [`GetAnimation`](#getanimation)`() const`  |
+| `const Sprite2DAnimationData*` | [`GetActiveAnimation`](#getactiveanimation)`() const`  |
 | `int` | [`GetTextureWidth`](#gettexturewidth)`() const`  |
 | `int` | [`GetTextureHeight`](#gettextureheight)`() const`  |
 | `int` | [`GetFrameWidth`](#getframewidth)`() const`  |
@@ -63,6 +65,14 @@ Construct a sprite component.
 - `zIndex`: Rendering layer depth.
 
 ## Method descriptions
+
+### `InvalidateAnimationCache`
+
+```cpp
+void InvalidateAnimationCache()
+```
+
+Invalidates animation cache, call if animations are modified directly.
 
 ### `AddAnimation`
 
@@ -111,6 +121,16 @@ const std::string& GetAnimation() const
 Get the current animation name.
 
 **Returns:** Current animation name.
+
+### `GetActiveAnimation`
+
+```cpp
+const Sprite2DAnimationData* GetActiveAnimation() const
+```
+
+Get the current animation data.
+
+**Returns:** Pointer to the current animation data, or nullptr if not found.
 
 ### `GetTextureWidth`
 

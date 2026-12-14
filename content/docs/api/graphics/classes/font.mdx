@@ -41,11 +41,15 @@ Instantiates a blank font asset context configuration.
 Font(Font &&other) noexcept
 ```
 
+Transfers ownership of the GPU texture atlas and glyph metrics from another Font instance.
+
 ### `~Font`
 
 ```cpp
 ~Font()
 ```
+
+Releases the OpenGL texture atlas upon destruction.
 
 ## Method descriptions
 
@@ -55,6 +59,8 @@ Font(Font &&other) noexcept
 Font& operator=(Font &&other) noexcept
 ```
 
+Swaps GPU texture atlas ownership and glyph metrics with another Font instance.
+
 ### `LoadFromFile`
 
 ```cpp
@@ -62,13 +68,6 @@ bool LoadFromFile(const std::string &path, float fontSize)
 ```
 
 Parses a TrueType/OpenType font file from disk and builds a packed OpenGL texture atlas.
-
-**Parameters**
-
-- `path`: System route leading to the font file (.ttf or .otf)
-- `fontSize`: Target vertical pixel size for rasterization
-
-**Returns:** true if the font successfully loaded and cached, false otherwise
 
 ### `GetTextureHandle`
 
@@ -78,8 +77,6 @@ GLuint GetTextureHandle() const
 
 Retrieves the raw OpenGL texture handle identifier.
 
-**Returns:** Hardware texture ID bound to the atlas sheet
-
 ### `GetGlyph`
 
 ```cpp
@@ -87,12 +84,6 @@ const GlyphInfo* GetGlyph(char c) const
 ```
 
 Queries metrics for a given ASCII symbol.
-
-**Parameters**
-
-- `c`: Target character to look up
-
-**Returns:** Pointer to glyph metrics record, or nullptr if the character layout is missing
 
 ### `Destroy`
 

@@ -1,6 +1,6 @@
 ---
 title: "SpriteSystem2D"
-description: "SpriteSystem2D in the Nova API."
+description: "Collects and renders 2D sprite entities."
 ---
 
 
@@ -37,6 +37,10 @@ description: "SpriteSystem2D in the Nova API."
 SpriteSystem2D()
 ```
 
+Executes the SpriteSystem2D operation.
+
+**Returns:** Result value.
+
 ## Method descriptions
 
 ### `Update`
@@ -45,7 +49,11 @@ SpriteSystem2D()
 void Update(float dt=0.0f) override
 ```
 
-*No description yet.*
+Updates the object state.
+
+**Parameters**
+
+- `dt`: Time elapsed since the last update in seconds.
 
 ### `OnEntityAdded`
 
@@ -53,7 +61,11 @@ void Update(float dt=0.0f) override
 void OnEntityAdded(EntityID e) override
 ```
 
-*No description yet.*
+Handles an entity added to the system.
+
+**Parameters**
+
+- `e`: Target entity identifier.
 
 ### `OnEntityRemoved`
 
@@ -61,7 +73,11 @@ void OnEntityAdded(EntityID e) override
 void OnEntityRemoved(EntityID e) override
 ```
 
-*No description yet.*
+Handles an entity removed from the system.
+
+**Parameters**
+
+- `e`: Target entity identifier.
 
 ### `OnAllEntitiesRemoved`
 
@@ -69,4 +85,4 @@ void OnEntityRemoved(EntityID e) override
 void OnAllEntitiesRemoved() override
 ```
 
-*No description yet.*
+Handles removal of all entities from the system.

@@ -45,9 +45,9 @@ Construct a new Camera 2D object.
 
 **Parameters**
 
-- `isMainCamera`: Whether this is the primary camera
-- `m_zoom`: Initial zoom level
-- `m_boundaries`: Camera movement limits \{left, right, top, bottom\}
+- `isMainCamera`: Whether this is the primary camera.
+- `m_zoom`: Initial zoom level.
+- `m_boundaries`: Camera movement limits \{left, right, top, bottom\}.
 
 ## Method descriptions
 
@@ -67,7 +67,7 @@ float GetZoom() const
 
 Get the current zoom level.
 
-**Returns:** Current zoom float
+**Returns:** Current zoom float.
 
 ### `SetZoom`
 
@@ -79,7 +79,7 @@ Set the zoom level (clamped to a minimum of 0.01).
 
 **Parameters**
 
-- `newZoom`: The desired zoom level
+- `newZoom`: The desired zoom level.
 
 ### `GetBoundaries`
 
@@ -89,7 +89,7 @@ std::array<float, 4> GetBoundaries() const
 
 Get the current camera movement boundaries.
 
-**Returns:** Array of \{left, right, top, bottom\} boundaries
+**Returns:** Array of \{left, right, top, bottom\} boundaries.
 
 ### `SetBoundaries`
 
@@ -101,7 +101,7 @@ Set camera boundaries. Adjusts if boundaries are smaller than viewport.
 
 **Parameters**
 
-- `newBoundaries`: Array of \{left, right, top, bottom\} constraints
+- `newBoundaries`: Array of \{left, right, top, bottom\} constraints.
 
 ### `GetOffset`
 
@@ -111,7 +111,7 @@ const Vector2& GetOffset() const
 
 Get the current camera offset (position).
 
-**Returns:** The camera's current coordinate offset
+**Returns:** The camera's current coordinate offset.
 
 ### `SetOffset`
 
@@ -123,7 +123,7 @@ Set the camera offset, clamped within defined boundaries.
 
 **Parameters**
 
-- `newOffset`: The desired position
+- `newOffset`: The desired position.
 
 ### `GetViewPortSize`
 
@@ -135,8 +135,8 @@ Get the current viewport dimensions.
 
 **Parameters**
 
-- `width`: Output parameter for width
-- `height`: Output parameter for height
+- `width`: Output parameter for width.
+- `height`: Output parameter for height.
 
 ### `SetViewportSize`
 
@@ -148,5 +148,5 @@ Set the viewport dimensions.
 
 **Parameters**
 
-- `width`: New width in pixels
-- `height`: New height in pixels
+- `width`: New width in pixels.
+- `height`: New height in pixels.

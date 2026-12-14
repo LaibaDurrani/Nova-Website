@@ -1,6 +1,6 @@
 ---
 title: "Behavior"
-description: "Behavior in the Nova API."
+description: "Base class for runtime behavior scripts attached to entities."
 ---
 
 
@@ -43,6 +43,8 @@ Available to classes that derive from this one.
 virtual ~Behavior()=default
 ```
 
+Destroys the behavior instance.
+
 ## Method descriptions
 
 ### `OnStart`
@@ -51,7 +53,7 @@ virtual ~Behavior()=default
 virtual void OnStart()
 ```
 
-*No description yet.*
+Called once when the behavior starts.
 
 ### `OnUpdate`
 
@@ -59,7 +61,11 @@ virtual void OnStart()
 virtual void OnUpdate(float dt)
 ```
 
-*No description yet.*
+Called every frame to update the behavior.
+
+**Parameters**
+
+- `dt`: Time elapsed since the previous update in seconds.
 
 ### `OnDestroy`
 
@@ -67,7 +73,7 @@ virtual void OnUpdate(float dt)
 virtual void OnDestroy()
 ```
 
-*No description yet.*
+Called when the behavior is being destroyed.
 
 ### `OnInspect`
 
@@ -75,7 +81,7 @@ virtual void OnDestroy()
 virtual void OnInspect()
 ```
 
-*No description yet.*
+Called when the behavior is inspected in the editor.
 
 ### `ReflectFields`
 
@@ -83,7 +89,11 @@ virtual void OnInspect()
 virtual void ReflectFields(Inspectables &visitor)
 ```
 
-*No description yet.*
+Exposes behavior fields for inspection.
+
+**Parameters**
+
+- `visitor`: Inspector interface used to publish fields.
 
 ### `GetName`
 
@@ -91,7 +101,9 @@ virtual void ReflectFields(Inspectables &visitor)
 virtual const char* GetName() const =0
 ```
 
-*No description yet.*
+Returns the display name of the behavior type.
+
+**Returns:** Null-terminated behavior name.
 
 ### `GetComponent`
 
@@ -100,7 +112,13 @@ template <typename T>
 T* GetComponent()
 ```
 
-*No description yet.*
+Retrieves a component from the owning entity.
+
+**Template parameters**
+
+- `T`: Component type to retrieve.
+
+**Returns:** Pointer to the component, or nullptr if not found.
 
 ### `HasComponent`
 
@@ -109,7 +127,13 @@ template <typename T>
 bool HasComponent()
 ```
 
-*No description yet.*
+Checks whether the owning entity has a component.
+
+**Template parameters**
+
+- `T`: Component type to check.
+
+**Returns:** True if the component exists, otherwise false.
 
 ### `AddComponent`
 
@@ -118,7 +142,16 @@ template <typename T, typename... Args>
 void AddComponent(Args &&... args)
 ```
 
-*No description yet.*
+Adds a component to the owning entity.
+
+**Template parameters**
+
+- `T`: Component type to add.
+- `Args`: Constructor argument types for the component.
+
+**Parameters**
+
+- `args`: Arguments forwarded to the component constructor.
 
 ### `GetEntity`
 
@@ -126,4 +159,6 @@ void AddComponent(Args &&... args)
 EntityID GetEntity() const
 ```
 
-*No description yet.*
+Returns the entity ID associated with this behavior.
+
+**Returns:** Owning entity identifier.

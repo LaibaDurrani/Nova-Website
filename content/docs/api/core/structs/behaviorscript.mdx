@@ -1,6 +1,6 @@
 ---
 title: "BehaviorScript"
-description: "BehaviorScript in the Nova API."
+description: "Stores script metadata and runtime instance for an entity behavior."
 ---
 
 
@@ -37,11 +37,15 @@ description: "BehaviorScript in the Nova API."
 BehaviorScript()=default
 ```
 
+Constructs an empty behavior script component.
+
 ### `BehaviorScript`
 
 ```cpp
 BehaviorScript(BehaviorScript &&)=default
 ```
+
+Moves a behavior script component.
 
 ## Method descriptions
 
@@ -50,3 +54,7 @@ BehaviorScript(BehaviorScript &&)=default
 ```cpp
 BehaviorScript& operator=(BehaviorScript &&)=default
 ```
+
+Move-assigns a behavior script component.
+
+**Returns:** Reference to this component.

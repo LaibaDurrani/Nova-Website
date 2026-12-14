@@ -1,0 +1,64 @@
+---
+title: "Sprite2DAnimCache"
+description: "Cached sprite 2d animation data that is invalidated by copy/move."
+---
+
+
+**Module:** Graphics  
+**Header:** `#include <Graphics/Components/Sprite2D.h>`
+
+## Constructors
+
+| Constructor |
+|---|
+| [`Sprite2DAnimCache`](#sprite2danimcache)`()=default` |
+| [`Sprite2DAnimCache`](#sprite2danimcache-1)`(const Sprite2DAnimCache &) noexcept` |
+| [`Sprite2DAnimCache`](#sprite2danimcache-2)`(Sprite2DAnimCache &&) noexcept` |
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `const Sprite2DAnimationData*` | `ptr` | `nullptr` |  |
+| `bool` | `valid` | `false` |  |
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `Sprite2DAnimCache&` | [`operator=`](#operator)`(const Sprite2DAnimCache &) noexcept`  |
+| `Sprite2DAnimCache&` | [`operator=`](#operator-1)`(Sprite2DAnimCache &&) noexcept`  |
+
+## Constructor descriptions
+
+### `Sprite2DAnimCache`
+
+```cpp
+Sprite2DAnimCache()=default
+```
+
+### `Sprite2DAnimCache`
+
+```cpp
+Sprite2DAnimCache(const Sprite2DAnimCache &) noexcept
+```
+
+### `Sprite2DAnimCache`
+
+```cpp
+Sprite2DAnimCache(Sprite2DAnimCache &&) noexcept
+```
+
+## Method descriptions
+
+### `operator=`
+
+```cpp
+Sprite2DAnimCache& operator=(const Sprite2DAnimCache &) noexcept
+```
+
+### `operator=`
+
+```cpp
+Sprite2DAnimCache& operator=(Sprite2DAnimCache &&) noexcept
+```

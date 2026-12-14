@@ -1,6 +1,6 @@
 ---
 title: "TransformSystem2D"
-description: "TransformSystem2D in the Nova API."
+description: "Computes world transforms for 2D entities with hierarchy support."
 ---
 
 
@@ -31,6 +31,10 @@ description: "TransformSystem2D in the Nova API."
 TransformSystem2D()
 ```
 
+Executes the TransformSystem2D operation.
+
+**Returns:** Result value.
+
 ## Method descriptions
 
 ### `Update`
@@ -39,7 +43,11 @@ TransformSystem2D()
 void Update(float dt=0.0f) override
 ```
 
-*No description yet.*
+Updates the object state.
+
+**Parameters**
+
+- `dt`: Time elapsed since the last update in seconds.
 
 ### `OnEntityAdded`
 
@@ -47,7 +55,11 @@ void Update(float dt=0.0f) override
 void OnEntityAdded(EntityID e) override
 ```
 
-*No description yet.*
+Handles an entity added to the system.
+
+**Parameters**
+
+- `e`: Target entity identifier.
 
 ### `OnEntityRemoved`
 
@@ -55,7 +67,11 @@ void OnEntityAdded(EntityID e) override
 void OnEntityRemoved(EntityID e) override
 ```
 
-*No description yet.*
+Handles an entity removed from the system.
+
+**Parameters**
+
+- `e`: Target entity identifier.
 
 ### `OnAllEntitiesRemoved`
 
@@ -63,4 +79,4 @@ void OnEntityRemoved(EntityID e) override
 void OnAllEntitiesRemoved() override
 ```
 
-*No description yet.*
+Handles removal of all entities from the system.

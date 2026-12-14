@@ -1,6 +1,6 @@
 ---
 title: "RigidBodySystem2D"
-description: "RigidBodySystem2D in the Nova API."
+description: "Simulates 2D rigid body physics and synchronizes transforms."
 ---
 
 
@@ -44,17 +44,31 @@ description: "RigidBodySystem2D in the Nova API."
 RigidBodySystem2D()
 ```
 
+Executes the RigidBodySystem2D operation.
+
+**Returns:** Result value.
+
 ### `~RigidBodySystem2D`
 
 ```cpp
 ~RigidBodySystem2D()
 ```
 
+Destroys the RigidBodySystem2D instance.
+
 ### `RigidBodySystem2D`
 
 ```cpp
 RigidBodySystem2D(const RigidBodySystem2D &)=delete
 ```
+
+Executes the RigidBodySystem2D operation.
+
+**Parameters**
+
+- `RigidBodySystem2D`: Parameter value.
+
+**Returns:** Result value.
 
 ## Method descriptions
 
@@ -70,7 +84,11 @@ RigidBodySystem2D& operator=(const RigidBodySystem2D &)=delete
 virtual void Update(float dt)
 ```
 
-*No description yet.*
+Updates the object state.
+
+**Parameters**
+
+- `dt`: Time elapsed since the last update in seconds.
 
 ### `OnEntityAdded`
 
@@ -78,7 +96,11 @@ virtual void Update(float dt)
 virtual void OnEntityAdded(EntityID e)
 ```
 
-*No description yet.*
+Handles an entity added to the system.
+
+**Parameters**
+
+- `e`: Target entity identifier.
 
 ### `OnEntityRemoved`
 
@@ -86,7 +108,11 @@ virtual void OnEntityAdded(EntityID e)
 virtual void OnEntityRemoved(EntityID e)
 ```
 
-*No description yet.*
+Handles an entity removed from the system.
+
+**Parameters**
+
+- `e`: Target entity identifier.
 
 ### `OnAllEntitiesRemoved`
 
@@ -94,7 +120,7 @@ virtual void OnEntityRemoved(EntityID e)
 virtual void OnAllEntitiesRemoved()
 ```
 
-*No description yet.*
+Handles removal of all entities from the system.
 
 ### `GetGravity`
 
@@ -102,7 +128,7 @@ virtual void OnAllEntitiesRemoved()
 Vector2 GetGravity() const
 ```
 
-*No description yet.*
+Gets the gravity.
 
 ### `SetGravity`
 
@@ -110,7 +136,11 @@ Vector2 GetGravity() const
 void SetGravity(const Vector2 &pixelsPerSecSq)
 ```
 
-*No description yet.*
+Sets the gravity.
+
+**Parameters**
+
+- `pixelsPerSecSq`: gravitational acceleration in pixels per second squared.
 
 ### `GetSubStepCount`
 
@@ -134,7 +164,7 @@ void SetSubStepCount(int count)
 bool GetEnableSleeping() const
 ```
 
-*No description yet.*
+Gets the enable sleeping state of the physics world.
 
 ### `SetEnableSleeping`
 
@@ -142,7 +172,11 @@ bool GetEnableSleeping() const
 void SetEnableSleeping(bool enabled)
 ```
 
-*No description yet.*
+Sets the enable sleeping state of the physics world.
+
+**Parameters**
+
+- `enabled`: Whether the option is enabled.
 
 ### `GetEnableContinuous`
 
@@ -150,7 +184,7 @@ void SetEnableSleeping(bool enabled)
 bool GetEnableContinuous() const
 ```
 
-*No description yet.*
+Gets the enable continuous collision detection state of the physics world.
 
 ### `SetEnableContinuous`
 
@@ -158,7 +192,11 @@ bool GetEnableContinuous() const
 void SetEnableContinuous(bool enabled)
 ```
 
-*No description yet.*
+Sets the enable continuous collision detection state of the physics world.
+
+**Parameters**
+
+- `enabled`: Whether the option is enabled.
 
 ### `TeleportEntity`
 
@@ -166,7 +204,11 @@ void SetEnableContinuous(bool enabled)
 void TeleportEntity(EntityID e)
 ```
 
-*No description yet.*
+Executes the TeleportEntity operation.
+
+**Parameters**
+
+- `e`: Target entity identifier.
 
 ### `GetWorldId`
 
@@ -174,4 +216,4 @@ void TeleportEntity(EntityID e)
 b2WorldId GetWorldId() const
 ```
 
-*No description yet.*
+Gets the box2D physics world identifier.

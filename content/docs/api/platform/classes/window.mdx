@@ -1,6 +1,6 @@
 ---
 title: "Window"
-description: "Window in the Nova API."
+description: "Manages the application window and OpenGL context."
 ---
 
 
@@ -37,11 +37,11 @@ Initializes GLFW and creates a window.
 
 **Parameters**
 
-- `w`: Window width in pixels
-- `h`: Window height in pixels
-- `title`: Window title text
+- `w`: Window width in pixels.
+- `h`: Window height in pixels.
+- `title`: Window title text.
 
-**Returns:** true if successful, false if failed
+**Returns:** true if successful, false if failed.
 
 ### `Exit`
 
@@ -67,7 +67,7 @@ bool ShouldClose()
 
 Checks if window close was requested.
 
-**Returns:** true if window should close
+**Returns:** true if window should close.
 
 ### `SwapBuffers`
 
@@ -85,7 +85,7 @@ GLFWwindow* GetNativeWindow()
 
 Returns the native GLFW window handle.
 
-**Returns:** Pointer to GLFWwindow
+**Returns:** Pointer to GLFWwindow.
 
 ### `GetWidth`
 
@@ -113,8 +113,8 @@ Gets the current window dimensions.
 
 **Parameters**
 
-- `w`: Output pointer for width
-- `h`: Output pointer for height
+- `w`: Output pointer for width.
+- `h`: Output pointer for height.
 
 ### `SetSize`
 
@@ -122,7 +122,12 @@ Gets the current window dimensions.
 void SetSize(int w, int h)
 ```
 
-*No description yet.*
+Sets the size.
+
+**Parameters**
+
+- `w`: Width value.
+- `h`: Height value.
 
 ### `SetResizable`
 
@@ -130,7 +135,11 @@ void SetSize(int w, int h)
 void SetResizable(bool resizable)
 ```
 
-*No description yet.*
+Sets the resizable.
+
+**Parameters**
+
+- `resizable`: Whether the option is enabled.
 
 ### `SetWindowMode`
 
@@ -138,7 +147,13 @@ void SetResizable(bool resizable)
 void SetWindowMode(int mode, int windowedW, int windowedH)
 ```
 
-*No description yet.*
+Sets the windowMode.
+
+**Parameters**
+
+- `mode`: Parameter value.
+- `windowedW`: Window instance.
+- `windowedH`: Window instance.
 
 ### `GetFramebufferSize`
 
@@ -146,4 +161,9 @@ void SetWindowMode(int mode, int windowedW, int windowedH)
 void GetFramebufferSize(int *w, int *h)
 ```
 
-*No description yet.*
+Returns the framebufferSize.
+
+**Parameters**
+
+- `w`: Width value.
+- `h`: Height value.

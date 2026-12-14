@@ -91,11 +91,27 @@ Constructor
 Vector2 operator+(const Vector2 &b) const
 ```
 
+Adds another vector to this vector.
+
+**Parameters**
+
+- `b`: Vector to add.
+
+**Returns:** Sum of the two vectors.
+
 ### `operator-`
 
 ```cpp
 Vector2 operator-(const Vector2 &b) const
 ```
+
+Subtracts another vector from this vector.
+
+**Parameters**
+
+- `b`: Vector to subtract.
+
+**Returns:** Difference of the two vectors.
 
 ### `operator*`
 
@@ -103,11 +119,27 @@ Vector2 operator-(const Vector2 &b) const
 Vector2 operator*(float s) const
 ```
 
+Multiplies this vector by a scalar.
+
+**Parameters**
+
+- `s`: Scalar multiplier.
+
+**Returns:** Scaled vector.
+
 ### `operator/`
 
 ```cpp
 Vector2 operator/(float s) const
 ```
+
+Divides this vector by a scalar.
+
+**Parameters**
+
+- `s`: Scalar divisor.
+
+**Returns:** Scaled vector.
 
 ### `operator-`
 
@@ -115,11 +147,23 @@ Vector2 operator/(float s) const
 Vector2 operator-() const
 ```
 
+Negates this vector.
+
+**Returns:** Negated vector.
+
 ### `operator+=`
 
 ```cpp
 Vector2& operator+=(const Vector2 &b)
 ```
+
+Adds another vector to this vector in place.
+
+**Parameters**
+
+- `b`: Vector to add.
+
+**Returns:** Reference to this vector.
 
 ### `operator-=`
 
@@ -127,11 +171,27 @@ Vector2& operator+=(const Vector2 &b)
 Vector2& operator-=(const Vector2 &b)
 ```
 
+Subtracts another vector from this vector in place.
+
+**Parameters**
+
+- `b`: Vector to subtract.
+
+**Returns:** Reference to this vector.
+
 ### `operator*=`
 
 ```cpp
 Vector2& operator*=(float s)
 ```
+
+Multiplies this vector by a scalar in place.
+
+**Parameters**
+
+- `s`: Scalar multiplier.
+
+**Returns:** Reference to this vector.
 
 ### `operator/=`
 
@@ -139,11 +199,27 @@ Vector2& operator*=(float s)
 Vector2& operator/=(float s)
 ```
 
+Divides this vector by a scalar in place.
+
+**Parameters**
+
+- `s`: Scalar divisor.
+
+**Returns:** Reference to this vector.
+
 ### `operator==`
 
 ```cpp
 bool operator==(const Vector2 &b) const
 ```
+
+Compares two vectors for equality.
+
+**Parameters**
+
+- `b`: Vector to compare against.
+
+**Returns:** True if both components are equal.
 
 ### `operator!=`
 
@@ -151,11 +227,27 @@ bool operator==(const Vector2 &b) const
 bool operator!=(const Vector2 &b) const
 ```
 
+Compares two vectors for inequality.
+
+**Parameters**
+
+- `b`: Vector to compare against.
+
+**Returns:** True if any component differs.
+
 ### `operator>`
 
 ```cpp
 bool operator>(const Vector2 &b) const
 ```
+
+Compares vector magnitude against another vector.
+
+**Parameters**
+
+- `b`: Vector to compare against.
+
+**Returns:** True if this vector has greater squared magnitude.
 
 ### `operator>=`
 
@@ -163,17 +255,41 @@ bool operator>(const Vector2 &b) const
 bool operator>=(const Vector2 &b) const
 ```
 
+Compares vector magnitude against another vector.
+
+**Parameters**
+
+- `b`: Vector to compare against.
+
+**Returns:** True if this vector has greater or equal squared magnitude.
+
 ### `operator<`
 
 ```cpp
 bool operator<(const Vector2 &b) const
 ```
 
+Compares vector magnitude against another vector.
+
+**Parameters**
+
+- `b`: Vector to compare against.
+
+**Returns:** True if this vector has smaller squared magnitude.
+
 ### `operator<=`
 
 ```cpp
 bool operator<=(const Vector2 &b) const
 ```
+
+Compares vector magnitude against another vector.
+
+**Parameters**
+
+- `b`: Vector to compare against.
+
+**Returns:** True if this vector has smaller or equal squared magnitude.
 
 ### `Add`
 
@@ -277,7 +393,7 @@ float MagnitudeSquared() const
 
 Squared magnitude (length) of this vector
 
-**Returns:** x² + y²
+**Returns:** x + y
 
 ### `Magnitude`
 
@@ -287,7 +403,7 @@ float Magnitude() const
 
 Magnitude (length) of this vector
 
-**Returns:** sqrt(x² + y²)
+**Returns:** sqrt(x + y)
 
 ### `Normalize`
 
@@ -429,7 +545,7 @@ Squared magnitude of a vector
 
 - `a`: Vector
 
-**Returns:** a.x² + a.y²
+**Returns:** a.x + a.y
 
 ### `Magnitude`
 
@@ -443,7 +559,7 @@ Magnitude (length) of a vector
 
 - `a`: Vector
 
-**Returns:** sqrt(a.x² + a.y²)
+**Returns:** sqrt(a.x + a.y)
 
 ### `Normalize`
 

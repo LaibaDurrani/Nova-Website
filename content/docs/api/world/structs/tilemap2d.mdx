@@ -1,6 +1,6 @@
 ---
 title: "Tilemap2D"
-description: "Tilemap2D in the Nova API."
+description: "Tilemap component for loading, rendering, and generating collision data for 2D tilemaps."
 ---
 
 
@@ -12,7 +12,9 @@ description: "Tilemap2D in the Nova API."
 | Constructor |
 |---|
 | [`Tilemap2D`](#tilemap2d)`(int tileW=16, int tileH=16)` |
-| [`~Tilemap2D`](#tilemap2d-1)`()` |
+| [`Tilemap2D`](#tilemap2d-1)`(const Tilemap2D &)=delete` |
+| [`Tilemap2D`](#tilemap2d-2)`(Tilemap2D &&) noexcept=default` |
+| [`~Tilemap2D`](#tilemap2d-3)`()` |
 
 ## Properties
 
@@ -30,6 +32,8 @@ description: "Tilemap2D in the Nova API."
 | `bool` | [`NeedsRebuild`](#needsrebuild)`() const`  |
 | `void` | [`MarkRebuildNeeded`](#markrebuildneeded)`()`  |
 | `void` | [`ClearRebuildFlag`](#clearrebuildflag)`()`  |
+| `Tilemap2D&` | [`operator=`](#operator)`(const Tilemap2D &)=delete`  |
+| `Tilemap2D&` | [`operator=`](#operator-1)`(Tilemap2D &&o) noexcept`  |
 | `void` | [`AddTileset`](#addtileset)`(const Texture *tileset, int firstgid=-1)`  |
 | `void` | [`AddTileset`](#addtileset-1)`(const Texture *tileset, const std::string &texturePath, int firstgid=-1)`  |
 | `void` | [`LoadTilemap`](#loadtilemap)`(const std::string &mapPath)`  |
@@ -50,6 +54,8 @@ description: "Tilemap2D in the Nova API."
 | `void` | [`SetSourceMapPath`](#setsourcemappath)`(const std::string &path)`  |
 | `const std::vector<TilesetSource2D>&` | [`GetTilesetSources`](#gettilesetsources)`() const`  |
 | `void` | [`AddTilesetSourceRecord`](#addtilesetsourcerecord)`(const std::string &texturePath, int firstgid)`  |
+| `void` | [`SetTileSize`](#settilesize)`(int tileW, int tileH)`  |
+| `void` | [`DestroyChildren`](#destroychildren)`(ECS *ecs)`  |
 | `void` | [`ReflectFields`](#reflectfields)`(Inspectables &visitor)`  |
 
 ## Constructor descriptions
@@ -60,11 +66,48 @@ description: "Tilemap2D in the Nova API."
 Tilemap2D(int tileW=16, int tileH=16)
 ```
 
+Construct a tilemap component.
+
+**Parameters**
+
+- `tileW`: Width of a single tile in pixels.
+- `tileH`: Height of a single tile in pixels.
+
+### `Tilemap2D`
+
+```cpp
+Tilemap2D(const Tilemap2D &)=delete
+```
+
+Executes the Tilemap2D operation.
+
+**Parameters**
+
+- `Tilemap2D`: Parameter value.
+
+**Returns:** Result value.
+
+### `Tilemap2D`
+
+```cpp
+Tilemap2D(Tilemap2D &&) noexcept=default
+```
+
+Executes the Tilemap2D operation.
+
+**Parameters**
+
+- `Tilemap2D`: Parameter value.
+
+**Returns:** Result value.
+
 ### `~Tilemap2D`
 
 ```cpp
 ~Tilemap2D()
 ```
+
+Destroy the tilemap component and clean up owned child entities.
 
 ## Method descriptions
 
@@ -74,7 +117,9 @@ Tilemap2D(int tileW=16, int tileH=16)
 bool NeedsRebuild() const
 ```
 
-*No description yet.*
+Check if the tilemap requires a rebuild.
+
+**Returns:** True if marked dirty, false otherwise.
 
 ### `MarkRebuildNeeded`
 
@@ -82,7 +127,7 @@ bool NeedsRebuild() const
 void MarkRebuildNeeded()
 ```
 
-*No description yet.*
+Flag the tilemap to be rebuilt.
 
 ### `ClearRebuildFlag`
 
@@ -90,7 +135,19 @@ void MarkRebuildNeeded()
 void ClearRebuildFlag()
 ```
 
-*No description yet.*
+Clear the dirty rebuild flag.
+
+### `operator=`
+
+```cpp
+Tilemap2D& operator=(const Tilemap2D &)=delete
+```
+
+### `operator=`
+
+```cpp
+Tilemap2D& operator=(Tilemap2D &&o) noexcept
+```
 
 ### `AddTileset`
 
@@ -98,7 +155,12 @@ void ClearRebuildFlag()
 void AddTileset(const Texture *tileset, int firstgid=-1)
 ```
 
-*No description yet.*
+Register a tileset texture and slice it into tile UV entries.
+
+**Parameters**
+
+- `tileset`: Pointer to the tileset texture.
+- `firstgid`: Starting global tile ID (-1 to auto-assign after existing tiles).
 
 ### `AddTileset`
 
@@ -106,7 +168,13 @@ void AddTileset(const Texture *tileset, int firstgid=-1)
 void AddTileset(const Texture *tileset, const std::string &texturePath, int firstgid=-1)
 ```
 
-*No description yet.*
+Register a tileset texture along with its asset path.
+
+**Parameters**
+
+- `tileset`: Pointer to the tileset texture.
+- `texturePath`: File path to the tileset texture.
+- `firstgid`: Starting global tile ID (-1 to auto-assign after existing tiles).
 
 ### `LoadTilemap`
 
@@ -114,7 +182,11 @@ void AddTileset(const Texture *tileset, const std::string &texturePath, int firs
 void LoadTilemap(const std::string &mapPath)
 ```
 
-*No description yet.*
+Load finite or infinite tilemap layer data from a JSON file.
+
+**Parameters**
+
+- `mapPath`: File path to the JSON tilemap.
 
 ### `GenerateCollisionData`
 
@@ -122,7 +194,12 @@ void LoadTilemap(const std::string &mapPath)
 void GenerateCollisionData(int layer, const std::vector< int > &tiles)
 ```
 
-*No description yet.*
+Merge contiguous collidable tiles on a layer into rectangular collision regions.
+
+**Parameters**
+
+- `layer`: Index of the tilemap layer to inspect.
+- `tiles`: List of zero-based tile indices treated as collidable.
 
 ### `GetMapWidth`
 
@@ -130,7 +207,9 @@ void GenerateCollisionData(int layer, const std::vector< int > &tiles)
 int GetMapWidth() const
 ```
 
-*No description yet.*
+Get map width in tiles.
+
+**Returns:** Map width in tiles.
 
 ### `GetMapHeight`
 
@@ -138,7 +217,9 @@ int GetMapWidth() const
 int GetMapHeight() const
 ```
 
-*No description yet.*
+Get map height in tiles.
+
+**Returns:** Map height in tiles.
 
 ### `GetTileWidth`
 
@@ -146,7 +227,9 @@ int GetMapHeight() const
 int GetTileWidth() const
 ```
 
-*No description yet.*
+Get single tile width in pixels.
+
+**Returns:** Tile width in pixels.
 
 ### `GetTileHeight`
 
@@ -154,7 +237,9 @@ int GetTileWidth() const
 int GetTileHeight() const
 ```
 
-*No description yet.*
+Get single tile height in pixels.
+
+**Returns:** Tile height in pixels.
 
 ### `GetPixelWidth`
 
@@ -162,7 +247,9 @@ int GetTileHeight() const
 int GetPixelWidth() const
 ```
 
-*No description yet.*
+Get total map width in pixels.
+
+**Returns:** Total width in pixels.
 
 ### `GetPixelHeight`
 
@@ -170,7 +257,9 @@ int GetPixelWidth() const
 int GetPixelHeight() const
 ```
 
-*No description yet.*
+Get total map height in pixels.
+
+**Returns:** Total height in pixels.
 
 ### `GetOffset`
 
@@ -178,7 +267,9 @@ int GetPixelHeight() const
 const Vector2& GetOffset() const
 ```
 
-*No description yet.*
+Get map origin offset in tile coordinates.
+
+**Returns:** Origin offset vector (non-zero for infinite maps).
 
 ### `GetTileset`
 
@@ -186,7 +277,9 @@ const Vector2& GetOffset() const
 const std::vector<Tile2D>& GetTileset() const
 ```
 
-*No description yet.*
+Get the lookup table of parsed tile entries.
+
+**Returns:** Const reference to the tile vector.
 
 ### `GetLayers`
 
@@ -194,7 +287,9 @@ const std::vector<Tile2D>& GetTileset() const
 const std::vector<TilemapLayer2D>& GetLayers() const
 ```
 
-*No description yet.*
+Get all loaded tilemap layers.
+
+**Returns:** Const reference to the layers vector.
 
 ### `GetCollisionRegions`
 
@@ -202,7 +297,9 @@ const std::vector<TilemapLayer2D>& GetLayers() const
 const std::vector<TilemapRegion2D>& GetCollisionRegions() const
 ```
 
-*No description yet.*
+Get generated rectangular collision regions.
+
+**Returns:** Const reference to the collision regions vector.
 
 ### `AddChildEntity`
 
@@ -210,7 +307,16 @@ const std::vector<TilemapRegion2D>& GetCollisionRegions() const
 void AddChildEntity(EntityID entity, TilemapChildType2D type, float dxLocal=0.0f, float dyLocal=0.0f, float offLocalX=0.0f, float offLocalY=0.0f)
 ```
 
-*No description yet.*
+Register a child entity owned by this tilemap.
+
+**Parameters**
+
+- `entity`: [`EntityID`](/docs/api/core/types) of the child entity.
+- `type`: Role of the child entity.
+- `dxLocal`: Local collider width (applicable to RectCollider).
+- `dyLocal`: Local collider height (applicable to RectCollider).
+- `offLocalX`: Local X offset from tilemap origin.
+- `offLocalY`: Local Y offset from tilemap origin.
 
 ### `GetChildEntities`
 
@@ -218,7 +324,9 @@ void AddChildEntity(EntityID entity, TilemapChildType2D type, float dxLocal=0.0f
 const std::vector<TilemapChildEntity2D>& GetChildEntities() const
 ```
 
-*No description yet.*
+Get all child entities owned by this tilemap.
+
+**Returns:** Const reference to the child entities vector.
 
 ### `GetSourceMapPath`
 
@@ -226,7 +334,9 @@ const std::vector<TilemapChildEntity2D>& GetChildEntities() const
 const std::string& GetSourceMapPath() const
 ```
 
-*No description yet.*
+Get the file path of the loaded source map.
+
+**Returns:** Source map file path.
 
 ### `SetSourceMapPath`
 
@@ -234,7 +344,11 @@ const std::string& GetSourceMapPath() const
 void SetSourceMapPath(const std::string &path)
 ```
 
-*No description yet.*
+Set the source map file path.
+
+**Parameters**
+
+- `path`: File path to the map JSON.
 
 ### `GetTilesetSources`
 
@@ -242,7 +356,9 @@ void SetSourceMapPath(const std::string &path)
 const std::vector<TilesetSource2D>& GetTilesetSources() const
 ```
 
-*No description yet.*
+Get recorded tileset source paths and starting GIDs.
+
+**Returns:** Const reference to the tileset sources vector.
 
 ### `AddTilesetSourceRecord`
 
@@ -250,7 +366,37 @@ const std::vector<TilesetSource2D>& GetTilesetSources() const
 void AddTilesetSourceRecord(const std::string &texturePath, int firstgid)
 ```
 
-*No description yet.*
+Record a tileset source path and firstgid without loading a texture.
+
+**Parameters**
+
+- `texturePath`: File path to the tileset texture.
+- `firstgid`: Starting global tile ID.
+
+### `SetTileSize`
+
+```cpp
+void SetTileSize(int tileW, int tileH)
+```
+
+Set the dimensions of a single tile in pixels.
+
+**Parameters**
+
+- `tileW`: Tile width in pixels (clamped to at least 1).
+- `tileH`: Tile height in pixels (clamped to at least 1).
+
+### `DestroyChildren`
+
+```cpp
+void DestroyChildren(ECS *ecs)
+```
+
+Delete all child entities owned by this tilemap from the [`ECS`](/docs/api/core/classes/ecs).
+
+**Parameters**
+
+- `ecs`: Pointer to the [`ECS`](/docs/api/core/classes/ecs) instance.
 
 ### `ReflectFields`
 

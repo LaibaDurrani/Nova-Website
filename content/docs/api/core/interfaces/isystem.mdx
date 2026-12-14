@@ -31,7 +31,11 @@ description: "Base interface for all systems with a set of entities."
 virtual void Update(float dt)=0
 ```
 
-*No description yet.*
+Updates the system.
+
+**Parameters**
+
+- `dt`: Time elapsed since the previous update in seconds.
 
 ### `OnEntityAdded`
 
@@ -39,7 +43,11 @@ virtual void Update(float dt)=0
 virtual void OnEntityAdded(EntityID e)=0
 ```
 
-*No description yet.*
+Handles an entity added to the system.
+
+**Parameters**
+
+- `e`: Entity that was added.
 
 ### `OnEntityRemoved`
 
@@ -47,7 +55,11 @@ virtual void OnEntityAdded(EntityID e)=0
 virtual void OnEntityRemoved(EntityID e)=0
 ```
 
-*No description yet.*
+Handles an entity removed from the system.
+
+**Parameters**
+
+- `e`: Entity that was removed.
 
 ### `OnAllEntitiesRemoved`
 
@@ -55,4 +67,4 @@ virtual void OnEntityRemoved(EntityID e)=0
 virtual void OnAllEntitiesRemoved()=0
 ```
 
-*No description yet.*
+Handles removal of all entities from the system.

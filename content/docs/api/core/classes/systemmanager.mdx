@@ -32,10 +32,13 @@ std::shared_ptr<T> RegisterSystem()
 
 Registers a new system.
 
+Registers a system type with the manager.
+
 **Template parameters**
 
 - `T`: System type (must derive from [`ISystem`](/docs/api/core/interfaces/isystem))
 - `Args`: Additional constructor argument types
+- `T`: System type to register.
 
 **Parameters**
 
@@ -84,11 +87,11 @@ Sets the component signature for a system.
 
 **Template parameters**
 
-- `T`: System type
+- `T`: System type.
 
 **Parameters**
 
-- `signature`: [`Signature`](/docs/api/core/types) bitset of components the system uses
+- `signature`: [`Signature`](/docs/api/core/types) bitset of components the system uses.
 
 ### `OnEntityDestroyed`
 
@@ -100,7 +103,7 @@ Notifies all systems that an entity has been destroyed.
 
 **Parameters**
 
-- `entity`: ID of destroyed entity
+- `entity`: ID of destroyed entity.
 
 ### `OnAllEntitesDestroyed`
 
@@ -120,5 +123,5 @@ Notifies all systems that an entity's signature has changed.
 
 **Parameters**
 
-- `entity`: Entity whose signature changed
-- `entitySignature`: New signature of the entity
+- `entity`: Entity whose signature changed.
+- `entitySignature`: New signature of the entity.

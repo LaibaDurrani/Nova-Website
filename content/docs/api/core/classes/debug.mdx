@@ -1,6 +1,6 @@
 ---
 title: "Debug"
-description: "Debug in the Nova API."
+description: "Provides static logging utilities and in-memory log storage."
 ---
 
 
@@ -27,7 +27,11 @@ description: "Debug in the Nova API."
 static void Log(const char *format,...)
 ```
 
-*No description yet.*
+Logs a formatted message at the default log level.
+
+**Parameters**
+
+- `format`: printf-style format string.
 
 ### `LogInfo`
 
@@ -35,7 +39,11 @@ static void Log(const char *format,...)
 static void LogInfo(const char *format,...)
 ```
 
-*No description yet.*
+Logs a formatted informational message.
+
+**Parameters**
+
+- `format`: printf-style format string.
 
 ### `LogWarn`
 
@@ -43,7 +51,11 @@ static void LogInfo(const char *format,...)
 static void LogWarn(const char *format,...)
 ```
 
-*No description yet.*
+Logs a formatted warning message.
+
+**Parameters**
+
+- `format`: printf-style format string.
 
 ### `LogError`
 
@@ -51,7 +63,11 @@ static void LogWarn(const char *format,...)
 static void LogError(const char *format,...)
 ```
 
-*No description yet.*
+Logs a formatted error message.
+
+**Parameters**
+
+- `format`: printf-style format string.
 
 ### `LogErrorAndExit`
 
@@ -59,7 +75,11 @@ static void LogError(const char *format,...)
 static void LogErrorAndExit(const char *format,...)
 ```
 
-*No description yet.*
+Logs a formatted error message and terminates the process.
+
+**Parameters**
+
+- `format`: printf-style format string.
 
 ### `GetEntries`
 
@@ -67,7 +87,9 @@ static void LogErrorAndExit(const char *format,...)
 static const std::vector<LogEntry>& GetEntries()
 ```
 
-*No description yet.*
+Returns the stored log entries.
+
+**Returns:** Const reference to the log entry collection.
 
 ### `Clear`
 
@@ -75,4 +97,4 @@ static const std::vector<LogEntry>& GetEntries()
 static void Clear()
 ```
 
-*No description yet.*
+Clears all stored log entries.

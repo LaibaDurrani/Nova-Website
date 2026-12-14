@@ -1,6 +1,6 @@
 ---
 title: "ThreadPool"
-description: "ThreadPool in the Nova API."
+description: "Executes work items in parallel across a pool of worker threads."
 ---
 
 
@@ -29,11 +29,19 @@ description: "ThreadPool in the Nova API."
 explicit ThreadPool(size_t numThreads=0)
 ```
 
+Constructs a thread pool with the requested number of worker threads.
+
+**Parameters**
+
+- `numThreads`: Number of worker threads to create, or 0 to auto-select.
+
 ### `~ThreadPool`
 
 ```cpp
 ~ThreadPool()
 ```
+
+Stops all worker threads and waits for them to exit.
 
 ## Method descriptions
 
@@ -43,7 +51,9 @@ explicit ThreadPool(size_t numThreads=0)
 size_t GetThreadCount() const
 ```
 
-*No description yet.*
+Returns the number of worker threads in the pool.
+
+**Returns:** Worker thread count.
 
 ### `ParallelFor`
 
@@ -51,4 +61,9 @@ size_t GetThreadCount() const
 void ParallelFor(size_t itemCount, const std::function< void(size_t workerIdx, size_t start, size_t end)> &fn)
 ```
 
-*No description yet.*
+Executes a function over a range of items in parallel.
+
+**Parameters**
+
+- `itemCount`: Total number of items to process.
+- `fn`: Callback invoked with the worker index, start index, and end index.

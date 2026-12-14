@@ -1,14 +1,12 @@
 ---
 title: "ISparseSet"
-description: "ISparseSet in the Nova API."
+description: "Interface for type-erased component storage."
 ---
 
 
 **Module:** Core  
 **Header:** `#include <Core/ECS/SparseSet.h>`  
 **Inherited by:** [`SparseSet< T >`](/docs/api/core/classes/sparseset)
-
-Interface for type erased component storage Allows polymorphic handling of different component types
 
 ## Constructors
 
@@ -20,10 +18,10 @@ Interface for type erased component storage Allows polymorphic handling of diffe
 
 | Returns | Method |
 |---|---|
+| `bool` | [`HasData`](#hasdata)`(EntityID e)=0` *pure virtual* |
 | `void` | [`OnEntityDestroyed`](#onentitydestroyed)`(EntityID e)=0` *pure virtual* |
 | `void` | [`OnAllEntitiesDestroyed`](#onallentitiesdestroyed)`()=0` *pure virtual* |
 | `std::function<void()>` | [`Backup`](#backup)`(EntityID e)=0` *pure virtual* |
-| `bool` | [`Contains`](#contains)`(EntityID e)=0` *pure virtual* |
 | `std::function<void(EntityID)>` | [`BackupTemplate`](#backuptemplate)`(EntityID e)=0` *pure virtual* |
 
 ## Constructor descriptions
@@ -34,7 +32,23 @@ Interface for type erased component storage Allows polymorphic handling of diffe
 virtual ~ISparseSet()=default
 ```
 
+Destroys the sparse set interface.
+
 ## Method descriptions
+
+### `HasData`
+
+```cpp
+virtual bool HasData(EntityID e)=0
+```
+
+Checks if entity has this component type
+
+**Parameters**
+
+- `e`: Target entity
+
+**Returns:** True if component exists
 
 ### `OnEntityDestroyed`
 
@@ -42,7 +56,11 @@ virtual ~ISparseSet()=default
 virtual void OnEntityDestroyed(EntityID e)=0
 ```
 
-*No description yet.*
+Removes component data for a destroyed entity.
+
+**Parameters**
+
+- `e`: Entity identifier.
 
 ### `OnAllEntitiesDestroyed`
 
@@ -50,7 +68,7 @@ virtual void OnEntityDestroyed(EntityID e)=0
 virtual void OnAllEntitiesDestroyed()=0
 ```
 
-*No description yet.*
+Removes all stored component data.
 
 ### `Backup`
 
@@ -58,15 +76,13 @@ virtual void OnAllEntitiesDestroyed()=0
 virtual std::function<void()> Backup(EntityID e)=0
 ```
 
-*No description yet.*
+Creates a restore callback for an entity's component state.
 
-### `Contains`
+**Parameters**
 
-```cpp
-virtual bool Contains(EntityID e)=0
-```
+- `e`: Entity identifier.
 
-*No description yet.*
+**Returns:** Callback that restores the component state.
 
 ### `BackupTemplate`
 
@@ -74,4 +90,10 @@ virtual bool Contains(EntityID e)=0
 virtual std::function<void(EntityID)> BackupTemplate(EntityID e)=0
 ```
 
-*No description yet.*
+Creates a factory callback that copies an entity's component to another entity.
+
+**Parameters**
+
+- `e`: Source entity identifier.
+
+**Returns:** Callback that applies the copied component to a target entity.

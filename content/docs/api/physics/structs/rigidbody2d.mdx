@@ -1,6 +1,6 @@
 ---
 title: "RigidBody2D"
-description: "RigidBody2D in the Nova API."
+description: "Represents a 2D rigid body component backed by Box2D."
 ---
 
 
@@ -95,20 +95,20 @@ description: "RigidBody2D in the Nova API."
 RigidBody2D(const Vector2 &centerOffset, float r, RigidBodyType2D type=RigidBodyType2D::Dynamic, bool isSensor=false, float density=1.0f, float restitution=0.2f, float friction=0.5f, bool lockRotation=false, float linearDamping=0.0f, float angularDamping=0.0f)
 ```
 
-Creates a circular physics body.
+Creates a circular 2D physics body.
 
 **Parameters**
 
-- `centerOffset`: Shifting offset from the entity's position, in pixels
-- `r`: The full radius of the circle, in pixels
-- `type`: Static, Dynamic or Kinematic simulation mode
-- `isSensor`: If true, objects pass right through it but still trigger collision events
-- `density`: Mass per unit volume in kilograms per meter squared (volume = area in 2D)
-- `restitution`: How bouncy the body is, from 0 to 1
-- `friction`: How slippery the surface is, from 0 to 1
-- `lockRotation`: If true, prevents forces from making the body rotate
-- `linearDamping`: Damping applied to linear velocity, reduces speed over time
-- `angularDamping`: Damping applied to angular velocity, reduces rotation over time
+- `centerOffset`: Shifting offset from the entity's position in pixels.
+- `r`: Full radius of the circle in pixels.
+- `type`: Static, Dynamic, or Kinematic simulation mode.
+- `isSensor`: If true, objects pass through without collision resolution while still triggering events.
+- `density`: Mass per unit area in kilograms per meter squared.
+- `restitution`: Bounciness coefficient clamped between 0 and 1.
+- `friction`: Surface friction coefficient clamped between 0 and 1.
+- `lockRotation`: If true, prevents forces from rotating the body.
+- `linearDamping`: Damping applied to reduce linear velocity over time.
+- `angularDamping`: Damping applied to reduce angular velocity over time.
 
 ### `RigidBody2D`
 
@@ -116,21 +116,21 @@ Creates a circular physics body.
 RigidBody2D(const Vector2 &centerOffset, float w, float h, RigidBodyType2D type=RigidBodyType2D::Dynamic, bool isSensor=false, float density=1.0f, float restitution=0.2f, float friction=0.5f, bool lockRotation=false, float linearDamping=0.0f, float angularDamping=0.0f)
 ```
 
-Creates a box-shaped physics body.
+Creates a box-shaped 2D physics body.
 
 **Parameters**
 
-- `centerOffset`: Shifting offset from the entity's position, in pixels
-- `w`: The total width of the box, in pixels
-- `h`: The total height of the box, in pixels
-- `type`: Static, Dynamic or Kinematic simulation mode
-- `isSensor`: If true, objects pass right through it but still trigger collision events
-- `density`: Mass per unit volume in kilograms per meter squared (volume = area in 2D)
-- `restitution`: How bouncy the body is, from 0 to 1
-- `friction`: How slippery the surface is, from 0 to 1
-- `lockRotation`: If true, prevents forces from making the body rotate
-- `linearDamping`: Damping applied to linear velocity, reduces speed over time
-- `angularDamping`: Damping applied to angular velocity, reduces rotation over time
+- `centerOffset`: Shifting offset from the entity's position in pixels.
+- `w`: Total width of the box in pixels.
+- `h`: Total height of the box in pixels.
+- `type`: Static, Dynamic, or Kinematic simulation mode.
+- `isSensor`: If true, objects pass through without collision resolution while still triggering events.
+- `density`: Mass per unit area in kilograms per meter squared.
+- `restitution`: Bounciness coefficient clamped between 0 and 1.
+- `friction`: Surface friction coefficient clamped between 0 and 1.
+- `lockRotation`: If true, prevents forces from rotating the body.
+- `linearDamping`: Damping applied to reduce linear velocity over time.
+- `angularDamping`: Damping applied to reduce angular velocity over time.
 
 ## Method descriptions
 
@@ -140,9 +140,9 @@ Creates a box-shaped physics body.
 Shape2D GetShape() const
 ```
 
-Gets the basic geometric classification type assigned to this body.
+Gets the geometric shape type assigned to this body.
 
-**Returns:** [`Shape2D`](/docs/api/core/enums/shape2d) metadata flag
+**Returns:** [`Shape2D`](/docs/api/core/enums/shape2d) classification flag.
 
 ### `GetRadius`
 
@@ -150,9 +150,9 @@ Gets the basic geometric classification type assigned to this body.
 float GetRadius() const
 ```
 
-Gets the stored radius.
+Gets the stored circle radius.
 
-**Returns:** Radius size in pixels
+**Returns:** Radius in pixels, or 0.0f if the shape is not a circle.
 
 ### `SetRadius`
 
@@ -160,12 +160,12 @@ Gets the stored radius.
 void SetRadius(float radius, float currentScale=1.0f)
 ```
 
-Updates the radius dynamically.
+Updates the circle radius dynamically.
 
 **Parameters**
 
-- `radius`: New radius in pixels
-- `currentScale`: Optional uniform scale multiplier
+- `radius`: New radius in pixels.
+- `currentScale`: Optional uniform scale multiplier.
 
 ### `GetHalfWidth`
 
@@ -173,9 +173,9 @@ Updates the radius dynamically.
 float GetHalfWidth() const
 ```
 
-Gets half width span.
+Gets the stored box half-width.
 
-**Returns:** Stored half width in pixels
+**Returns:** Half-width in pixels, or 0.0f if the shape is not a box.
 
 ### `GetFullWidth`
 
@@ -183,9 +183,9 @@ Gets half width span.
 float GetFullWidth() const
 ```
 
-Gets full width span.
+Gets the full box width.
 
-**Returns:** Width of the body in pixels
+**Returns:** Full width in pixels, or 0.0f if the shape is not a box.
 
 ### `GetHalfHeight`
 
@@ -193,9 +193,9 @@ Gets full width span.
 float GetHalfHeight() const
 ```
 
-Gets half height span.
+Gets the stored box half-height.
 
-**Returns:** Stored half height in pixels
+**Returns:** Half-height in pixels, or 0.0f if the shape is not a box.
 
 ### `GetFullHeight`
 
@@ -203,9 +203,9 @@ Gets half height span.
 float GetFullHeight() const
 ```
 
-Gets full height span.
+Gets the full box height.
 
-**Returns:** Height of the body in pixels
+**Returns:** Full height in pixels, or 0.0f if the shape is not a box.
 
 ### `SetDimensions`
 
@@ -217,9 +217,9 @@ Updates the rectangle dimensions dynamically.
 
 **Parameters**
 
-- `w`: New width in pixels
-- `h`: New height in pixels
-- `currentScale`: Optional per-axis scale multiplier
+- `w`: New total width in pixels.
+- `h`: New total height in pixels.
+- `currentScale`: Optional per-axis scale multiplier.
 
 ### `GetBodyType`
 
@@ -229,17 +229,19 @@ RigidBodyType2D GetBodyType() const
 
 Gets the body's simulation type.
 
+**Returns:** Current [`RigidBodyType2D`](/docs/api/physics/enums/rigidbodytype2d) mode.
+
 ### `SetBodyType`
 
 ```cpp
 void SetBodyType(RigidBodyType2D type)
 ```
 
-Changes the body's simulation type (also updates a live Box2D body).
+Changes the body's simulation type and updates the live Box2D body if present.
 
 **Parameters**
 
-- `type`: Static, Dynamic or Kinematic
+- `type`: New simulation mode (Static, Dynamic, or Kinematic).
 
 ### `IsStatic`
 
@@ -247,7 +249,9 @@ Changes the body's simulation type (also updates a live Box2D body).
 bool IsStatic() const
 ```
 
-Convenience query, true when the body type is Static.
+Checks whether the body type is Static.
+
+**Returns:** True if Static, false otherwise.
 
 ### `IsDynamic`
 
@@ -255,7 +259,9 @@ Convenience query, true when the body type is Static.
 bool IsDynamic() const
 ```
 
-Convenience query, true when the body type is Dynamic.
+Checks whether the body type is Dynamic.
+
+**Returns:** True if Dynamic, false otherwise.
 
 ### `IsKinematic`
 
@@ -263,7 +269,9 @@ Convenience query, true when the body type is Dynamic.
 bool IsKinematic() const
 ```
 
-Convenience query, true when the body type is Kinematic.
+Checks whether the body type is Kinematic.
+
+**Returns:** True if Kinematic, false otherwise.
 
 ### `GetCollisionLayerRaw`
 
@@ -273,6 +281,8 @@ uint8_t GetCollisionLayerRaw() const
 
 Gets the complete collision layer bitset.
 
+**Returns:** Raw 8-bit collision layer bitmask.
+
 ### `GetCollisionMaskRaw`
 
 ```cpp
@@ -280,6 +290,8 @@ uint8_t GetCollisionMaskRaw() const
 ```
 
 Gets the complete collision mask bitset.
+
+**Returns:** Raw 8-bit collision filter bitmask.
 
 ### `SetCollisionLayerRaw`
 
@@ -291,7 +303,7 @@ Overwrites the entire collision layer bitset.
 
 **Parameters**
 
-- `rawLayer`: Byte configuration setting layer flags
+- `rawLayer`: Byte value representing the new layer flags.
 
 ### `SetCollisionMaskRaw`
 
@@ -303,7 +315,7 @@ Overwrites the entire collision mask bitset.
 
 **Parameters**
 
-- `rawMask`: Byte configuration setting mask flags
+- `rawMask`: Byte value representing the new mask flags.
 
 ### `SetCollisionLayer`
 
@@ -311,12 +323,12 @@ Overwrites the entire collision mask bitset.
 void SetCollisionLayer(uint8_t index, bool value)
 ```
 
-Assigns a single bit state flag into collision layer.
+Sets or clears a single bit in the collision layer.
 
 **Parameters**
 
-- `index`: Targeted specific bit index coordinate (0 to 7)
-- `value`: True turns the tracking bit active, false sets the flag clear
+- `index`: Bit index to modify (0 to 7).
+- `value`: True to enable the layer bit, false to clear it.
 
 ### `SetCollisionMask`
 
@@ -324,12 +336,12 @@ Assigns a single bit state flag into collision layer.
 void SetCollisionMask(uint8_t index, bool value)
 ```
 
-Assigns a single bit state flag into collision mask.
+Sets or clears a single bit in the collision mask.
 
 **Parameters**
 
-- `index`: Targeted specific bit index coordinate (0 to 7)
-- `value`: True turns the tracking bit active, false sets the flag clear
+- `index`: Bit index to modify (0 to 7).
+- `value`: True to enable the mask bit, false to clear it.
 
 ### `GetCollisionLayer`
 
@@ -337,11 +349,13 @@ Assigns a single bit state flag into collision mask.
 bool GetCollisionLayer(uint8_t index) const
 ```
 
-Reads a designated bit state value from the collision layer.
+Reads the state of a specific bit from the collision layer.
 
 **Parameters**
 
-- `index`: Targeted specific bit index channel checking (0 to 7)
+- `index`: Bit index to query (0 to 7).
+
+**Returns:** True if the bit is set and within bounds, false otherwise.
 
 ### `GetCollisionMask`
 
@@ -349,11 +363,13 @@ Reads a designated bit state value from the collision layer.
 bool GetCollisionMask(uint8_t index) const
 ```
 
-Reads a designated bit state value from the collision mask.
+Reads the state of a specific bit from the collision mask.
 
 **Parameters**
 
-- `index`: Targeted specific bit index channel checking (0 to 7)
+- `index`: Bit index to query (0 to 7).
+
+**Returns:** True if the bit is set and within bounds, false otherwise.
 
 ### `IsSensor`
 
@@ -361,7 +377,9 @@ Reads a designated bit state value from the collision mask.
 bool IsSensor() const
 ```
 
-Returns whether this body bypasses collision resolution or not.
+Checks whether this body acts as a trigger sensor without collision resolution.
+
+**Returns:** True if the body is a sensor, false otherwise.
 
 ### `SetSensor`
 
@@ -369,15 +387,11 @@ Returns whether this body bypasses collision resolution or not.
 void SetSensor(bool isSensor)
 ```
 
-Toggles whether the body should resolve collisions or act as a sensor.
-
-<Callout type="info">
-The change takes effect when the body is recreated (typically on next system update)
-</Callout>
+Toggles whether the body resolves physical collisions or acts as a sensor.
 
 **Parameters**
 
-- `isSensor`: True makes it a sensor, false enables collision resolution
+- `isSensor`: True to make it a sensor, false to enable physical collision resolution.
 
 ### `ApplyGravity`
 
@@ -385,7 +399,9 @@ The change takes effect when the body is recreated (typically on next system upd
 bool ApplyGravity() const
 ```
 
-Returns whether the world gravity pulls on this body.
+Checks whether world gravity affects this body.
+
+**Returns:** True if gravity is applied, false otherwise.
 
 ### `SetApplyGravity`
 
@@ -393,15 +409,11 @@ Returns whether the world gravity pulls on this body.
 void SetApplyGravity(bool apply)
 ```
 
-Toggles whether the world gravity pulls on this body.
-
-<Callout type="info">
-Only affects gravity. Collisions, forces and velocity still move the body
-</Callout>
+Toggles whether world gravity affects this body.
 
 **Parameters**
 
-- `apply`: True lets gravity act on the body, false makes it ignore gravity
+- `apply`: True to enable gravity on the body, false to ignore gravity.
 
 ### `LockRotation`
 
@@ -409,7 +421,9 @@ Only affects gravity. Collisions, forces and velocity still move the body
 bool LockRotation() const
 ```
 
-Returns whether the body has locked rotation or not.
+Checks whether rotation is locked for this body.
+
+**Returns:** True if rotation is fixed, false otherwise.
 
 ### `SetLockRotation`
 
@@ -417,11 +431,11 @@ Returns whether the body has locked rotation or not.
 void SetLockRotation(bool lock)
 ```
 
-Toggles whether this body is allowed to rotate or not.
+Toggles whether this body is prevented from rotating.
 
 **Parameters**
 
-- `lock`: True locks the body rotation, false enables it
+- `lock`: True to lock rotation, false to allow rotation.
 
 ### `GetDensity`
 
@@ -429,7 +443,9 @@ Toggles whether this body is allowed to rotate or not.
 float GetDensity() const
 ```
 
-Gets the body's mass per unit volume.
+Gets the body's mass per unit area.
+
+**Returns:** Density value in kilograms per meter squared.
 
 ### `SetDensity`
 
@@ -437,11 +453,11 @@ Gets the body's mass per unit volume.
 void SetDensity(float density)
 ```
 
-Adjusts the body's density component.
+Sets the body's density and updates mass data.
 
 **Parameters**
 
-- `density`: Positive scalar density value
+- `density`: Non-negative density value.
 
 ### `GetRestitution`
 
@@ -449,7 +465,9 @@ Adjusts the body's density component.
 float GetRestitution() const
 ```
 
-Gets the bounciness coefficient.
+Gets the body's bounciness coefficient.
+
+**Returns:** Restitution value between 0.0f and 1.0f.
 
 ### `SetRestitution`
 
@@ -457,11 +475,11 @@ Gets the bounciness coefficient.
 void SetRestitution(float restitution)
 ```
 
-Adjusts the body's bounciness coefficient.
+Sets the body's bounciness coefficient.
 
 **Parameters**
 
-- `restitution`: Coefficient clamped between 0.0f and 1.0f
+- `restitution`: Restitution coefficient clamped between 0.0f and 1.0f.
 
 ### `GetFriction`
 
@@ -471,17 +489,19 @@ float GetFriction() const
 
 Gets the surface friction coefficient.
 
+**Returns:** Friction value between 0.0f and 1.0f.
+
 ### `SetFriction`
 
 ```cpp
 void SetFriction(float friction)
 ```
 
-Adjusts the surface friction coefficient.
+Sets the surface friction coefficient.
 
 **Parameters**
 
-- `friction`: Coefficient clamped between 0.0f and 1.0f
+- `friction`: Friction coefficient clamped between 0.0f and 1.0f.
 
 ### `GetLinearDamping`
 
@@ -491,7 +511,7 @@ float GetLinearDamping() const
 
 Gets the linear damping coefficient.
 
-**Returns:** Damping value that reduces linear velocity over time
+**Returns:** Linear damping value.
 
 ### `SetLinearDamping`
 
@@ -499,11 +519,11 @@ Gets the linear damping coefficient.
 void SetLinearDamping(float damping)
 ```
 
-Adjusts the linear damping coefficient.
+Sets the linear damping coefficient.
 
 **Parameters**
 
-- `damping`: Non-negative damping value, reduces linear velocity over time
+- `damping`: Non-negative damping value that reduces linear velocity over time.
 
 ### `GetAngularDamping`
 
@@ -513,7 +533,7 @@ float GetAngularDamping() const
 
 Gets the angular damping coefficient.
 
-**Returns:** Damping value that reduces angular velocity over time
+**Returns:** Angular damping value.
 
 ### `SetAngularDamping`
 
@@ -521,11 +541,11 @@ Gets the angular damping coefficient.
 void SetAngularDamping(float damping)
 ```
 
-Adjusts the angular damping coefficient.
+Sets the angular damping coefficient.
 
 **Parameters**
 
-- `damping`: Non-negative damping value, reduces angular velocity over time
+- `damping`: Non-negative damping value that reduces angular velocity over time.
 
 ### `MoveAndSlide`
 
@@ -535,11 +555,9 @@ void MoveAndSlide(const Vector2 &velocity)
 
 Requests a kinematic move for the next physics step (Kinematic bodies only).
 
-The physics system sweeps the body through the world, slides it along walls and floors, and updates the transform. Call once per frame
-
 **Parameters**
 
-- `velocity`: Desired velocity in pixels per second
+- `velocity`: Desired velocity in pixels per second.
 
 ### `GetSlideVelocity`
 
@@ -547,7 +565,9 @@ The physics system sweeps the body through the world, slides it along walls and 
 Vector2 GetSlideVelocity() const
 ```
 
-Velocity of the last MoveAndSlide after collision clipping (zero into floors and walls, unchanged along them).
+Gets the resulting velocity from the last MoveAndSlide after collision clipping.
+
+**Returns:** Clipped slide velocity in pixels per second.
 
 ### `IsOnFloor`
 
@@ -555,7 +575,9 @@ Velocity of the last MoveAndSlide after collision clipping (zero into floors and
 bool IsOnFloor() const
 ```
 
-Returns if body is in contact with floor.
+Checks whether the body is in contact with a floor surface.
+
+**Returns:** True if the collision normal points upward (normal.y &lt; -0.5f), false otherwise.
 
 ### `IsOnCeiling`
 
@@ -563,7 +585,9 @@ Returns if body is in contact with floor.
 bool IsOnCeiling() const
 ```
 
-Returns if body is in contact with ceiling.
+Checks whether the body is in contact with a ceiling surface.
+
+**Returns:** True if the collision normal points downward (normal.y &gt; 0.5f), false otherwise.
 
 ### `IsOnLeftWall`
 
@@ -571,7 +595,9 @@ Returns if body is in contact with ceiling.
 bool IsOnLeftWall() const
 ```
 
-Returns if body is in contact with wall on the left.
+Checks whether the body is in contact with a wall on its left.
+
+**Returns:** True if the collision normal points right (normal.x &gt; 0.5f), false otherwise.
 
 ### `IsOnRightWall`
 
@@ -579,7 +605,9 @@ Returns if body is in contact with wall on the left.
 bool IsOnRightWall() const
 ```
 
-Returns if body is in contact with wall on the right.
+Checks whether the body is in contact with a wall on its right.
+
+**Returns:** True if the collision normal points left (normal.x &lt; -0.5f), false otherwise.
 
 ### `IsValid`
 
@@ -587,7 +615,9 @@ Returns if body is in contact with wall on the right.
 bool IsValid() const
 ```
 
-Returns whether this body is in a valid state or not.
+Checks whether the underlying Box2D body handle is valid.
+
+**Returns:** True if the Box2D body ID is non-null, false otherwise.
 
 ### `ApplyForce`
 
@@ -595,11 +625,11 @@ Returns whether this body is in a valid state or not.
 void ApplyForce(const Vector2 &f) const
 ```
 
-Applies a constant linear continuous force.
+Applies a continuous linear force to the center of mass.
 
 **Parameters**
 
-- `f`: Force vector in pixel dimensions
+- `f`: Force vector in pixel units.
 
 ### `ApplyTorque`
 
@@ -607,11 +637,11 @@ Applies a constant linear continuous force.
 void ApplyTorque(float torque) const
 ```
 
-Applies a constant angular continuous torque.
+Applies a continuous angular torque to the body.
 
 **Parameters**
 
-- `torque`: Torque value in pixel dimensions
+- `torque`: Torque scalar value.
 
 ### `ApplyImpulse`
 
@@ -619,11 +649,11 @@ Applies a constant angular continuous torque.
 void ApplyImpulse(const Vector2 &impulse) const
 ```
 
-Applies an instantaneous sudden impulse.
+Applies an instantaneous linear impulse to the center of mass.
 
 **Parameters**
 
-- `impulse`: Impact vector in pixel dimensions
+- `impulse`: Impulse vector in pixel units.
 
 ### `GetLinearVelocity`
 
@@ -633,7 +663,7 @@ Vector2 GetLinearVelocity() const
 
 Gets the body's current linear velocity.
 
-**Returns:** Linear velocity in pixels per second
+**Returns:** Linear velocity in pixels per second, or `Vector2::ZERO` if invalid.
 
 ### `SetLinearVelocity`
 
@@ -641,11 +671,11 @@ Gets the body's current linear velocity.
 void SetLinearVelocity(const Vector2 &v) const
 ```
 
-Sets the body's current linear velocity.
+Sets the body's linear velocity.
 
 **Parameters**
 
-- `v`: Target velocity in pixels per second
+- `v`: Target linear velocity in pixels per second.
 
 ### `GetAngularVelocity`
 
@@ -655,7 +685,7 @@ float GetAngularVelocity() const
 
 Gets the body's current angular velocity.
 
-**Returns:** Angular velocity in radians per second
+**Returns:** Angular velocity in radians per second, or 0.0f if invalid.
 
 ### `SetAngularVelocity`
 
@@ -663,11 +693,11 @@ Gets the body's current angular velocity.
 void SetAngularVelocity(float radPerSec) const
 ```
 
-Sets the body's current angular velocity.
+Sets the body's angular velocity.
 
 **Parameters**
 
-- `radPerSec`: Target velocity in radians per second
+- `radPerSec`: Target angular velocity in radians per second.
 
 ### `ReflectFields`
 

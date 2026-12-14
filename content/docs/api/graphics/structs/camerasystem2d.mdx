@@ -1,6 +1,6 @@
 ---
 title: "CameraSystem2D"
-description: "CameraSystem2D in the Nova API."
+description: "Updates active 2D camera projection and viewport state."
 ---
 
 
@@ -31,6 +31,10 @@ description: "CameraSystem2D in the Nova API."
 CameraSystem2D()
 ```
 
+Executes the CameraSystem2D operation.
+
+**Returns:** Result value.
+
 ## Method descriptions
 
 ### `Update`
@@ -39,7 +43,11 @@ CameraSystem2D()
 void Update(float dt=0.0f) override
 ```
 
-*No description yet.*
+Updates the object state.
+
+**Parameters**
+
+- `dt`: Time elapsed since the last update in seconds.
 
 ### `OnEntityAdded`
 
@@ -47,7 +55,11 @@ void Update(float dt=0.0f) override
 void OnEntityAdded(EntityID e) override
 ```
 
-*No description yet.*
+Handles an entity added to the system.
+
+**Parameters**
+
+- `e`: Entity that was added.
 
 ### `OnEntityRemoved`
 
@@ -55,7 +67,11 @@ void OnEntityAdded(EntityID e) override
 void OnEntityRemoved(EntityID e) override
 ```
 
-*No description yet.*
+Handles an entity removed from the system.
+
+**Parameters**
+
+- `e`: Entity that was removed.
 
 ### `OnAllEntitiesRemoved`
 
@@ -63,4 +79,4 @@ void OnEntityRemoved(EntityID e) override
 void OnAllEntitiesRemoved() override
 ```
 
-*No description yet.*
+Handles removal of all entities from the system.

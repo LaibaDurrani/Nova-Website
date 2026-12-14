@@ -1,6 +1,6 @@
 ---
 title: "SparseSet"
-description: "SparseSet in the Nova API."
+description: "Sparse set container for ECS components."
 ---
 
 
@@ -8,32 +8,21 @@ description: "SparseSet in the Nova API."
 **Header:** `#include <Core/ECS/SparseSet.h>`  
 **Inherits:** [`ISparseSet`](/docs/api/core/interfaces/isparseset)
 
-Sparse set container for [`ECS`](/docs/api/core/classes/ecs) components Provides O(1) access, addition, and removal
-
 ## Methods
 
 | Returns | Method |
 |---|---|
-| `bool` | [`Contains`](#contains)`(EntityID e) override` *virtual* |
 | `void` | [`Init`](#init)`()`  |
-| `std::function<void()>` | [`Backup`](#backup)`(EntityID e) override` *virtual* |
-| `std::function<void(EntityID)>` | [`BackupTemplate`](#backuptemplate)`(EntityID e) override` *virtual* |
 | `void` | [`AddData`](#adddata)`(EntityID e, T component)`  |
-| `bool` | [`HasData`](#hasdata)`(EntityID e)`  |
+| `bool` | [`HasData`](#hasdata)`(EntityID e)` *virtual* |
 | `T*` | [`GetData`](#getdata)`(EntityID e)`  |
 | `void` | [`RemoveData`](#removedata)`(EntityID e)`  |
 | `void` | [`OnAllEntitiesDestroyed`](#onallentitiesdestroyed)`() override` *virtual* |
 | `void` | [`OnEntityDestroyed`](#onentitydestroyed)`(EntityID e) override` *virtual* |
+| `std::function<void()>` | [`Backup`](#backup)`(EntityID e) override` *virtual* |
+| `std::function<void(EntityID)>` | [`BackupTemplate`](#backuptemplate)`(EntityID e) override` *virtual* |
 
 ## Method descriptions
-
-### `Contains`
-
-```cpp
-bool Contains(EntityID e) override
-```
-
-Reserves memory for components Call once after creation
 
 ### `Init`
 
@@ -41,23 +30,7 @@ Reserves memory for components Call once after creation
 void Init()
 ```
 
-*No description yet.*
-
-### `Backup`
-
-```cpp
-std::function<void()> Backup(EntityID e) override
-```
-
-*No description yet.*
-
-### `BackupTemplate`
-
-```cpp
-std::function<void(EntityID)> BackupTemplate(EntityID e) override
-```
-
-*No description yet.*
+Reserves initial storage for component data.
 
 ### `AddData`
 
@@ -65,26 +38,26 @@ std::function<void(EntityID)> BackupTemplate(EntityID e) override
 void AddData(EntityID e, T component)
 ```
 
-Adds or updates a component for an entity
+Adds or updates a component for an entity.
 
 **Parameters**
 
-- `e`: Target entity
-- `component`: Component data to store
+- `e`: Target entity.
+- `component`: Component data to store.
 
 ### `HasData`
 
 ```cpp
-bool HasData(EntityID e)
+virtual bool HasData(EntityID e)
 ```
 
-Checks if entity has this component type
+Checks if entity has this component type.
 
 **Parameters**
 
-- `e`: Target entity
+- `e`: Target entity.
 
-**Returns:** True if component exists
+**Returns:** True if component exists.
 
 ### `GetData`
 
@@ -92,13 +65,13 @@ Checks if entity has this component type
 T* GetData(EntityID e)
 ```
 
-Gets pointer to entity's component
+Gets pointer to entity's component.
 
 **Parameters**
 
-- `e`: Target entity
+- `e`: Target entity.
 
-**Returns:** Pointer to component, nullptr if not found
+**Returns:** Pointer to component, nullptr if not found.
 
 ### `RemoveData`
 
@@ -106,11 +79,11 @@ Gets pointer to entity's component
 void RemoveData(EntityID e)
 ```
 
-Removes component from entity Uses swap and pop for O(1) removal
+Removes component from entity. Uses swap and pop for O(1) removal.
 
 **Parameters**
 
-- `e`: Target entity
+- `e`: Target entity.
 
 ### `OnAllEntitiesDestroyed`
 
@@ -118,7 +91,7 @@ Removes component from entity Uses swap and pop for O(1) removal
 void OnAllEntitiesDestroyed() override
 ```
 
-Removes all components Called when all entities are destroyed
+Removes all components. Called when all entities are destroyed.
 
 ### `OnEntityDestroyed`
 
@@ -126,8 +99,36 @@ Removes all components Called when all entities are destroyed
 void OnEntityDestroyed(EntityID e) override
 ```
 
-Removes component for a specific entity Called when an entity is destroyed
+Removes component for a specific entity. Called when an entity is destroyed.
 
 **Parameters**
 
-- `e`: Destroyed entity
+- `e`: Destroyed entity.
+
+### `Backup`
+
+```cpp
+std::function<void()> Backup(EntityID e) override
+```
+
+Creates a restore callback for an entity's component state.
+
+**Parameters**
+
+- `e`: Entity identifier.
+
+**Returns:** Callback that restores the component state.
+
+### `BackupTemplate`
+
+```cpp
+std::function<void(EntityID)> BackupTemplate(EntityID e) override
+```
+
+Creates a factory callback that copies an entity's component to another entity.
+
+**Parameters**
+
+- `e`: Source entity identifier.
+
+**Returns:** Callback that applies the copied component to a target entity.

@@ -17,9 +17,9 @@ Uses dynamic growth to avoid preallocating MAX_ENTITIES
 | `bool` | [`IsActive`](#isactive)`(EntityID entity)`  |
 | `EntityID` | [`CreateEntity`](#createentity)`()`  |
 | `void` | [`DeleteEntity`](#deleteentity)`(EntityID entity)`  |
-| `bool` | [`ReclaimEntity`](#reclaimentity)`(EntityID entity)`  |
 | `void` | [`ClearEntites`](#clearentites)`()`  |
 | `uint32_t` | [`GetEntityCount`](#getentitycount)`()`  |
+| `bool` | [`ReclaimEntity`](#reclaimentity)`(EntityID entity)`  |
 | `void` | [`SetSignature`](#setsignature)`(EntityID entity, Signature signature)`  |
 | `Signature` | [`GetSignature`](#getsignature)`(EntityID entity)`  |
 
@@ -69,29 +69,13 @@ Deletes an entity, making its ID available for reuse.
 
 - `entity`: Entity ID to delete
 
-### `ReclaimEntity`
-
-```cpp
-bool ReclaimEntity(EntityID entity)
-```
-
-Deletes all entities and resets manager to initial state.
-
-Reactivates a previously deleted entity ID (used by undo/redo)
-
-**Parameters**
-
-- `entity`: ID to bring back
-
-**Returns:** False if the ID is in use or isn't available
-
 ### `ClearEntites`
 
 ```cpp
 void ClearEntites()
 ```
 
-*No description yet.*
+Deletes all entities and resets manager to initial state.
 
 ### `GetEntityCount`
 
@@ -102,6 +86,20 @@ uint32_t GetEntityCount()
 Returns current number of active entities.
 
 **Returns:** Active entity count
+
+### `ReclaimEntity`
+
+```cpp
+bool ReclaimEntity(EntityID entity)
+```
+
+Reactivates a previously deleted entity ID (used by undo/redo).
+
+**Parameters**
+
+- `entity`: ID to bring back
+
+**Returns:** False if the ID is in use or isn't available
 
 ### `SetSignature`
 

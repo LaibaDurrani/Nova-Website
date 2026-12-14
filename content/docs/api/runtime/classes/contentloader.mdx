@@ -1,6 +1,6 @@
 ---
 title: "ContentLoader"
-description: "Helper class to load textures."
+description: "Loads and manages asset files (textures, fonts, etc.)."
 ---
 
 
@@ -29,9 +29,9 @@ Loads or retrieves a texture by path.
 
 **Parameters**
 
-- `path`: File path to the texture
+- `path`: File path to the texture.
 
-**Returns:** Pointer to [`Texture`](/docs/api/graphics/classes/texture), nullptr if loading fails
+**Returns:** Pointer to [`Texture`](/docs/api/graphics/classes/texture), nullptr if loading fails.
 
 ### `GetTexturePath`
 
@@ -43,9 +43,9 @@ Gets the file path of a loaded texture.
 
 **Parameters**
 
-- `texture`: Pointer to the texture
+- `texture`: Pointer to the texture.
 
-**Returns:** File path of the texture, or empty string if not found
+**Returns:** File path of the texture, or empty string if not found.
 
 ### `LoadFont`
 
@@ -57,10 +57,10 @@ Loads or retrieves a font by path.
 
 **Parameters**
 
-- `path`: File path to the font
-- `fontSize`: Size of the font
+- `path`: File path to the font.
+- `fontSize`: Size of the font.
 
-**Returns:** Pointer to [`Texture`](/docs/api/graphics/classes/texture), nullptr if loading fails
+**Returns:** Pointer to [`Texture`](/docs/api/graphics/classes/texture), nullptr if loading fails.
 
 ### `GetFontPath`
 
@@ -72,9 +72,9 @@ Gets the file path of a loaded font.
 
 **Parameters**
 
-- `font`: Pointer to the font
+- `font`: Pointer to the font.
 
-**Returns:** File path of the font, or empty string if not found
+**Returns:** File path of the font, or empty string if not found.
 
 ### `Cleanup`
 

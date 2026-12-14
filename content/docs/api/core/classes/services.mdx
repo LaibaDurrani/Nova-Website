@@ -1,6 +1,6 @@
 ---
 title: "Services"
-description: "Services in the Nova API."
+description: "Provides global access to registered engine services."
 ---
 
 
@@ -27,7 +27,7 @@ description: "Services in the Nova API."
 static void Init()
 ```
 
-*No description yet.*
+Initializes the global service registry instance.
 
 ### `Shutdown`
 
@@ -35,7 +35,7 @@ static void Init()
 static void Shutdown()
 ```
 
-*No description yet.*
+Destroys the global service registry instance.
 
 ### `Get`
 
@@ -43,7 +43,9 @@ static void Shutdown()
 static Services& Get()
 ```
 
-*No description yet.*
+Returns the active service registry instance.
+
+**Returns:** Reference to the service registry.
 
 ### `Has`
 
@@ -52,7 +54,13 @@ template <typename T>
 static bool Has()
 ```
 
-*No description yet.*
+Checks whether a service of the specified type is registered.
+
+**Template parameters**
+
+- `T`: Service type to query.
+
+**Returns:** True if the service is registered, otherwise false.
 
 ### `Fetch`
 
@@ -61,7 +69,13 @@ template <typename T>
 static T* Fetch()
 ```
 
-*No description yet.*
+Retrieves a registered service instance.
+
+**Template parameters**
+
+- `T`: Service type to retrieve.
+
+**Returns:** Pointer to the registered service, or nullptr if not found.
 
 ### `Register`
 
@@ -70,7 +84,15 @@ template <typename T>
 static void Register(T *service)
 ```
 
-*No description yet.*
+Registers a service instance by type.
+
+**Template parameters**
+
+- `T`: Service type to register.
+
+**Parameters**
+
+- `service`: Pointer to the service instance.
 
 ### `Unregister`
 
@@ -79,4 +101,8 @@ template <typename T>
 static void Unregister()
 ```
 
-*No description yet.*
+Unregisters a service instance by type.
+
+**Template parameters**
+
+- `T`: Service type to unregister.

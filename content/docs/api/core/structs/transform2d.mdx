@@ -1,6 +1,6 @@
 ---
 title: "Transform2D"
-description: "Transform data in a 2D plane."
+description: "Stores local transform data in a 2D plane."
 ---
 
 
@@ -35,6 +35,14 @@ description: "Transform data in a 2D plane."
 Transform2D(const Vector2 &position=Vector2::ZERO, float rotation=0.0f, const Vector2 &scale=Vector2::ONE)
 ```
 
+Constructs a 2D transform with position, rotation, and scale.
+
+**Parameters**
+
+- `position`: Local position of the transform.
+- `rotation`: Local rotation in radians.
+- `scale`: Local scale of the transform.
+
 ## Method descriptions
 
 ### `ReflectFields`
@@ -43,4 +51,8 @@ Transform2D(const Vector2 &position=Vector2::ZERO, float rotation=0.0f, const Ve
 void ReflectFields(Inspectables &visitor)
 ```
 
-*No description yet.*
+Exposes transform fields for inspection.
+
+**Parameters**
+
+- `visitor`: Inspector interface used to publish fields.

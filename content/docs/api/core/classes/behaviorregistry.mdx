@@ -1,6 +1,6 @@
 ---
 title: "BehaviorRegistry"
-description: "BehaviorRegistry in the Nova API."
+description: "Registers and creates behavior instances by name."
 ---
 
 
@@ -30,7 +30,9 @@ description: "BehaviorRegistry in the Nova API."
 static BehaviorRegistry& Get()
 ```
 
-*No description yet.*
+Returns the global behavior registry instance.
+
+**Returns:** Reference to the singleton registry.
 
 ### `Register`
 
@@ -38,7 +40,12 @@ static BehaviorRegistry& Get()
 void Register(const std::string &name, Factory factory)
 ```
 
-*No description yet.*
+Registers a behavior factory under a name.
+
+**Parameters**
+
+- `name`: Unique behavior name.
+- `factory`: `Factory` function that creates the behavior.
 
 ### `Create`
 
@@ -46,7 +53,13 @@ void Register(const std::string &name, Factory factory)
 std::unique_ptr<Behavior> Create(const std::string &name) const
 ```
 
-*No description yet.*
+Creates a behavior instance by registered name.
+
+**Parameters**
+
+- `name`: Registered behavior name.
+
+**Returns:** Newly created behavior instance, or nullptr if not found.
 
 ### `GetNames`
 
@@ -54,4 +67,6 @@ std::unique_ptr<Behavior> Create(const std::string &name) const
 const std::vector<std::string>& GetNames() const
 ```
 
-*No description yet.*
+Returns the list of registered behavior names.
+
+**Returns:** Const reference to the registered name list.

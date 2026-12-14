@@ -1,6 +1,6 @@
 ---
 title: "Inspectables"
-description: "Inspectables in the Nova API."
+description: "Interface for exposing editable fields to an inspector."
 ---
 
 
@@ -44,6 +44,8 @@ description: "Inspectables in the Nova API."
 virtual ~Inspectables()=default
 ```
 
+Destroys the inspector interface.
+
 ## Method descriptions
 
 ### `Header`
@@ -52,7 +54,11 @@ virtual ~Inspectables()=default
 virtual void Header(const char *label)=0
 ```
 
-*No description yet.*
+Displays a section header.
+
+**Parameters**
+
+- `label`: Header label to display.
 
 ### `ReadOnly`
 
@@ -60,7 +66,12 @@ virtual void Header(const char *label)=0
 virtual void ReadOnly(const char *name, const char *value)=0
 ```
 
-*No description yet.*
+Displays a read-only value.
+
+**Parameters**
+
+- `name`: Field name to display.
+- `value`: Value to display.
 
 ### `Float`
 
@@ -68,7 +79,17 @@ virtual void ReadOnly(const char *name, const char *value)=0
 virtual void Float(const char *name, float *value, float speed=0.01f, float vmin=0.0f, float vmax=0.0f, bool allowInfinity=false, float infinitySign=1.0f)=0
 ```
 
-*No description yet.*
+Exposes an editable float field.
+
+**Parameters**
+
+- `name`: Field name to display.
+- `value`: Pointer to the float value.
+- `speed`: Drag step size.
+- `vmin`: Minimum allowed value.
+- `vmax`: Maximum allowed value.
+- `allowInfinity`: Whether infinity values are allowed.
+- `infinitySign`: Sign used when applying infinity.
 
 ### `Float`
 
@@ -76,7 +97,18 @@ virtual void Float(const char *name, float *value, float speed=0.01f, float vmin
 virtual void Float(const char *name, std::function< float()> get, std::function< void(float)> set, float speed=0.01f, float vmin=0.0f, float vmax=0.0f, bool allowInfinity=false, float infinitySign=1.0f)=0
 ```
 
-*No description yet.*
+Exposes an editable float field through getter and setter callbacks.
+
+**Parameters**
+
+- `name`: Field name to display.
+- `get`: Callback that returns the current value.
+- `set`: Callback that applies a new value.
+- `speed`: Drag step size.
+- `vmin`: Minimum allowed value.
+- `vmax`: Maximum allowed value.
+- `allowInfinity`: Whether infinity values are allowed.
+- `infinitySign`: Sign used when applying infinity.
 
 ### `Int`
 
@@ -84,7 +116,15 @@ virtual void Float(const char *name, std::function< float()> get, std::function<
 virtual void Int(const char *name, int *value, float speed=1.0f, int vmin=0, int vmax=0)=0
 ```
 
-*No description yet.*
+Exposes an editable integer field.
+
+**Parameters**
+
+- `name`: Field name to display.
+- `value`: Pointer to the integer value.
+- `speed`: Drag step size.
+- `vmin`: Minimum allowed value.
+- `vmax`: Maximum allowed value.
 
 ### `Int`
 
@@ -92,7 +132,16 @@ virtual void Int(const char *name, int *value, float speed=1.0f, int vmin=0, int
 virtual void Int(const char *name, std::function< int()> get, std::function< void(int)> set, float speed=1.0f, int vmin=0, int vmax=0)=0
 ```
 
-*No description yet.*
+Exposes an editable integer field through getter and setter callbacks.
+
+**Parameters**
+
+- `name`: Field name to display.
+- `get`: Callback that returns the current value.
+- `set`: Callback that applies a new value.
+- `speed`: Drag step size.
+- `vmin`: Minimum allowed value.
+- `vmax`: Maximum allowed value.
 
 ### `Vec2`
 
@@ -100,7 +149,13 @@ virtual void Int(const char *name, std::function< int()> get, std::function< voi
 virtual void Vec2(const char *name, Vector2 *value, float speed=0.1f)=0
 ```
 
-*No description yet.*
+Exposes an editable 2D vector field.
+
+**Parameters**
+
+- `name`: Field name to display.
+- `value`: Pointer to the vector value.
+- `speed`: Drag step size.
 
 ### `Vec2`
 
@@ -108,7 +163,14 @@ virtual void Vec2(const char *name, Vector2 *value, float speed=0.1f)=0
 virtual void Vec2(const char *name, std::function< Vector2()> get, std::function< void(Vector2)> set, float speed=0.1f)=0
 ```
 
-*No description yet.*
+Exposes an editable 2D vector field through getter and setter callbacks.
+
+**Parameters**
+
+- `name`: Field name to display.
+- `get`: Callback that returns the current value.
+- `set`: Callback that applies a new value.
+- `speed`: Drag step size.
 
 ### `Bool`
 
@@ -116,7 +178,12 @@ virtual void Vec2(const char *name, std::function< Vector2()> get, std::function
 virtual void Bool(const char *name, bool *value)=0
 ```
 
-*No description yet.*
+Exposes an editable boolean field.
+
+**Parameters**
+
+- `name`: Field name to display.
+- `value`: Pointer to the boolean value.
 
 ### `Bool`
 
@@ -124,7 +191,13 @@ virtual void Bool(const char *name, bool *value)=0
 virtual void Bool(const char *name, std::function< bool()> get, std::function< void(bool)> set)=0
 ```
 
-*No description yet.*
+Exposes an editable boolean field through getter and setter callbacks.
+
+**Parameters**
+
+- `name`: Field name to display.
+- `get`: Callback that returns the current value.
+- `set`: Callback that applies a new value.
 
 ### `String`
 
@@ -132,7 +205,12 @@ virtual void Bool(const char *name, std::function< bool()> get, std::function< v
 virtual void String(const char *name, std::string *value)=0
 ```
 
-*No description yet.*
+Exposes an editable string field.
+
+**Parameters**
+
+- `name`: Field name to display.
+- `value`: Pointer to the string value.
 
 ### `String`
 
@@ -140,7 +218,13 @@ virtual void String(const char *name, std::string *value)=0
 virtual void String(const char *name, std::function< std::string()> get, std::function< void(std::string)> set)=0
 ```
 
-*No description yet.*
+Exposes an editable string field through getter and setter callbacks.
+
+**Parameters**
+
+- `name`: Field name to display.
+- `get`: Callback that returns the current value.
+- `set`: Callback that applies a new value.
 
 ### `Path`
 
@@ -148,7 +232,13 @@ virtual void String(const char *name, std::function< std::string()> get, std::fu
 virtual void Path(const char *label, std::string *path, const char *filterExt)=0
 ```
 
-*No description yet.*
+Exposes an editable file path field.
+
+**Parameters**
+
+- `label`: Field label to display.
+- `path`: Pointer to the path string.
+- `filterExt`: File extension filter to apply.
 
 ### `Group`
 
@@ -156,7 +246,12 @@ virtual void Path(const char *label, std::string *path, const char *filterExt)=0
 virtual void Group(const char *label, std::function< void()> body)
 ```
 
-*No description yet.*
+Groups related inspector fields under a label.
+
+**Parameters**
+
+- `label`: Group label to display.
+- `body`: Callback that emits the grouped fields.
 
 ### `Enum`
 
@@ -164,7 +259,14 @@ virtual void Group(const char *label, std::function< void()> body)
 virtual void Enum(const char *name, int *value, const char *const *items, int itemCount)
 ```
 
-*No description yet.*
+Exposes an editable enumeration field.
+
+**Parameters**
+
+- `name`: Field name to display.
+- `value`: Pointer to the selected enum index.
+- `items`: Array of item labels.
+- `itemCount`: Number of items in the array.
 
 ### `Enum`
 
@@ -172,7 +274,15 @@ virtual void Enum(const char *name, int *value, const char *const *items, int it
 virtual void Enum(const char *name, std::function< int()> get, std::function< void(int)> set, const char *const *items, int itemCount)
 ```
 
-*No description yet.*
+Exposes an editable enumeration field through getter and setter callbacks.
+
+**Parameters**
+
+- `name`: Field name to display.
+- `get`: Callback that returns the current selected index.
+- `set`: Callback that applies a new selected index.
+- `items`: Array of item labels.
+- `itemCount`: Number of items in the array.
 
 ### `Disabled`
 
@@ -180,7 +290,12 @@ virtual void Enum(const char *name, std::function< int()> get, std::function< vo
 virtual void Disabled(bool disabled, std::function< void()> body)
 ```
 
-*No description yet.*
+Displays a group of fields in a disabled state.
+
+**Parameters**
+
+- `disabled`: Whether the grouped fields should be disabled.
+- `body`: Callback that emits the grouped fields.
 
 ### `Button`
 
@@ -188,4 +303,9 @@ virtual void Disabled(bool disabled, std::function< void()> body)
 virtual void Button(const char *label, std::function< void()> onClick)
 ```
 
-*No description yet.*
+Displays a button that triggers an action.
+
+**Parameters**
+
+- `label`: Button label to display.
+- `onClick`: Callback invoked when the button is pressed.

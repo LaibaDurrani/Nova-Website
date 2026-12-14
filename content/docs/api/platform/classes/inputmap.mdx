@@ -1,6 +1,6 @@
 ---
 title: "InputMap"
-description: "InputMap in the Nova API."
+description: "Maps named actions to input keys and tracks input state."
 ---
 
 
@@ -41,8 +41,8 @@ Binds a string action name to a physical GLFW key.
 
 **Parameters**
 
-- `action`: The name of the action
-- `glfwKey`: The GLFW key code (e.g., GLFW_KEY_SPACE)
+- `action`: The name of the action.
+- `glfwKey`: The GLFW key code (e.g., GLFW_KEY_SPACE).
 
 ### `ClearBindings`
 
@@ -62,7 +62,7 @@ Polls and updates key and mouse states for the frame.
 
 **Parameters**
 
-- `window`: Pointer to the active GLFW window
+- `window`: Pointer to the active GLFW window.
 
 ### `IsRawInputPressed`
 
@@ -74,9 +74,9 @@ Checks if the raw GLFW key is currently held down.
 
 **Parameters**
 
-- `glfwKey`: The GLFW key code to check
+- `glfwKey`: The GLFW key code to check.
 
-**Returns:** true if the key is down
+**Returns:** true if the key is down.
 
 ### `IsRawInputReleased`
 
@@ -88,9 +88,9 @@ Checks if the raw GLFW key is currently released.
 
 **Parameters**
 
-- `glfwKey`: The GLFW key code to check
+- `glfwKey`: The GLFW key code to check.
 
-**Returns:** true if the key is up
+**Returns:** true if the key is up.
 
 ### `IsRawInputJustPressed`
 
@@ -102,9 +102,9 @@ Checks if the raw GLFW key was pressed exactly this frame.
 
 **Parameters**
 
-- `glfwKey`: The GLFW key code to check
+- `glfwKey`: The GLFW key code to check.
 
-**Returns:** true if transitioned from up to down
+**Returns:** true if transitioned from up to down.
 
 ### `IsRawInputJustReleased`
 
@@ -116,9 +116,9 @@ Checks if the raw GLFW key was released exactly this frame.
 
 **Parameters**
 
-- `glfwKey`: The GLFW key code to check
+- `glfwKey`: The GLFW key code to check.
 
-**Returns:** true if transitioned from down to up
+**Returns:** true if transitioned from down to up.
 
 ### `IsButtonPressed`
 
@@ -130,9 +130,9 @@ Checks if the action's key is currently held down.
 
 **Parameters**
 
-- `action`: The name of the action to check
+- `action`: The name of the action to check.
 
-**Returns:** true if the key is down
+**Returns:** true if the key is down.
 
 ### `IsButtonReleased`
 
@@ -144,9 +144,9 @@ Checks if the action's key is currently released.
 
 **Parameters**
 
-- `action`: The name of the action to check
+- `action`: The name of the action to check.
 
-**Returns:** true if the key is up
+**Returns:** true if the key is up.
 
 ### `IsButtonJustPressed`
 
@@ -158,9 +158,9 @@ Checks if the action's key was pressed exactly this frame.
 
 **Parameters**
 
-- `action`: The name of the action to check
+- `action`: The name of the action to check.
 
-**Returns:** true if transitioned from up to down
+**Returns:** true if transitioned from up to down.
 
 ### `IsButtonJustReleased`
 
@@ -172,9 +172,9 @@ Checks if the action's key was released exactly this frame.
 
 **Parameters**
 
-- `action`: The name of the action to check
+- `action`: The name of the action to check.
 
-**Returns:** true if transitioned from down to up
+**Returns:** true if transitioned from down to up.
 
 ### `GetRawInputAxis`
 
@@ -186,10 +186,10 @@ Gets the axis value for a pair of raw GLFW keys.
 
 **Parameters**
 
-- `negKey`: The GLFW key code for the negative direction
-- `posKey`: The GLFW key code for the positive direction
+- `negKey`: The GLFW key code for the negative direction.
+- `posKey`: The GLFW key code for the positive direction.
 
-**Returns:** A float in the range [-1.0, 1.0] representing the axis value
+**Returns:** A float in the range [-1.0, 1.0] representing the axis value.
 
 ### `GetRawInputVector`
 
@@ -201,12 +201,12 @@ Gets a 2D vector based on four raw GLFW keys representing the negative and posit
 
 **Parameters**
 
-- `negXKey`: The GLFW key code for the negative X direction
-- `posXKey`: The GLFW key code for the positive X direction
-- `negYKey`: The GLFW key code for the negative Y direction
-- `posYKey`: The GLFW key code for the positive Y direction
+- `negXKey`: The GLFW key code for the negative X direction.
+- `posXKey`: The GLFW key code for the positive X direction.
+- `negYKey`: The GLFW key code for the negative Y direction.
+- `posYKey`: The GLFW key code for the positive Y direction.
 
-**Returns:** A [`Vector2`](/docs/api/core/structs/vector2) representing the combined axis values
+**Returns:** A [`Vector2`](/docs/api/core/structs/vector2) representing the combined axis values.
 
 ### `GetAxis`
 
@@ -218,10 +218,10 @@ Gets the axis value for a pair of actions.
 
 **Parameters**
 
-- `neg`: The action name for the negative direction
-- `pos`: The action name for the positive direction
+- `neg`: The action name for the negative direction.
+- `pos`: The action name for the positive direction.
 
-**Returns:** A float in the range [-1.0, 1.0] representing the axis value
+**Returns:** A float in the range [-1.0, 1.0] representing the axis value.
 
 ### `GetVector`
 
@@ -233,12 +233,12 @@ Gets a 2D vector based on four actions representing the negative and positive di
 
 **Parameters**
 
-- `negX`: The action name for the negative X direction
-- `posX`: The action name for the positive X direction
-- `negY`: The action name for the negative Y direction
-- `posY`: The action name for the positive Y direction
+- `negX`: The action name for the negative X direction.
+- `posX`: The action name for the positive X direction.
+- `negY`: The action name for the negative Y direction.
+- `posY`: The action name for the positive Y direction.
 
-**Returns:** A [`Vector2`](/docs/api/core/structs/vector2) representing the combined axis values
+**Returns:** A [`Vector2`](/docs/api/core/structs/vector2) representing the combined axis values.
 
 ### `GetGlobalMousePosition`
 
@@ -250,8 +250,8 @@ Gets mouse coordinates relative to the screen.
 
 **Parameters**
 
-- `x`: Output pointer for screen X coordinate
-- `y`: Output pointer for screen Y coordinate
+- `x`: Output pointer for screen X coordinate.
+- `y`: Output pointer for screen Y coordinate.
 
 ### `GetLocalCursorPosition`
 
@@ -263,5 +263,5 @@ Gets mouse coordinates relative to the window client area.
 
 **Parameters**
 
-- `x`: Output pointer for window X coordinate
-- `y`: Output pointer for window Y coordinate
+- `x`: Output pointer for window X coordinate.
+- `y`: Output pointer for window Y coordinate.

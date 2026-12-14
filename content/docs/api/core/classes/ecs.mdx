@@ -13,52 +13,26 @@ Manages entities, components, and systems
 
 | Returns | Method |
 |---|---|
-| `std::function<void()>` | [`SnapshotComponents`](#snapshotcomponents)`(EntityID entity)`  |
-| `std::function<bool()>` | [`SnapshotEntity`](#snapshotentity)`(EntityID entity)`  |
-| `std::function<EntityID()>` | [`CaptureEntity`](#captureentity)`(EntityID entity)`  |
 | `void` | [`Init`](#init)`()`  |
 | `EntityID` | [`CreateEntity`](#createentity)`()`  |
 | `void` | [`DeleteEntity`](#deleteentity)`(EntityID entity)`  |
 | `void` | [`DeleteAllEntities`](#deleteallentities)`()`  |
 | `bool` | [`EntityExists`](#entityexists)`(EntityID entity)`  |
 | `size_t` | [`GetEntityCount`](#getentitycount)`()`  |
+| `std::function<EntityID()>` | [`CaptureEntity`](#captureentity)`(EntityID entity)`  |
+| `std::function<bool()>` | [`SnapshotEntity`](#snapshotentity)`(EntityID entity)`  |
 | `void` | [`RegisterComponent`](#registercomponent)`()` *template* |
 | `void` | [`AddComponent`](#addcomponent)`(EntityID entity, T component)` *template* |
 | `void` | [`RemoveComponent`](#removecomponent)`(EntityID entity)` *template* |
 | `bool` | [`HasComponent`](#hascomponent)`(EntityID entity)` *template* |
 | `T*` | [`GetComponent`](#getcomponent)`(EntityID entity)` *template* |
 | `ComponentID` | [`GetComponentID`](#getcomponentid)`()` *template* |
+| `std::function<void()>` | [`SnapshotComponents`](#snapshotcomponents)`(EntityID entity)`  |
 | `std::shared_ptr<T>` | [`RegisterSystem`](#registersystem)`()` *template* |
 | `std::shared_ptr<T>` | [`GetSystem`](#getsystem)`()` *template* |
 | `void` | [`AddComponentToSystem`](#addcomponenttosystem)`()` *template* |
 
 ## Method descriptions
-
-### `SnapshotComponents`
-
-```cpp
-std::function<void()> SnapshotComponents(EntityID entity)
-```
-
-Initializes ECS managers.
-
-Call once after creation
-
-### `SnapshotEntity`
-
-```cpp
-std::function<bool()> SnapshotEntity(EntityID entity)
-```
-
-*No description yet.*
-
-### `CaptureEntity`
-
-```cpp
-std::function<EntityID()> CaptureEntity(EntityID entity)
-```
-
-*No description yet.*
 
 ### `Init`
 
@@ -66,7 +40,9 @@ std::function<EntityID()> CaptureEntity(EntityID entity)
 void Init()
 ```
 
-*No description yet.*
+Initializes ECS managers.
+
+Call once after creation
 
 ### `CreateEntity`
 
@@ -121,6 +97,34 @@ size_t GetEntityCount()
 Gets current active entity count.
 
 **Returns:** Number of active entities
+
+### `CaptureEntity`
+
+```cpp
+std::function<EntityID()> CaptureEntity(EntityID entity)
+```
+
+Captures an entity and its components as a reusable spawn template.
+
+**Parameters**
+
+- `entity`: ID of entity to capture
+
+**Returns:** Factory function that creates a new entity copy and returns its ID
+
+### `SnapshotEntity`
+
+```cpp
+std::function<bool()> SnapshotEntity(EntityID entity)
+```
+
+Captures a snapshot of an entity for restoration with its original ID.
+
+**Parameters**
+
+- `entity`: ID of entity to snapshot
+
+**Returns:** Restore function that reclaims the entity ID and restores its components, returning true on success
 
 ### `RegisterComponent`
 
@@ -222,6 +226,20 @@ Gets the unique ID for a component type.
 - `T`: Component type
 
 **Returns:** Component ID
+
+### `SnapshotComponents`
+
+```cpp
+std::function<void()> SnapshotComponents(EntityID entity)
+```
+
+Captures a snapshot of an active entity's current component state.
+
+**Parameters**
+
+- `entity`: ID of entity whose components to snapshot
+
+**Returns:** Restore function that reverts the entity's components if it still exists
 
 ### `RegisterSystem`
 

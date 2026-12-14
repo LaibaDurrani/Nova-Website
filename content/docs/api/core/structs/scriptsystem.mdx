@@ -1,6 +1,6 @@
 ---
 title: "ScriptSystem"
-description: "ScriptSystem in the Nova API."
+description: "Updates and manages lifecycle callbacks for behavior script components."
 ---
 
 
@@ -31,6 +31,8 @@ description: "ScriptSystem in the Nova API."
 ScriptSystem()
 ```
 
+Constructs the script system and resolves required services.
+
 ## Method descriptions
 
 ### `Update`
@@ -39,7 +41,11 @@ ScriptSystem()
 void Update(float dt) override
 ```
 
-*No description yet.*
+Updates all active behavior scripts.
+
+**Parameters**
+
+- `dt`: Time elapsed since the previous update in seconds.
 
 ### `OnEntityAdded`
 
@@ -47,7 +53,11 @@ void Update(float dt) override
 void OnEntityAdded(EntityID e) override
 ```
 
-*No description yet.*
+Initializes a behavior instance when an entity enters the system.
+
+**Parameters**
+
+- `e`: Entity that was added.
 
 ### `OnEntityRemoved`
 
@@ -55,7 +65,11 @@ void OnEntityAdded(EntityID e) override
 void OnEntityRemoved(EntityID e) override
 ```
 
-*No description yet.*
+Destroys a behavior instance when an entity leaves the system.
+
+**Parameters**
+
+- `e`: Entity that was removed.
 
 ### `OnAllEntitiesRemoved`
 
@@ -63,4 +77,4 @@ void OnEntityRemoved(EntityID e) override
 void OnAllEntitiesRemoved() override
 ```
 
-*No description yet.*
+Destroys all active behavior instances when entities are cleared.

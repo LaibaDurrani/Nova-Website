@@ -63,7 +63,14 @@ Load texture from an image file (e.g. PNG, JPG).
 bool CreateRenderTexture(int width, int height)
 ```
 
-*No description yet.*
+Executes the CreateRenderTexture operation.
+
+**Parameters**
+
+- `width`: Width value.
+- `height`: Height value.
+
+**Returns:** True on success, otherwise false.
 
 ### `BindFBO`
 
@@ -71,7 +78,7 @@ bool CreateRenderTexture(int width, int height)
 void BindFBO()
 ```
 
-*No description yet.*
+Executes the BindFBO operation.
 
 ### `UnbindFBO`
 
@@ -79,7 +86,7 @@ void BindFBO()
 void UnbindFBO()
 ```
 
-*No description yet.*
+Executes the UnbindFBO operation.
 
 ### `ClearFBO`
 
@@ -87,7 +94,7 @@ void UnbindFBO()
 void ClearFBO()
 ```
 
-*No description yet.*
+Executes the ClearFBO operation.
 
 ### `Destroy`
 
@@ -135,7 +142,7 @@ Pointer to raw RGBA pixel data.
 int GetPitch() const
 ```
 
-Bytes per row (width × 4).
+Bytes per row (width 4).
 
 ### `GetFrameWidth`
 

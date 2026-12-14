@@ -6,6 +6,7 @@
     "glyphinfo",
     "sprite2d",
     "sprite2danimationdata",
+    "sprite2danimcache",
     "spriteinstance",
     "spritesystem2d",
     "vertex"

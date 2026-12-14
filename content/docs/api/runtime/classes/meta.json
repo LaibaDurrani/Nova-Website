@@ -3,6 +3,7 @@
   "pages": [
     "contentloader",
     "engine",
+    "frameprofiler",
     "sceneloader",
     "scenemanager",
     "transformsystem2d"

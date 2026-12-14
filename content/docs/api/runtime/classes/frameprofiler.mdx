@@ -1,0 +1,105 @@
+---
+title: "FrameProfiler"
+description: "Measures per-frame wall-clock, CPU, and asynchronous OpenGL GPU execution times."
+---
+
+
+**Module:** Runtime  
+**Header:** `#include <Runtime/FrameProfiler.h>`
+
+## Methods
+
+| Returns | Method |
+|---|---|
+| `void` | [`Init`](#init)`()`  |
+| `void` | [`Shutdown`](#shutdown)`()`  |
+| `void` | [`BeginFrame`](#beginframe)`()`  |
+| `void` | [`MarkSubmitDone`](#marksubmitdone)`()`  |
+| `void` | [`BeginGpu`](#begingpu)`()`  |
+| `void` | [`EndGpu`](#endgpu)`()`  |
+| `const FrameSample&` | [`GetSample`](#getsample)`() const`  |
+| `float` | [`GetFrameMs`](#getframems)`() const`  |
+| `float` | [`GetCpuMs`](#getcpums)`() const`  |
+| `float` | [`GetGpuMs`](#getgpums)`() const`  |
+
+## Method descriptions
+
+### `Init`
+
+```cpp
+void Init()
+```
+
+Allocates the OpenGL timer query objects used by the ring buffer.
+
+### `Shutdown`
+
+```cpp
+void Shutdown()
+```
+
+Ends any active GPU timer query and deletes all allocated OpenGL query objects.
+
+### `BeginFrame`
+
+```cpp
+void BeginFrame()
+```
+
+Marks the start of a new frame and finalizes timing metrics for the previous frame.
+
+### `MarkSubmitDone`
+
+```cpp
+void MarkSubmitDone()
+```
+
+Records the elapsed CPU time for the current frame prior to buffer presentation.
+
+### `BeginGpu`
+
+```cpp
+void BeginGpu()
+```
+
+Begins an asynchronous OpenGL elapsed-time query for the current frame.
+
+### `EndGpu`
+
+```cpp
+void EndGpu()
+```
+
+Ends the currently active OpenGL elapsed-time query and advances the ring buffer write index.
+
+### `GetSample`
+
+```cpp
+const FrameSample& GetSample() const
+```
+
+Retrieves the most recently completed frame timing sample.
+
+### `GetFrameMs`
+
+```cpp
+float GetFrameMs() const
+```
+
+Gets the total wall-clock time of the last completed frame in milliseconds.
+
+### `GetCpuMs`
+
+```cpp
+float GetCpuMs() const
+```
+
+Gets the CPU execution time of the last completed frame in milliseconds.
+
+### `GetGpuMs`
+
+```cpp
+float GetGpuMs() const
+```
+
+Gets the most recent resolved GPU execution time in milliseconds.

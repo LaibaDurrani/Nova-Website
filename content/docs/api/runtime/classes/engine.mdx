@@ -1,6 +1,6 @@
 ---
 title: "Engine"
-description: "Engine in the Nova API."
+description: "Coordinates engine initialization, update loop, and shutdown."
 ---
 
 
@@ -25,7 +25,9 @@ description: "Engine in the Nova API."
 bool Init()
 ```
 
-*No description yet.*
+Initializes the object.
+
+**Returns:** True on success, otherwise false.
 
 ### `Update`
 
@@ -33,7 +35,7 @@ bool Init()
 void Update()
 ```
 
-*No description yet.*
+Updates the object state.
 
 ### `Close`
 
@@ -41,7 +43,7 @@ void Update()
 void Close()
 ```
 
-*No description yet.*
+Executes the Close operation.
 
 ### `UpdateEditMode`
 
@@ -49,7 +51,13 @@ void Close()
 void UpdateEditMode(unsigned int targetFBO, int vpWidth, int vpHeight)
 ```
 
-*No description yet.*
+Executes the UpdateEditMode operation.
+
+**Parameters**
+
+- `targetFBO`: Parameter value.
+- `vpWidth`: Parameter value.
+- `vpHeight`: Parameter value.
 
 ### `ConfigureWindow`
 
@@ -57,4 +65,12 @@ void UpdateEditMode(unsigned int targetFBO, int vpWidth, int vpHeight)
 void ConfigureWindow(int width, int height, int windowMode, bool resizable, int stretchMode)
 ```
 
-*No description yet.*
+Executes the ConfigureWindow operation.
+
+**Parameters**
+
+- `width`: Width value.
+- `height`: Height value.
+- `windowMode`: [`Window`](/docs/api/platform/classes/window) instance.
+- `resizable`: Whether the option is enabled.
+- `stretchMode`: Parameter value.

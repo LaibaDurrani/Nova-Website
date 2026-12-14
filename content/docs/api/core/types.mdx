@@ -8,18 +8,18 @@ description: "Type aliases, constants and macros in the Core module."
 
 | Name | Type | Header | Description |
 |---|---|---|---|
-| `EntityID` | `uint32_t` | `Core/ECS/Types.h` |  |
-| `ComponentID` | `uint8_t` | `Core/ECS/Types.h` |  |
-| `Signature` | `std::bitset<MAX_COMPONENTS>` | `Core/ECS/Types.h` |  |
+| `EntityID` | `uint32_t` | `Core/ECS/Types.h` | Unique identifier for an entity. |
+| `ComponentID` | `uint8_t` | `Core/ECS/Types.h` | Unique identifier for a component type. |
+| `Signature` | `std::bitset<MAX_COMPONENTS>` | `Core/ECS/Types.h` | Bitset describing which components are present on an entity. |
 
 ## Constants
 
 | Name | Type | Value | Header | Description |
 |---|---|---|---|---|
-| `MAX_ENTITIES` | `std::uint32_t` | `std::numeric_limits<std::uint32_t>::max()` | `Core/ECS/Constants.h` |  |
-| `MAX_COMPONENTS` | `std::uint8_t` | `32` | `Core/ECS/Constants.h` |  |
-| `INVALID_ENTITY` | `uint32_t` |   | `Core/ECS/Constants.h` |  |
-| `MAX_PAGE_SIZE` | `size_t` | `1024` | `Core/ECS/Constants.h` |  |
+| `MAX_ENTITIES` | `std::uint32_t` | `std::numeric_limits<std::uint32_t>::max()` | `Core/ECS/Constants.h` | Defines the maximum number of supported entities. |
+| `MAX_COMPONENTS` | `std::uint8_t` | `32` | `Core/ECS/Constants.h` | Defines the maximum number of supported component types. |
+| `INVALID_ENTITY` | `uint32_t` |   | `Core/ECS/Constants.h` | Represents an invalid entity identifier. |
+| `MAX_PAGE_SIZE` | `size_t` | `1024` | `Core/ECS/Constants.h` | Defines the number of entity slots allocated per sparse-set page. |
 
 ## Macros
 
@@ -30,3 +30,5 @@ description: "Type aliases, constants and macros in the Core module."
 ```
 
 Defined in `Core/Behavior/BehaviorRegistry.h`.
+
+Registers a behavior type with the global behavior registry.

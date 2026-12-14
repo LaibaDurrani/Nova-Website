@@ -1,6 +1,6 @@
 ---
 title: "Renderer"
-description: "Renderer in the Nova API."
+description: "Provides batched 2D rendering for sprites and primitives."
 ---
 
 
@@ -49,7 +49,14 @@ Begins a new render frame with the given projection matrix.
 void DrawLine(Vector2 a, Vector2 b, const Color &color, float thickness=2.0f)
 ```
 
-*No description yet.*
+Executes the DrawLine operation.
+
+**Parameters**
+
+- `a`: Parameter value.
+- `b`: Parameter value.
+- `color`: [`Color`](/docs/api/core/structs/color) value.
+- `thickness`: Parameter value.
 
 ### `DrawQuad`
 
