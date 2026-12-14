@@ -58,7 +58,7 @@
   --nova-grad-white-to:   rgba(241,245,249,0.55);
 
   /* Fumadocs */
-  --fd-layout-width: 1440px;
+  --fd-layout-width: 100%;
   --color-fd-background:         #09090f;
   --color-fd-foreground:         #f1f5f9;
   --color-fd-muted:              #111827;
