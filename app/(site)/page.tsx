@@ -124,7 +124,7 @@ export default function HomePage() {
                 </h1>
 
                 <p className="mt-5 max-w-md text-lg leading-relaxed text-text-muted lg:text-[#c7ccd6]">
-                  Sparse-set ECS, a built-in editor, and gameplay written in
+                  Sparse-set ECS, a built-in editor and gameplay written in
                   C++.
                 </p>
 

@@ -11,7 +11,8 @@ export function baseOptions(): BaseLayoutProps {
           <span className="text-sm font-medium text-fd-muted-foreground">Docs</span>
         </span>
       ),
-      url: "/docs",
+      // The logo leads back to the main site.
+      url: "/",
     },
   };
 }
