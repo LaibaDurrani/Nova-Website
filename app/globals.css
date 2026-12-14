@@ -175,6 +175,7 @@
 
   --font-sans: var(--font-poppins), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), "Courier New", monospace;
+  --font-brand: var(--font-outfit), var(--font-poppins), sans-serif;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -336,4 +337,12 @@ body {
   }
   html { scroll-behavior: auto; }
   body { transition: none; }
+}
+
+/* Docs sidebar: tighter rows so the whole tree fits on shorter laptop screens. */
+#nd-sidebar [data-radix-scroll-area-viewport] :is(a, button) {
+  padding-block: 0.3rem;
+}
+#nd-sidebar [data-radix-scroll-area-viewport] p {
+  margin-top: 1rem;
 }

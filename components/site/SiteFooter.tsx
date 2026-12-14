@@ -11,7 +11,7 @@ export function SiteFooter() {
           <div className="col-span-2 flex flex-col gap-4 sm:col-span-3 lg:col-span-1">
             <Link href="/" aria-label="Nova home" className="flex w-fit items-center gap-2">
               <LogoMark />
-              <span className="text-sm font-black uppercase tracking-[0.25em] text-text-primary">NOVA</span>
+              <span className="text-[19px] font-brand font-semibold leading-none tracking-tight text-text-primary">Nova</span>
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-text-muted">
               A lightweight ECS game engine with a built-in editor, written entirely in C++.
@@ -42,10 +42,6 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-xs text-text-subtle sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Nova Engine</p>
-          <p>
-            A final year project at{" "}
-            <Link href="/about" className="text-text-muted hover:text-text-primary">NUST SEECS</Link>
-          </p>
         </div>
       </div>
     </footer>

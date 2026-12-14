@@ -1,6 +1,6 @@
 // Set to the public repository URL (e.g. "https://github.com/<org>/nova") once it exists.
 // While empty, every GitHub link and icon on the site stays hidden.
-export const GITHUB_URL = "";
+export const GITHUB_URL = "https://github.com/AliAhmad-M/NovaEngine";
 
 export interface NavItem {
   label: string;

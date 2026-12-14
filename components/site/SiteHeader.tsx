@@ -13,10 +13,11 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useSearchContext } from "fumadocs-ui/contexts/search";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X as MenuClose, Sun, Moon, Search, Download, GitBranch } from "lucide-react";
+import { Menu, X as MenuClose, Sun, Moon, Search, Download } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { NAV_ITEMS, GITHUB_URL } from "@/lib/data/nav";
 import { LogoMark } from "@/components/site/LogoMark";
+import { GitHubIcon } from "@/components/site/GitHubIcon";
 
 // ─── Logo ────────────────────────────────────────────────────────────────────
 function Logo() {
@@ -25,7 +26,7 @@ function Logo() {
       <span className="flex opacity-90 transition-opacity group-hover:opacity-100">
         <LogoMark />
       </span>
-      <span className="text-sm font-black uppercase tracking-[0.25em] text-text-primary">NOVA</span>
+      <span className="text-[19px] font-brand font-semibold leading-none tracking-tight text-text-primary">Nova</span>
     </Link>
   );
 }
@@ -149,7 +150,7 @@ export function SiteHeader() {
                   aria-label="Nova on GitHub"
                   className="rounded-md p-2 text-text-muted transition-colors hover:bg-surface-2 hover:text-text-primary"
                 >
-                  <GitBranch size={16} aria-hidden="true" />
+                  <GitHubIcon size={17} />
                 </a>
               )}
               <ThemeToggle />
@@ -217,7 +218,18 @@ export function SiteHeader() {
                 );
               })}
               <div className="mt-3 flex items-center justify-between gap-3 border-t border-border/40 pt-4">
-                <ThemeToggle />
+                <div className="flex items-center gap-1">
+                  <ThemeToggle />
+                  <a
+                    href={GITHUB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Nova on GitHub"
+                    className="rounded-md p-2 text-text-muted transition-colors hover:bg-surface-2 hover:text-text-primary"
+                  >
+                    <GitHubIcon size={17} />
+                  </a>
+                </div>
                 <Link
                   href="/download"
                   className="inline-flex items-center gap-1.5 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-surface-0"
