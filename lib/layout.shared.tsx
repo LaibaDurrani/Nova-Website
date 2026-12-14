@@ -5,7 +5,7 @@ export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
       title: (
-        <span className="flex items-center gap-2.5">
+        <span className="flex items-center gap-2">
           <LogoMark />
           <span className="text-sm font-black uppercase tracking-[0.25em]">Nova</span>
           <span className="text-sm font-medium text-fd-muted-foreground">Docs</span>

@@ -21,8 +21,8 @@ import { LogoMark } from "@/components/site/LogoMark";
 // ─── Logo ────────────────────────────────────────────────────────────────────
 function Logo() {
   return (
-    <Link href="/" aria-label="Nova home" className="group flex items-center gap-3 shrink-0">
-      <span className="opacity-90 transition-opacity group-hover:opacity-100">
+    <Link href="/" aria-label="Nova home" className="group flex items-center gap-2 shrink-0">
+      <span className="flex opacity-90 transition-opacity group-hover:opacity-100">
         <LogoMark />
       </span>
       <span className="text-sm font-black uppercase tracking-[0.25em] text-text-primary">NOVA</span>

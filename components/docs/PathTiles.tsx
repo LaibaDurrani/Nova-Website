@@ -14,7 +14,7 @@ const TILES = [
     title: "Learn how Nova works",
     body: "Install the editor, take the tour and make a small 2D game.",
     href: "/docs/getting-started/your-first-game",
-    tint: "from-sky-500/20 border-accent/30 hover:border-accent/60",
+    tint: "from-accent/20 border-accent/30 hover:border-accent/60",
   },
   {
     eyebrow: "I already use Nova",

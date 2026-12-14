@@ -9,16 +9,12 @@ export function SiteFooter() {
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:gap-16">
           {/* Brand */}
           <div className="col-span-2 flex flex-col gap-4 sm:col-span-3 lg:col-span-1">
-            <Link href="/" aria-label="Nova home" className="flex w-fit items-center gap-3">
+            <Link href="/" aria-label="Nova home" className="flex w-fit items-center gap-2">
               <LogoMark />
               <span className="text-sm font-black uppercase tracking-[0.25em] text-text-primary">NOVA</span>
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-text-muted">
               A lightweight ECS game engine with a built-in editor, written entirely in C++.
-            </p>
-            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-accent/25 bg-accent/5 px-3 py-1 text-xs font-medium text-accent">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-              In development · no release yet
             </p>
           </div>
 

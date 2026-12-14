@@ -1,13 +1,12 @@
 import { ImageResponse } from "next/og";
+import { LOGO_PATHS, LOGO_VIEWBOX } from "@/components/site/logo-paths";
 
 // Social preview card used when a link to any page is shared.
 export const alt = "Nova — a lightweight ECS game engine with a built-in editor, written in C++";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const ACCENT = "#38bdf8";
-// Same 3×3 cell pattern as the logo (public/logo.svg).
-const CELL_OPACITY = [1, 0.75, 0.5, 0.75, 1, 0.5, 0.5, 0.75, 1];
+const ACCENT = "#6c97d9";
 
 export default function Image() {
   return new ImageResponse(
@@ -20,17 +19,17 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "80px 88px",
-          background: "radial-gradient(ellipse 70% 60% at 85% 0%, rgba(56,189,248,0.18), transparent 70%), #09090f",
+          background: "radial-gradient(ellipse 70% 60% at 85% 0%, rgba(108,151,217,0.18), transparent 70%), #09090f",
           color: "#f1f5f9",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-          <div style={{ display: "flex", flexWrap: "wrap", width: 96, gap: 6 }}>
-            {CELL_OPACITY.map((o, i) => (
-              <div key={i} style={{ width: 28, height: 28, borderRadius: 5, background: ACCENT, opacity: o }} />
+          <svg width={94} height={96} viewBox={LOGO_VIEWBOX}>
+            {LOGO_PATHS.map((d, i) => (
+              <path key={i} d={d} fill={ACCENT} />
             ))}
-          </div>
+          </svg>
           <div style={{ fontSize: 76, fontWeight: 900, letterSpacing: 14 }}>NOVA</div>
         </div>
 

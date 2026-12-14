@@ -25,14 +25,14 @@
   --nova-text-dim:     #2d3f54;
 
   /* Borders */
-  --nova-border:        rgba(56,189,248,0.12);
-  --nova-border-subtle: rgba(56,189,248,0.05);
-  --nova-border-strong: rgba(56,189,248,0.25);
+  --nova-border:        rgba(108,151,217,0.12);
+  --nova-border-subtle: rgba(108,151,217,0.05);
+  --nova-border-strong: rgba(108,151,217,0.25);
 
   /* Accent and palette — darker values in .light so text stays readable */
-  --nova-accent:        #38bdf8;
-  --nova-accent-dim:    #0ea5e9;
-  --nova-accent-bright: #7dd3fc;
+  --nova-accent:        #6c97d9;
+  --nova-accent-dim:    #4f7fc8;
+  --nova-accent-bright: #8fb0e3;
   --nova-cyan:          #22d3ee;
   --nova-violet:        #a78bfa;
   --nova-violet-dim:    #7c3aed;
@@ -42,16 +42,16 @@
   --nova-string:        #6ee7b7;
 
   /* Ten distinct colours for per-entity cells in the home-page diagrams */
-  --nova-c0: #38bdf8; --nova-c1: #a78bfa; --nova-c2: #22d3ee; --nova-c3: #34d399; --nova-c4: #fb923c;
+  --nova-c0: #6c97d9; --nova-c1: #a78bfa; --nova-c2: #22d3ee; --nova-c3: #34d399; --nova-c4: #fb923c;
   --nova-c5: #f472b6; --nova-c6: #a3e635; --nova-c7: #60a5fa; --nova-c8: #c084fc; --nova-c9: #4ade80;
 
   /* Glass */
   --nova-glass-bg:      rgba(13,17,23,0.82);
-  --nova-glass-border:  rgba(56,189,248,0.13);
+  --nova-glass-border:  rgba(108,151,217,0.13);
 
   /* Grid lines */
-  --nova-grid-color:    rgba(56,189,248,0.04);
-  --nova-dot-color:     rgba(56,189,248,0.07);
+  --nova-grid-color:    rgba(108,151,217,0.04);
+  --nova-dot-color:     rgba(108,151,217,0.07);
 
   /* Text gradients */
   --nova-grad-white-from: #f1f5f9;
@@ -67,14 +67,14 @@
   --color-fd-popover-foreground: #f1f5f9;
   --color-fd-card:               #111827;
   --color-fd-card-foreground:    #f1f5f9;
-  --color-fd-border:             rgba(56,189,248,0.10);
-  --color-fd-primary:            #38bdf8;
+  --color-fd-border:             rgba(108,151,217,0.10);
+  --color-fd-primary:            #6c97d9;
   --color-fd-primary-foreground: #09090f;
   --color-fd-secondary:          #161d2e;
   --color-fd-secondary-foreground:#f1f5f9;
-  --color-fd-accent:             rgba(56,189,248,0.08);
+  --color-fd-accent:             rgba(108,151,217,0.08);
   --color-fd-accent-foreground:  #f1f5f9;
-  --color-fd-ring:               #38bdf8;
+  --color-fd-ring:               #6c97d9;
 }
 
 /* ── Light overrides ── */
@@ -90,9 +90,9 @@
   --nova-text-subtle:  #526072;
   --nova-text-dim:     #94a3b8;
 
-  --nova-accent:        #0369a1;
-  --nova-accent-dim:    #0c4a6e;
-  --nova-accent-bright: #075985;
+  --nova-accent:        #2f5d9e;
+  --nova-accent-dim:    #234a80;
+  --nova-accent-bright: #274f8a;
   --nova-cyan:          #0e7490;
   --nova-violet:        #6d28d9;
   --nova-violet-dim:    #5b21b6;
@@ -101,7 +101,7 @@
   --nova-amber:         #b45309;
   --nova-string:        #047857;
 
-  --nova-c0: #0369a1; --nova-c1: #6d28d9; --nova-c2: #0e7490; --nova-c3: #047857; --nova-c4: #c2410c;
+  --nova-c0: #2f5d9e; --nova-c1: #6d28d9; --nova-c2: #0e7490; --nova-c3: #047857; --nova-c4: #c2410c;
   --nova-c5: #be185d; --nova-c6: #4d7c0f; --nova-c7: #1d4ed8; --nova-c8: #9333ea; --nova-c9: #15803d;
 
   --nova-border:        rgba(15,23,42,0.12);
@@ -127,13 +127,13 @@
   --color-fd-card:               #ffffff;
   --color-fd-card-foreground:    #0f172a;
   --color-fd-border:             rgba(15,23,42,0.08);
-  --color-fd-primary:            #0369a1;
+  --color-fd-primary:            #2f5d9e;
   --color-fd-primary-foreground: #ffffff;
   --color-fd-secondary:          #e8edf5;
   --color-fd-secondary-foreground:#0f172a;
-  --color-fd-accent:             rgba(3,105,161,0.08);
+  --color-fd-accent:             rgba(47,93,158,0.08);
   --color-fd-accent-foreground:  #0f172a;
-  --color-fd-ring:               #0369a1;
+  --color-fd-ring:               #2f5d9e;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -241,7 +241,7 @@ body {
    Glow utilities
    ═══════════════════════════════════════════════════════ */
 .glow-blue {
-  box-shadow: 0 0 32px rgba(56,189,248,0.18), 0 0 80px rgba(56,189,248,0.07);
+  box-shadow: 0 0 32px rgba(108,151,217,0.18), 0 0 80px rgba(108,151,217,0.07);
 }
 
 .glow-violet {
@@ -249,7 +249,7 @@ body {
 }
 
 .glow-line-h {
-  background: linear-gradient(90deg, transparent, rgba(56,189,248,0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(108,151,217,0.4), transparent);
   height: 1px;
 }
 

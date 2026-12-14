@@ -1,13 +1,18 @@
 import { cn } from "@/lib/cn";
+import { LOGO_PATHS, LOGO_VIEWBOX } from "./logo-paths";
 
-/** The 3×3 Nova mark. Shared by the header, footer and docs nav. */
-export function LogoMark({ size = "sm" }: { size?: "sm" | "lg" }) {
-  const dot = size === "lg" ? "h-[7px] w-[7px]" : "h-[5px] w-[5px]";
+/** The Nova mark (public/logo.svg), in the theme's accent colour. Shared by the header, footer and docs nav. */
+export function LogoMark({ size = "sm", className }: { size?: "sm" | "lg"; className?: string }) {
   return (
-    <span aria-hidden="true" className={cn("grid grid-cols-3", size === "lg" ? "gap-[4px]" : "gap-[3px]")}>
-      {[1, 0.6, 0.3, 0.6, 1, 0.6, 0.3, 0.6, 1].map((o, i) => (
-        <span key={i} className={cn(dot, "rounded-[1px] bg-accent")} style={{ opacity: o }} />
+    <svg
+      viewBox={LOGO_VIEWBOX}
+      aria-hidden="true"
+      // The star makes the mark top-heavy; nudge it up so the "n" lines up with the wordmark.
+      className={cn("block shrink-0 -translate-y-[10%] text-accent", size === "lg" ? "h-8 w-8" : "h-[22px] w-[22px]", className)}
+    >
+      {LOGO_PATHS.map((d) => (
+        <path key={d.slice(0, 16)} d={d} fill="currentColor" />
       ))}
-    </span>
+    </svg>
   );
 }

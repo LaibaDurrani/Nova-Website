@@ -39,7 +39,7 @@ export function CTABand({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 100% 80% at 50% 100%, rgba(56,189,248,0.07) 0%, rgba(167,139,250,0.04) 40%, transparent 70%)",
+            "radial-gradient(ellipse 100% 80% at 50% 100%, rgba(108,151,217,0.07) 0%, rgba(167,139,250,0.04) 40%, transparent 70%)",
         }}
       />
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" aria-hidden="true" />

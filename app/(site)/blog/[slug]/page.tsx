@@ -49,7 +49,7 @@ export default async function BlogPostPage({ params }: Props) {
         className="pointer-events-none absolute inset-x-0 top-0 h-64"
         style={{
           background:
-            "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56,189,248,0.07) 0%, transparent 70%)",
+            "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(108,151,217,0.07) 0%, transparent 70%)",
         }}
       />
 

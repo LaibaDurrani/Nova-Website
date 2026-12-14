@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronRight, Boxes, Code2, PanelsTopLeft } from "lucide-react";
+import { ArrowRight, Boxes, Code2, PanelsTopLeft } from "lucide-react";
 
-import { DevlogStrip } from "@/components/home/DevlogStrip";
-import { CTABand } from "@/components/shared/CTABand";
-import { cn } from "@/lib/cn";
+import { blogSource } from "@/lib/source";
+import { HeroVideo } from "@/components/home/HeroVideo";
 
 export const metadata: Metadata = {
   title: { absolute: "Nova — A Lightweight ECS Game Engine" },
@@ -23,41 +22,6 @@ export const metadata: Metadata = {
     images: "/opengraph-image",
   },
 };
-
-// ─── layout helpers ─────────────────────────────────────────────────────────
-function Sec({ id, alt = false, children }: { id?: string; alt?: boolean; children: ReactNode }) {
-  return (
-    <section
-      id={id}
-      className={cn("relative scroll-mt-16 border-t border-border py-20 lg:py-28", alt ? "bg-surface-1" : "bg-surface-0")}
-    >
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">{children}</div>
-    </section>
-  );
-}
-
-function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent">{children}</p>;
-}
-
-function Heading({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <h2 className={cn("text-3xl font-bold tracking-tight text-text-primary sm:text-4xl", className)}>
-      {children}
-    </h2>
-  );
-}
-
-function MoreLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className="inline-flex items-center gap-1 text-sm font-semibold text-accent transition-colors hover:text-accent-bright"
-    >
-      {children} <ChevronRight size={15} aria-hidden="true" />
-    </Link>
-  );
-}
 
 const PILLARS = [
   {
@@ -80,103 +44,231 @@ const PILLARS = [
   },
 ];
 
+// ─── layout helpers ─────────────────────────────────────────────────────────
+
+const btnPrimary =
+  "inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-surface-0 transition-colors hover:bg-accent-bright";
+const btnSecondary =
+  "inline-flex items-center gap-2 rounded-md border border-border-strong px-5 py-2.5 text-sm font-medium text-text-primary transition-colors hover:bg-surface-1";
+
+function Section({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="border-t border-border">
+      <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+        {children}
+      </div>
+    </section>
+  );
+}
+
+function SectionHeader({
+  id,
+  title,
+  link,
+}: {
+  id: string;
+  title: string;
+  link?: { label: string; href: string };
+}) {
+  return (
+    <div className="mb-10 flex flex-wrap items-baseline justify-between gap-4">
+      <h2
+        id={id}
+        className="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl"
+      >
+        {title}
+      </h2>
+      {link && (
+        <Link
+          href={link.href}
+          className="inline-flex items-center gap-1 text-sm text-text-muted transition-colors hover:text-accent"
+        >
+          {link.label} <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+      )}
+    </div>
+  );
+}
+
+function formatDate(date: string) {
+  return new Date(date).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 export default function HomePage() {
+  const posts = [...blogSource.getPages()]
+    .sort((a, b) => (a.data.date < b.data.date ? 1 : -1))
+    .slice(0, 3);
+
   return (
-    <main id="main-content">
+    <main id="main-content" className="bg-surface-0">
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section aria-label="Introduction" className="relative overflow-hidden bg-surface-0 bg-grid">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{ background: "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(56,189,248,0.10) 0%, transparent 70%)" }}
-        />
-        <div className="relative z-10 mx-auto flex min-h-[78vh] max-w-7xl flex-col items-center justify-center px-6 pb-24 pt-[calc(var(--header-h)+4rem)] text-center lg:px-10">
-          <div className="flex max-w-3xl flex-col items-center gap-8">
-            <h1 className="flex flex-col items-center gap-5">
-              <span className="text-gradient-white text-[clamp(4rem,11vw,8.5rem)] font-black uppercase leading-[0.85] tracking-tight">
-                Nova
-              </span>
-              <span className="text-[clamp(1.5rem,3vw,2.25rem)] font-bold leading-tight tracking-tight text-text-primary">
-                A high-performance game engine
-              </span>
-            </h1>
+      <section aria-label="Introduction" className="pt-[var(--header-h)]">
+        <div className="relative mx-auto max-w-[1600px] px-4 pb-16 pt-10 sm:px-6 lg:px-10 lg:pt-6">
+          {/* Text: above the video on small screens, laid over it on large ones.
+              Over the video it uses fixed light colours, since the recording is dark in both themes. */}
+          <div className="relative z-10 mb-10 lg:absolute lg:inset-x-0 lg:top-1/2 lg:mb-0 lg:-translate-y-1/2">
+            <div className="mx-auto max-w-7xl px-2 sm:px-0 lg:px-10">
+              <div className="max-w-2xl">
+                <h1>
+                  <span className="block text-[clamp(3rem,7vw,5.5rem)] font-semibold leading-none tracking-tight text-text-primary lg:text-white">
+                    Nova
+                  </span>
+                  <span className="mt-4 block text-[clamp(1.5rem,3vw,2.25rem)] font-medium leading-tight tracking-tight text-text-primary lg:text-white">
+                    A high-performance game engine
+                  </span>
+                </h1>
 
-            <p className="max-w-xl text-lg leading-relaxed text-text-muted">
-              Sparse-set ECS, a built-in editor, and gameplay written in C++.
-            </p>
+                <p className="mt-5 max-w-md text-lg leading-relaxed text-text-muted lg:text-[#c7ccd6]">
+                  Sparse-set ECS, a built-in editor, and gameplay written in
+                  C++.
+                </p>
 
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link
-                href="/docs"
-                className="group inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-semibold text-surface-0 transition-colors hover:bg-accent-bright"
-              >
-                Get started
-                <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/features"
-                className="inline-flex items-center gap-2 rounded-md border border-border bg-surface-1/60 px-6 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-accent/40"
-              >
-                Explore features
-              </Link>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link href="/docs" className={btnPrimary}>
+                    Get started <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/features"
+                    className={`${btnSecondary} lg:border-white/30 lg:bg-black/40 lg:text-white lg:backdrop-blur-sm lg:hover:bg-black/60`}
+                  >
+                    Explore features
+                  </Link>
+                </div>
+              </div>
             </div>
+          </div>
+
+          {/* Video panel, sized to the recording (window title bar and Windows taskbar cropped off) */}
+          <div
+            className="relative overflow-hidden rounded-2xl border border-border bg-[#09090f]"
+            style={{ aspectRatio: `16 / ${9 * (1 - 0.03 - 0.056)}` }}
+          >
+            <HeroVideo
+              src="/videos/nova.mp4"
+              label="Screen recording of the Nova Editor: a 2D platformer scene with the player selected, its components in the Inspector, and a build in the console."
+              cropTop={0.03}
+              cropBottom={0.056}
+            />
+            {/* Fade that keeps the overlaid text readable (large screens only) */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 hidden bg-gradient-to-r from-[#09090f]/95 via-[#09090f]/55 to-transparent lg:block"
+            />
           </div>
         </div>
       </section>
 
-      {/* ── Pillars ──────────────────────────────────────────────────────── */}
-      <Sec id="why">
-        <div className="mb-12 max-w-2xl">
-          <Eyebrow>Why Nova</Eyebrow>
-          <Heading>Fast by design, easy to see.</Heading>
-          <p className="mt-4 text-base leading-relaxed text-text-muted">
-            Code-only ECS engines are fast but slow to iterate on. Engines with editors usually script
-            gameplay in a second language. Nova is built to give you both speed and an editor, in one
-            language.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {PILLARS.map(({ icon: Icon, title, body, href }) => (
-            <Link
-              key={title}
-              href={href}
-              className="group flex flex-col gap-4 rounded-xl border border-border bg-surface-1 p-6 transition-colors hover:border-accent/40"
+      {/* ── Why Nova ─────────────────────────────────────────────────────── */}
+      <Section id="why">
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <div>
+            <h2
+              id="why"
+              className="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent">
-                <Icon size={20} aria-hidden="true" />
-              </span>
-              <h3 className="text-lg font-bold text-text-primary">{title}</h3>
-              <p className="flex-1 text-sm leading-relaxed text-text-muted">{body}</p>
-              <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent">
-                Learn more <ChevronRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </span>
-            </Link>
-          ))}
+              Fast by design, easy to see.
+            </h2>
+            <p className="mt-4 leading-relaxed text-text-muted">
+              Code-only ECS engines are fast but slow to iterate on. Engines
+              with editors usually script gameplay in a second language. Nova
+              gives you both speed and an editor, in one language.
+            </p>
+          </div>
+
+          <ul className="divide-y divide-border border-y border-border">
+            {PILLARS.map(({ icon: Icon, title, body, href }) => (
+              <li key={title}>
+                <Link href={href} className="group flex gap-4 py-6">
+                  <Icon
+                    size={18}
+                    aria-hidden="true"
+                    className="mt-1 shrink-0 text-text-subtle transition-colors group-hover:text-accent"
+                  />
+                  <span className="flex-1">
+                    <span className="block font-medium text-text-primary transition-colors group-hover:text-accent">
+                      {title}
+                    </span>
+                    <span className="mt-1 block text-sm leading-relaxed text-text-muted">
+                      {body}
+                    </span>
+                  </span>
+                  <ArrowRight
+                    size={16}
+                    aria-hidden="true"
+                    className="mt-1 shrink-0 text-text-subtle transition-colors group-hover:text-accent"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-      </Sec>
+      </Section>
 
       {/* ── News ─────────────────────────────────────────────────────────── */}
-      <Sec id="news" alt>
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <Eyebrow>Devlog</Eyebrow>
-            <Heading>Latest news</Heading>
-          </div>
-          <MoreLink href="/blog">All posts</MoreLink>
-        </div>
-        <DevlogStrip />
-      </Sec>
+      <Section id="news">
+        <SectionHeader
+          id="news"
+          title="Latest news"
+          link={{ label: "All posts", href: "/blog" }}
+        />
+        <ul className="divide-y divide-border border-y border-border">
+          {posts.map((post) => (
+            <li key={post.url}>
+              <Link
+                href={post.url}
+                className="group grid gap-1 py-5 sm:grid-cols-[10rem_1fr] sm:gap-8"
+              >
+                <time
+                  dateTime={post.data.date}
+                  className="text-sm text-text-subtle"
+                >
+                  {formatDate(post.data.date)}
+                </time>
+                <span>
+                  <span className="block font-medium text-text-primary transition-colors group-hover:text-accent">
+                    {post.data.title}
+                  </span>
+                  {post.data.description && (
+                    <span className="mt-1 block text-sm leading-relaxed text-text-muted">
+                      {post.data.description}
+                    </span>
+                  )}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      {/* ── Closing CTA ──────────────────────────────────────────────────── */}
-      <CTABand
-        title="Follow Nova as it's built."
-        description="Read the docs, track each milestone on the roadmap, or get involved."
-        actions={[
-          { label: "Read the docs", href: "/docs" },
-          { label: "Get involved", href: "/community", variant: "secondary" },
-        ]}
-      />
+      {/* ── Closing ──────────────────────────────────────────────────────── */}
+      <section aria-labelledby="start" className="border-t border-border">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-6 py-16 lg:px-10">
+          <div>
+            <h2
+              id="start"
+              className="text-2xl font-semibold tracking-tight text-text-primary"
+            >
+              Start with the docs.
+            </h2>
+            <p className="mt-2 text-text-muted">
+              Install Nova, tour the editor and make your first game.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/docs" className={btnPrimary}>
+              Read the docs <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+            <Link href="/community" className={btnSecondary}>
+              Get involved
+            </Link>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
