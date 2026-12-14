@@ -111,8 +111,9 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-[1600px] px-4 pb-16 pt-10 sm:px-6 lg:px-10 lg:pt-6">
           {/* Text: above the video on small screens, laid over it on large ones.
               Over the video it uses fixed light colours, since the recording is dark in both themes. */}
-          <div className="relative z-10 mb-10 lg:absolute lg:inset-x-0 lg:top-1/2 lg:mb-0 lg:-translate-y-1/2">
-            <div className="mx-auto max-w-7xl px-2 sm:px-0 lg:px-10">
+          <div className="relative z-10 mb-10 lg:absolute lg:inset-x-10 lg:top-1/2 lg:mb-0 lg:-translate-y-1/2">
+            {/* On large screens the padding is measured from the video's left edge */}
+            <div className="px-2 sm:px-0 lg:px-16 xl:px-24">
               <div className="max-w-2xl">
                 <h1>
                   <span className="block text-[clamp(3rem,7vw,5.5rem)] font-semibold leading-none tracking-tight text-text-primary lg:text-white">
