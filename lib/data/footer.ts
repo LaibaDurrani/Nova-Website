@@ -28,7 +28,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Documentation", href: "/docs" },
       { label: "Getting started", href: "/docs/getting-started/key-concepts" },
       { label: "Blog", href: "/blog" },
-      { label: "RSS feed", href: "/rss.xml" },
     ],
   },
   {

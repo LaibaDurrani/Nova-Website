@@ -87,7 +87,7 @@ export default function DownloadPage() {
 
       <CTABand
         title="Want to know when the installer ships?"
-        description="Releases will be announced on the devlog, which also has an RSS feed."
+        description="Releases will be announced on the devlog."
         actions={[
           { label: "Read the devlog", href: "/blog" },
           { label: "View roadmap", href: "/roadmap", variant: "secondary" },
