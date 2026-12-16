@@ -21,8 +21,9 @@ import { GitHubIcon } from "@/components/site/GitHubIcon";
 
 // ─── Logo ────────────────────────────────────────────────────────────────────
 function Logo() {
+  // Raised 2px so the wordmark shares a baseline with the nav links.
   return (
-    <Link href="/" aria-label="Nova home" className="group flex items-center gap-2 shrink-0">
+    <Link href="/" aria-label="Nova home" className="group flex shrink-0 -translate-y-0.5 items-center gap-2">
       <span className="flex opacity-90 transition-opacity group-hover:opacity-100">
         <LogoMark />
       </span>
