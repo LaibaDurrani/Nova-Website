@@ -7,6 +7,7 @@ import {
 import { source } from "@/lib/source";
 import { getMDXComponents } from "@/mdx-components";
 import { DocStatus } from "@/components/docs/DocStatus";
+import { TOCProvider, TocMain, TocPopover } from "@/components/docs/TocSlots";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -24,7 +25,11 @@ export default async function Page({ params }: Props) {
   const MDX = page.data.body;
 
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full}>
+    <DocsPage
+      toc={page.data.toc}
+      full={page.data.full}
+      slots={{ toc: { provider: TOCProvider, main: TocMain, popover: TocPopover } }}
+    >
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
       {page.data.status && <DocStatus status={page.data.status} />}

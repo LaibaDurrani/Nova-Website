@@ -62,7 +62,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
   const { setOpenSearch } = useSearchContext();
-  const headerRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   // Close mobile menu on route change (adjust state during render, not in an effect)
   if (pathname !== prevPathname) {
@@ -101,7 +101,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <div ref={headerRef} className="fixed inset-x-0 top-0 z-50">
+      <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
         <div
           className={cn(
             "border-b transition-colors duration-300",
@@ -136,12 +136,12 @@ export function SiteHeader() {
               <button
                 type="button"
                 onClick={() => setOpenSearch(true)}
-                aria-label="Search documentation"
                 className="mr-1 flex items-center xl:w-52 gap-2 whitespace-nowrap rounded-md border border-border bg-surface-1/60 px-3 py-1.5 text-sm text-text-subtle transition-colors hover:border-accent/40 hover:text-text-muted"
               >
                 <Search size={14} aria-hidden="true" />
                 <span className="hidden xl:inline">Search docs</span>
-                <kbd className="ml-auto hidden rounded border border-border bg-surface-2 px-1.5 font-mono text-[11px] xl:inline">Ctrl K</kbd>
+                <span className="sr-only xl:hidden">Search docs</span>
+                <kbd className="ml-auto hidden rounded border border-border bg-surface-2 px-1.5 font-mono text-text-muted text-[11px] xl:inline">Ctrl K</kbd>
               </button>
               {GITHUB_URL && (
                 <a
@@ -186,7 +186,7 @@ export function SiteHeader() {
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Mobile drawer — sits directly below the header */}
       <AnimatePresence>
